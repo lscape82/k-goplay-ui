@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>삼성자산운용 · 생활 동선 DOOH 제안 — 타깃별 매체 지도</title>
+  <meta name="description" content="삼성자산운용 KODEX·연금 타깃 5개(2030 첫 투자·3040 직장인·3040 가족·2040 여성·5060 은퇴 준비)별 생활권 DOOH 매체 분포·근거·예산 3안">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, "맑은 고딕", "Malgun Gothic", sans-serif; color: #172033; -webkit-font-smoothing: antialiased; }
+    #wrap { display: flex; flex-direction: column; height: 100%; }
+    header { background: #0b2a5b; color: #fff; padding: 10px 16px 0; flex: none; }
+    .htop { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+    header .sub { font-size: 12px; color: #b9c9e8; font-weight: 600; }
+    nav { display: flex; gap: 4px; margin-top: 9px; overflow-x: auto; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { flex: none; border: 0; background: transparent; color: #cbd8f0; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 11px 9px; border-radius: 8px 8px 0 0; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+    nav button .cd { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .ci { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .ci28 { width: 30px; height: 30px; }
+    .h3 .hi { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; margin-right: 7px; vertical-align: -6px; }
+    .ico { display: block; flex: none; }
+    nav button[aria-selected="true"] { background: #fff; color: #0b2a5b; }
+    nav .sep { width: 1px; background: #33507f; margin: 7px 4px 9px; flex: none; }
+    #stage { position: relative; flex: 1; min-height: 0; display: flex; }
+    #panel { width: 440px; max-width: 100%; flex: none; overflow-y: auto; background: #f6f8fb; border-right: 1px solid #e2e8f0; padding: 14px 14px 40px; }
+    #mapwrap { position: relative; flex: 1; min-width: 0; }
+    #map { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #map img { filter: saturate(0.6); }
+
+    .sec { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 14px 15px; margin-bottom: 12px; }
+    .eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .2px; color: #64748b; margin-bottom: 4px; }
+    .h2 { font-size: 18px; font-weight: 800; letter-spacing: -.4px; line-height: 1.35; margin: 0 0 8px; color: #0f172a; }
+    .h3 { font-size: 14px; font-weight: 800; margin: 0 0 9px; color: #0f172a; letter-spacing: -.2px; }
+    .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+    .kw span { font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+    .prod { font-size: 12.5px; color: #334155; font-weight: 600; background: #f1f5f9; border-radius: 8px; padding: 7px 10px; }
+    .prod b { color: #0f172a; }
+    .why { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid #eef1f5; }
+    .why:first-of-type { border-top: 0; padding-top: 2px; }
+    .why .n { flex: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .why .c { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .why .d { font-size: 12px; color: #475569; margin-top: 2px; line-height: 1.45; }
+    .why .s { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+    .chart { margin-top: 4px; }
+    .chart .ct { font-size: 12.5px; font-weight: 800; color: #1f2937; margin-bottom: 6px; }
+    .chart .cs { font-size: 10.5px; color: #94a3b8; margin-top: 4px; }
+    .bar { display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; }
+    .bar .bl { color: #475569; font-weight: 700; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar .bt { height: 14px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+    .bar .bf { height: 100%; border-radius: 0 4px 4px 0; }
+    .bar .bv { font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .charts2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .effect { font-size: 12.5px; color: #1e293b; line-height: 1.55; font-weight: 600; border-left: 4px solid #0b2a5b; background: #f8fafc; padding: 8px 10px; border-radius: 0 8px 8px 0; }
+
+    .mcard { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; margin-bottom: 10px; overflow: hidden; cursor: pointer; transition: box-shadow .15s; }
+    .mcard:hover { box-shadow: 0 4px 14px rgba(15,23,42,.1); }
+    .mcard.on { box-shadow: 0 0 0 2px #0b2a5b; }
+    .mcard .ph { height: 132px; background: #e2e8f0 center/cover no-repeat; position: relative; }
+    .mcard .ph .cat { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; color: #fff; padding: 3px 9px 3px 7px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+    .mcard .bd { padding: 11px 13px 12px; }
+    .mcard .nm { font-size: 14.5px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; gap: 7px; }
+    .mcard .nm .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .mcard .sc { font-size: 12px; color: #475569; margin-top: 3px; font-weight: 600; }
+    .mcard .why2 { font-size: 12.5px; color: #0b2a5b; font-weight: 800; margin-top: 8px; line-height: 1.45; }
+    .mcard ul { margin: 7px 0 0; padding-left: 17px; font-size: 12px; color: #334155; line-height: 1.6; }
+    .mcard .row { display: grid; grid-template-columns: 52px 1fr; gap: 6px; font-size: 12px; margin-top: 7px; line-height: 1.5; }
+    .mcard .row .k { color: #94a3b8; font-weight: 800; }
+    .mcard .row .v { color: #1f2937; font-weight: 600; }
+    .mcard .row .v b { font-weight: 800; }
+    .mcard .pl { display: flex; gap: 4px; margin-top: 9px; align-items: center; font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .mcard .pl .pb { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 5px; background: #e2e8f0; color: #94a3b8; }
+    .mcard .pl .pb.in { background: #0b2a5b; color: #fff; }
+    .mcard .nomap { font-size: 11px; color: #94a3b8; font-weight: 700; margin-left: auto; }
+
+    .stat4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat4 > div { background: #f8fafc; border-radius: 9px; padding: 9px 10px; }
+    .stat4 .v { font-size: 19px; font-weight: 800; color: #0b2a5b; letter-spacing: -.4px; }
+    .stat4 .l { font-size: 11.5px; color: #475569; font-weight: 700; }
+    .stat4 .p { font-size: 10.5px; color: #94a3b8; }
+    .gp { display: grid; grid-template-columns: 62px 1fr; gap: 4px 10px; font-size: 12.5px; margin-top: 2px; }
+    .gp .a { font-weight: 800; color: #0b2a5b; }
+    .tg { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .tg button { text-align: left; border: 1px solid #e5e9f0; background: #fff; border-radius: 10px; padding: 9px 11px; font: inherit; cursor: pointer; display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; }
+    .tg button:hover { border-color: #94a3b8; }
+    .tg .bar8 { width: 8px; height: 34px; border-radius: 4px; }
+    .tg .t1 { font-size: 13.5px; font-weight: 800; }
+    .tg .t2 { font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: 1px; }
+    .tg .t3 { font-size: 11px; color: #94a3b8; font-weight: 700; }
+
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .plans button { border: 2px solid #e2e8f0; background: #fff; border-radius: 10px; padding: 8px 9px; font: inherit; cursor: pointer; text-align: left; }
+    .plans button[aria-pressed="true"] { border-color: #0b2a5b; background: #eef3fb; }
+    .plans .pn { font-size: 12px; font-weight: 800; color: #0b2a5b; }
+    .plans .pc { font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; margin-top: 2px; }
+    .plans .ps { font-size: 10.5px; color: #64748b; font-weight: 700; margin-top: 1px; }
+    table.t { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.t th { text-align: left; color: #64748b; font-weight: 800; font-size: 11px; padding: 6px 5px; border-bottom: 1px solid #e2e8f0; }
+    table.t td { padding: 7px 5px; border-bottom: 1px solid #f1f5f9; vertical-align: top; line-height: 1.45; }
+    table.t td.r, table.t th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.t tr.sum td { font-weight: 800; border-top: 1.5px solid #0b2a5b; border-bottom: 0; }
+    table.t .sm { font-size: 10.5px; color: #94a3b8; }
+    .tot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .tot > div { background: #0b2a5b; color: #fff; border-radius: 9px; padding: 8px 9px; }
+    .tot .l { font-size: 10.5px; color: #b9c9e8; font-weight: 700; }
+    .tot .v { font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; margin-top: 1px; }
+    .cov { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 4px; font-size: 12px; align-items: center; }
+    .cov .hd { font-weight: 800; color: #64748b; font-size: 11px; text-align: center; }
+    .cov .tn { font-weight: 800; display: flex; gap: 6px; align-items: center; }
+    .cov .cell { text-align: center; font-weight: 800; border-radius: 6px; padding: 4px 0; font-size: 11.5px; }
+    .cov .cell.y { background: #e7f0fb; color: #0b2a5b; }
+    .cov .cell.n { background: #f8fafc; color: #cbd5e1; }
+    .note { font-size: 11.5px; color: #64748b; line-height: 1.6; margin-top: 8px; }
+    .steps { counter-reset: st; }
+    .step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid #eef1f5; }
+    .step:first-child { border-top: 0; }
+    .step .n { width: 24px; height: 24px; border-radius: 50%; background: #0b2a5b; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .step .a { font-size: 13px; font-weight: 800; }
+    .step .b { font-size: 12px; color: #475569; margin-top: 2px; line-height: 1.5; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .two > div { border-radius: 9px; padding: 9px 10px; font-size: 12px; line-height: 1.6; }
+    .two .we { background: #eef3fb; } .two .you { background: #fff7ed; }
+    .two b.h { display: block; font-size: 12px; margin-bottom: 3px; }
+    .qa { border-top: 1px solid #eef1f5; padding: 10px 0; }
+    .qa:first-of-type { border-top: 0; padding-top: 0; }
+    .qa .q { font-size: 13px; font-weight: 800; color: #0b2a5b; }
+    .qa .a { font-size: 12.5px; color: #334155; line-height: 1.6; margin-top: 4px; }
+    .qa .a ul { margin: 4px 0 0; padding-left: 17px; }
+    .btn { display: inline-block; border: 0; background: #0b2a5b; color: #fff; font: inherit; font-weight: 800; font-size: 12.5px; border-radius: 8px; padding: 8px 12px; cursor: pointer; margin-top: 6px; }
+    .btn.ghost { background: #fff; color: #0b2a5b; border: 1px solid #0b2a5b; }
+    svg.log text { font-family: inherit; }
+
+    #legend { position: absolute; right: 12px; top: 12px; z-index: 20; background: rgba(255,255,255,.96); border: 1px solid #e5e9f0; border-radius: 11px; box-shadow: 0 3px 12px rgba(15,23,42,.14); padding: 9px 11px; width: 250px; max-height: calc(100% - 24px); overflow: auto; font-size: 12px; }
+    #legend .lt { font-weight: 800; font-size: 12px; color: #0f172a; margin-bottom: 5px; display: flex; align-items: center; }
+    #legend .lt button { margin-left: auto; border: 0; background: none; color: #64748b; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    #legend label { display: flex; align-items: center; gap: 7px; padding: 3px 0; cursor: pointer; font-weight: 700; color: #334155; }
+    #legend label .sw { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+    #legend label .sw.bub { border-radius: 50%; background: transparent !important; border: 2px solid; box-shadow: none; }
+    #legend label .cnt { margin-left: auto; color: #94a3b8; font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+    #legend .nomap { margin-top: 5px; padding-top: 6px; border-top: 1px solid #eef1f5; color: #94a3b8; font-size: 11px; line-height: 1.55; font-weight: 600; }
+    #legend.min .body { display: none; }
+    .iw { font-family: inherit; padding: 10px 12px; min-width: 180px; max-width: 260px; background: #fff; border: 1px solid #e5e9f0; border-radius: 10px; box-shadow: 0 6px 20px rgba(15,23,42,.22); font-size: 12px; }
+    .iw .m { font-size: 11px; font-weight: 800; }
+    .iw .n { font-size: 13.5px; font-weight: 800; margin-top: 2px; color: #0f172a; }
+    .iw .x { color: #64748b; margin-top: 3px; line-height: 1.45; }
+    #err { display: none; position: absolute; z-index: 30; left: 12px; right: 12px; top: 12px; background: #fff4f4; border: 1px solid #f3c6c6; color: #a3322c; padding: 12px 14px; border-radius: 10px; font-size: 13px; }
+    #mobtoggle { display: none; }
+    @media (max-width: 820px) {
+      #stage { flex-direction: column-reverse; }
+      #panel { width: 100%; height: 52%; border-right: 0; border-top: 1px solid #e2e8f0; }
+      #legend { width: 200px; top: 8px; right: 8px; }
+      header h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div class="htop">
+      <h1>삼성자산운용 · 생활 동선 DOOH 제안</h1>
+      <span class="sub">타깃별 매체 지도 · 근거 · 예산 3안 · 2026.12</span>
+    </div>
+    <nav id="nav" role="tablist"></nav>
+  </header>
+  <div id="stage">
+    <div id="panel"></div>
+    <div id="mapwrap">
+      <div id="map"></div>
+      <div id="legend"><div class="lt">지도 표시 매체 <button type="button" id="lgmin">접기</button></div><div class="body" id="lgbody"></div></div>
+      <div id="err">지도를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>
+    </div>
+  </div>
+</div>
+<div id="ap-copy" role="note" style="position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:2147483000;pointer-events:none;font:600 11px/1.4 'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#5b6573;background:rgba(255,255,255,.88);padding:3px 10px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap">© 2026 광고플레이(주) · 무단 복제·배포·2차 활용 금지</div>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=ykj0q1vruu"></script>
+<script>
+(async function () {
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
+  var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
+  var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261211")).json();
+  var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
+  var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
+  var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
+  var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "골프": "#a16207", "피트니스": "#dc2626" };
+  var ICO = {"sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
+  function ic(n, c, s) { return '<svg class="ico" width="' + (s || 14) + '" height="' + (s || 14) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || "") + "</svg>"; }
+  var CATI = { "캠퍼스": "graduation-cap", "오피스": "building-2", "주거": "house", "가족": "baby", "헬스케어": "stethoscope", "골프": "flag", "피트니스": "dumbbell" };
+  var PICO = { p1: "sprout", p2: "briefcase", p3: "users", p4: "sparkles", p5: "sunset" };
+  var TABI = { home: "layout-dashboard", plan: "wallet", calc: "calculator", ops: "calendar-days", qa: "message-circle" };
+  var HEADI = [["왜 이 타깃", "search"], ["데이터로", "chart-column"], ["효과", "trending-up"], ["브랜드 현황", "coins"], ["페르소나", "users"], ["타깃을 누르면", "mouse-pointer-click"], ["매체 규모", "layout-grid"],
+    ["예산 3안", "wallet"], ["추천안", "sparkles"], ["바꾸는 매체", "arrow-left-right"], ["매체 선택", "list-checks"], ["구성", "layers"], ["합계", "sigma"], ["산출 원칙", "calculator"], ["매체 역할", "chart-column"], ["산식", "ruler"],
+    ["일정", "calendar-days"], ["KPI", "chart-line"], ["결과 보고", "file-chart-column"], ["송출 기록", "chart-column"]];
+  function decorateHeads(accent) {
+    panel.querySelectorAll(".h3").forEach(function (el) {
+      if (el.querySelector(".hi")) return;
+      var t = el.textContent, hit = HEADI.filter(function (x) { return t.indexOf(x[0]) >= 0; })[0];
+      if (hit) el.insertAdjacentHTML("afterbegin", '<span class="hi" style="background:' + accent + '1f;color:' + accent + '">' + ic(hit[1], accent, 13) + "</span>");
+    });
+  }
+  var LAYERS = {}; // layerKey -> {pts, color, name, mids}
+  D.media.forEach(function (m) {
+    if (!m.layer) return;
+    if (m.layer === "gym") { LAYERS.gym = { kind: "gym", color: m.color, name: "헬스장 TV (시·군·구별 센터 수)", mids: ["gym_a"] }; return; }
+    LAYERS[m.layer] = { kind: "pt", pts: D.layers[m.layer], color: m.color, name: m.name, mids: [m.id] };
+  });
+  LAYERS.htv = { kind: "htv", color: MID.hospitaltv.color, name: "병원 대기실 TV (시·도별 대수)", mids: ["hospitaltv"] };
+  MID.hospitaltv.layer = "htv";
+
+  // ---------- 탭 ----------
+  var TABS = [{ id: "home", label: "전체 · 브랜드 분석" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
+    .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "qa", label: "문의 회신" }]);
+  var nav = document.getElementById("nav");
+  nav.innerHTML = TABS.map(function (t) {
+    if (t.sep) return '<span class="sep"></span>';
+    return '<button type="button" role="tab" data-tab="' + t.id + '" aria-selected="false">' + (t.color ? '<span class="ci" style="background:' + t.color + '">' + ic(PICO[t.id], "#fff", 11) + "</span>" : ic(TABI[t.id], "currentColor", 15)) + esc(t.label) + "</button>";
+  }).join("");
+
+  var panel = document.getElementById("panel");
+  var cur = { tab: "home", plan: "B", focus: null };
+
+  function barChart(c, color) {
+    var mx = Math.max.apply(null, c.values);
+    return '<div class="chart"><div class="ct">' + esc(c.title) + "</div>" + c.labels.map(function (l, i) {
+      var v = c.values[i], last = v === mx, dec = c.values.some(function (x) { return x % 1 !== 0; }), vs = dec ? v.toFixed(Math.max.apply(null, c.values.map(function (x) { var t = String(x).split(".")[1]; return t ? t.length : 0; }))) : String(v);
+      return '<div class="bar"><span class="bl">' + esc(l) + '</span><span class="bt"><span class="bf" style="width:' + (v / mx * 100).toFixed(1) + "%;background:" + (last ? color : "#cbd5e1") + '"></span></span><span class="bv">' + vs + (c.unit === "%" ? "%" : " " + esc(c.unit)) + "</span></div>";
+    }).join("") + '<div class="cs">출처: ' + esc(c.src) + "</div></div>";
+  }
+  function planBadges(mid) {
+    return ["A", "B", "C"].map(function (k) { var inn = PLAN[k].items.some(function (x) { return x.id === mid; }); return '<span class="pb' + (inn ? " in" : "") + '">' + k + "</span>"; }).join("");
+  }
+  function mediaCard(mid) {
+    var m = MID[mid];
+    var ptsN = m.layer === "gym" ? D.gym.length + "개 시·군·구" : m.layer === "htv" ? "시·도별" : m.layer ? cnt(D.layers[m.layer].length) + "곳" : null;
+    return '<div class="mcard" data-mid="' + mid + '"><div class="ph" style="background-image:url(assets/samsung/' + mid + '.jpg)"><span class="cat" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 12) + esc(m.cat) + '</span></div><div class="bd">' +
+      '<div class="nm"><span class="dot" style="background:' + m.color + '"></span>' + esc(m.name) + "</div>" +
+      '<div class="sc">' + esc(m.scale) + "</div>" +
+      '<div class="why2">' + esc(m.why) + "</div>" +
+      "<ul>" + m.audience.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" +
+      '<div class="row"><span class="k">운영</span><span class="v">' + esc(m.spec) + "</span></div>" +
+      '<div class="row"><span class="k">비용</span><span class="v">' + m.price.map(esc).join("<br>") + "</span></div>" +
+      '<div class="row"><span class="k">혜택</span><span class="v"><b>' + esc(m.benefit) + "</b></span></div>" +
+      '<div class="pl">예산안 포함 ' + planBadges(mid) + (ptsN ? '<span class="nomap">지도 ' + ptsN + "</span>" : '<span class="nomap">지도 미표시 (지점 목록 별도)</span>') + "</div>" +
+      "</div></div>";
+  }
+  function hookCards() {
+    panel.querySelectorAll(".mcard").forEach(function (el) {
+      el.addEventListener("click", function () { focusMedia(el.getAttribute("data-mid")); });
+    });
+    panel.querySelectorAll(".mcard .ph").forEach(function (el) {
+      var u = el.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, "");
+      var im = new Image(); im.onerror = function () { el.style.display = "none"; }; im.src = u;
+    });
+  }
+
+  function renderHome() {
+    var h = '<div class="sec"><div class="eyebrow">제안 한 줄</div><div class="h2">연금·ETF는 15초에 설명하기 어렵습니다.<br>오래 머무는 생활 공간에서, 타깃별로 다시 만납니다.</div>' +
+      '<div class="note" style="margin-top:0">교통 매체가 이동 중 \'스쳐 보는\' 노출이라면, 생활권 매체는 병원 대기 18분 · 카페 체류 30분 · 스크린골프 2~3시간처럼 \'머무는 시간\'의 노출입니다.</div></div>';
+    h += '<div class="sec"><div class="h3">KODEX · 브랜드 현황</div><div class="stat4">' + D.brand.map(function (b) { return '<div><div class="v">' + esc(b[1]) + '</div><div class="l">' + esc(b[0]) + '</div><div class="p">' + esc(b[2]) + "</div></div>"; }).join("") + "</div>" +
+      '<div class="note">출처: 한국거래소 집계 보도(비즈워치 2026.11·12), 삼성자산운용 발표·공식 홈페이지</div></div>';
+    h += '<div class="sec"><div class="h3">삼성 연금 가이드북의 3개 연령 페르소나 → 5개 생활 타깃</div><div class="gp">' + D.guide.map(function (g) { return '<span class="a">' + esc(g[0]) + "</span><span><b>" + esc(g[1]) + "</b> · “" + esc(g[2]) + "”</span>"; }).join("") + "</div>" +
+      '<div class="note">출처: 삼성자산운용 「THE ACTION BOOK 연금, Kodex하다」 2026년 1분기. 가이드북 연령 구분에 직장인·가족·여성 생활 동선을 더해 5개 타깃으로 나눴습니다.</div></div>';
+    h += '<div class="sec"><div class="h3">타깃을 누르면 근거 · 매체 · 지도가 바뀝니다</div><div class="tg">' + D.personas.map(function (p) {
+      return '<button type="button" data-go="' + p.id + '"><span class="ci ci28" style="background:' + p.color + '">' + ic(PICO[p.id], "#fff", 16) + '</span><span><div class="t1">' + esc(p.chip) + " · " + esc(p.keywords[0]) + '</div><div class="t2">' + esc(p.persona) + " — " + esc(p.product) + '</div></span><span class="t3">매체 ' + p.media.length + "</span></button>";
+    }).join("") + "</div></div>";
+    var totPts = 0; Object.keys(D.layers).forEach(function (k) { totPts += D.layers[k].length; });
+    h += '<div class="sec"><div class="h3">한눈에 보는 매체 규모</div><div class="stat4">' +
+      '<div><div class="v">' + D.media.length + '종</div><div class="l">제안 매체</div><div class="p">캠퍼스·오피스·주거·헬스케어·골프·피트니스</div></div>' +
+      '<div><div class="v">' + won(totPts + 598) + '곳</div><div class="l">지도 표시 설치처</div><div class="p">주소 기준 + 헬스장 598센터</div></div>' +
+      '<div><div class="v">8,054만~2억554만</div><div class="l">예산 3안 (월)</div><div class="p">정가 · VAT 별도</div></div>' +
+      '<div><div class="v">1,037만~3,607만회</div><div class="l">월 보장·예상 노출</div><div class="p">3안 합계</div></div></div></div>';
+    panel.innerHTML = h;
+    panel.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-go")); }); });
+    setLayers(Object.keys(LAYERS));
+  }
+  function renderPersona(p) {
+    var h = '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + "</b></div></div>";
+    h += '<div class="sec"><div class="h3">왜 이 타깃인가 — 공개 통계</div>' + p.why.map(function (w, i) {
+      return '<div class="why"><span class="n" style="background:' + p.color + '">' + (i + 1) + '</span><div><div class="c">' + esc(w[0]) + '</div><div class="d">' + esc(w[1]) + '</div><div class="s">' + esc(w[2]) + "</div></div></div>";
+    }).join("") + "</div>";
+    h += '<div class="sec"><div class="h3">데이터로 보기</div><div class="charts2">' + barChart(p.chart, p.color) + barChart(p.chart2, p.color) + "</div></div>";
+    h += '<div class="sec"><div class="h3">왜 이 공간에서 효과가 있나</div><div class="effect">' + esc(p.effect) + "</div></div>";
+    h += '<div class="eyebrow" style="margin:4px 2px 8px">이 타깃을 만나는 매체 ' + p.media.length + "종 — 카드를 누르면 지도에서 위치를 보여드립니다</div>" + p.media.map(mediaCard).join("");
+    panel.innerHTML = h; hookCards();
+    setLayers(layersOf(p.media));
+  }
+  function layersOf(mids) { var s = []; mids.forEach(function (id) { var l = MID[id].layer; if (l && s.indexOf(l) < 0) s.push(l); }); return s; }
+
+  function coverOf(ids) { var c = {}; D.personas.forEach(function (p) { c[p.id] = ids.filter(function (i) { return p.media.indexOf(i) >= 0; }).length; }); return c; }
+  function sumOf(ids) { var cost = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) imps += k.imps; else na++; }); return { cost: cost, imps: imps, na: na }; }
+  var SIM = PLAN.B.items.map(function (x) { return x.id; });
+  function renderPlan() {
+    var sim = cur.plan === "S", P = sim ? null : PLAN[cur.plan];
+    var h = '<div class="sec"><div class="h3">예산 3안 — 1개월 기준 · 매체 정가</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["A", "B", "C"].map(function (k) {
+      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div></button>";
+    }).join("") + '<button type="button" data-plan="S" aria-pressed="' + sim + '"><div class="pn">직접 구성</div><div class="pc" style="font-size:14px">시뮬레이션</div><div class="ps">매체를 골라 노출·CPM 계산</div></button></div></div>' +
+      '<div class="sec"><div class="h3">광고플레이 추천안 — 같은 예산대, 더 많은 노출</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
+      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div></button>";
+    }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
+      '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc)) + "</div></div>";
+    if (!sim && P.alt) {
+      var B0 = PLAN[P.base], li = function (ids, sign, col) { return ids.map(function (i) { var k = D.pkgs[i]; return '<tr><td><span style="color:' + col + ';font-weight:800">' + sign + "</span> <b>" + esc(MID[i].name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + cnt(k.imps) + '회</td><td class="r">' + won(Math.round(k.cost / k.imps * 1000)) + "원</td></tr>"; }).join(""); };
+      h += '<div class="sec"><div class="h3">바꾸는 매체 — ' + esc(B0.name.replace(" (추천)", "")) + ' 대비</div><table class="t"><thead><tr><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
+        li(P.out, "−", "#dc2626") + li(P.add, "+", "#16a34a") + "</tbody></table>" +
+        '<table class="t" style="margin-top:8px"><thead><tr><th></th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
+        "<tr><td>" + esc(B0.name.replace(" (추천)", "")) + '</td><td class="r">' + man(B0.cost) + '</td><td class="r">' + cnt(B0.imps) + '회</td><td class="r">' + won(B0.cpm) + "원</td></tr>" +
+        '<tr class="sum"><td>' + esc(P.name) + '</td><td class="r">' + man(P.cost) + '</td><td class="r">' + cnt(P.imps) + '회 (+' + P.dimps + '%)</td><td class="r">' + won(P.cpm) + "원</td></tr></tbody></table></div>";
+    }
+    var ids = sim ? SIM : P.items.map(function (x) { return x.id; });
+    var S = sumOf(ids), cov = coverOf(ids);
+    if (sim) {
+      h += '<div class="sec"><div class="h3">매체 선택 (기본 패키지 기준)</div><table class="t"><tbody>' + D.media.map(function (m) {
+        var k = D.pkgs[m.id], on = SIM.indexOf(m.id) >= 0;
+        return '<tr><td style="width:22px"><input type="checkbox" data-sim="' + m.id + '"' + (on ? " checked" : "") + '></td><td><b>' + esc(m.name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + (k.imps ? cnt(k.imps) + "회" : "—") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    } else {
+      h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성</div><table class="t"><thead><tr><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
+        P.items.map(function (x) { return "<tr><td><b>" + esc(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + cnt(x.imps) + "회</td></tr>"; }).join("") +
+        '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
+    }
+    h += '<div class="sec" id="simtot">' + totBlock(S, ids, cov) + "</div>";
+    if (!sim) h += '<div class="eyebrow" style="margin:4px 2px 8px">' + esc(P.name) + " 매체 상세</div>" + P.items.map(function (x) { return mediaCard(x.id); }).join("");
+    panel.innerHTML = h; hookCards();
+    panel.querySelectorAll("[data-plan]").forEach(function (b) { b.addEventListener("click", function () { cur.plan = b.getAttribute("data-plan"); renderPlan(); fitActive(); }); });
+    panel.querySelectorAll("[data-sim]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        var id = c.getAttribute("data-sim"), i = SIM.indexOf(id);
+        if (c.checked && i < 0) SIM.push(id); if (!c.checked && i >= 0) SIM.splice(i, 1);
+        document.getElementById("simtot").innerHTML = totBlock(sumOf(SIM), SIM, coverOf(SIM));
+        setLayers(layersOf(SIM));
+      });
+    });
+    setLayers(layersOf(ids));
+  }
+  function totBlock(S, ids, cov) {
+    var vat = Math.round(S.cost / 10);
+    return '<div class="h3">합계 · 효율 (' + ids.length + "개 매체)</div>" +
+      '<div class="tot"><div><div class="l">광고비</div><div class="v">' + man(S.cost) + '</div></div><div><div class="l">부가세 10%</div><div class="v">' + man(vat) + '</div></div><div><div class="l">집행 총액</div><div class="v">' + man(S.cost + vat) + "</div></div></div>" +
+      '<div class="tot" style="margin-top:6px"><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">월 보장·예상 노출</div><div class="v">' + cnt(S.imps) + '회</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.cost / S.imps * 1000)) + "원" : "—") + '</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return cov[p.id]; }).length + " / 5</div></div></div>" +
+      '<div class="cov" style="grid-template-columns:110px 1fr;margin-top:10px">' + D.personas.map(function (p) {
+        return '<span class="tn"><span class="cd" style="width:8px;height:8px;border-radius:50%;background:' + p.color + '"></span>' + esc(p.chip) + '</span><span class="cell ' + (cov[p.id] ? "y" : "n") + '" style="text-align:left;padding-left:8px">' + (cov[p.id] ? "매체 " + cov[p.id] + "종" : "미포함") + "</span>";
+      }).join("") + "</div>" +
+      (S.na ? '<div class="note">노출 산정이 어려운 매체 ' + S.na + "종은 노출 합계에서 제외했습니다.</div>" : "") +
+      '<div class="note">소재는 보유 영상 기준 매체별 규격 변환 포함. 기간(3·6개월)·수량 할인 적용 시 금액이 낮아집니다.</div>';
+  }
+  function renderCalc() {
+    var rows = D.media.map(function (m) { var k = D.pkgs[m.id]; return { m: m, k: k, cpm: k.imps ? k.cost / k.imps * 1000 : null }; });
+    var withC = rows.filter(function (r) { return r.cpm; }).sort(function (a, b) { return a.cpm - b.cpm; });
+    var mx = withC[withC.length - 1].cpm;
+    var h = '<div class="sec"><div class="h3">노출 산출 원칙</div><div class="note" style="margin-top:0">' +
+      "<b>월 노출(회)</b> = 1일 송출 횟수 × 설치 대수 × 운영 일수. 매체가 월 보장 노출을 제시한 경우 보장값을 그대로 씁니다.<br>" +
+      "<b>CPM</b> = 광고비 ÷ 월 노출 × 1,000. <b>도달 인원</b>은 매체 자료의 방문·시청 인원(중복 포함)이며 매체 간 합산하지 않습니다.<br>" +
+      "실제 송출은 집행 후 매체 송출 기록으로 보고합니다.</div></div>";
+    h += '<div class="sec"><div class="h3">매체 역할 — 도달형 vs 체류형</div><div class="note" style="margin-top:0">CPM이 낮은 <b style="color:#0b2a5b">도달형</b>(엘리베이터)으로 많이 보여주고, CPM은 높지만 오래 머무는 <b style="color:#c2410c">체류형</b>(병원·카페·헬스장·골프)에서 설명합니다. 두 역할을 섞는 것이 3안의 원칙입니다.</div>' +
+      '<div style="margin-top:8px">' + withC.map(function (r) {
+        var col = r.m.role === "도달" ? "#0b2a5b" : "#ea7a2b";
+        return '<div class="bar" style="grid-template-columns:130px 1fr 62px"><span class="bl" title="' + esc(r.m.name) + '">' + esc(r.m.name.replace(/\s*\(.*\)$/, "")) + '</span><span class="bt"><span class="bf" style="width:' + (r.cpm / mx * 100).toFixed(1) + "%;background:" + col + '"></span></span><span class="bv">' + won(Math.round(r.cpm)) + "원</span></div>";
+      }).join("") + '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:4px">기본 패키지 기준 CPM · 남색 도달형 / 주황 체류형</div></div>';
+    h += '<div class="sec"><div class="h3">매체별 산식 · 체류</div><table class="t"><thead><tr><th>매체 · 산식</th><th>체류</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
+      rows.map(function (r) { return "<tr><td><b>" + esc(r.m.name) + '</b><div class="sm">' + esc(r.k.label) + " · " + esc(r.k.calc) + '</div></td><td class="sm" style="color:#475569;white-space:nowrap">' + esc(r.m.dwell) + '</td><td class="r">' + (r.k.imps ? cnt(r.k.imps) + "회" : "—") + '</td><td class="r">' + (r.cpm ? won(Math.round(r.cpm)) + "원" : "—") + "</td></tr>"; }).join("") + "</tbody></table>" +
+      '<div class="note">약국은 월 25영업일, 대학 카페는 매체 제시 1일 90~100회 중 최소값 90회를 적용했습니다.</div></div>';
+    h += '<div class="sec"><div class="h3">안별 합계</div><table class="t"><thead><tr><th>안</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
+      D.plans.map(function (p) { return "<tr><td><b>" + esc(p.name) + '</b></td><td class="r">' + man(p.cost) + '</td><td class="r">' + cnt(p.imps) + '회</td><td class="r">' + won(p.cpm) + "원</td></tr>"; }).join("") + "</tbody></table></div>";
+    panel.innerHTML = h;
+    setLayers(Object.keys(LAYERS));
+  }
+  function logChart() {
+    var L = D.medlog, W = 400, H = 150, pl = 34, pb = 22, mx = Math.max.apply(null, L.plays), n = L.plays.length, bw = (W - pl - 4) / n;
+    var s = '<svg class="log" viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="일별 송출 횟수">';
+    [0, 0.5, 1].forEach(function (f) { var y = H - pb - (H - pb - 8) * f; s += '<line x1="' + pl + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#eef1f5"/><text x="' + (pl - 4) + '" y="' + (y + 3) + '" font-size="9" fill="#94a3b8" text-anchor="end">' + cnt(mx * f) + "</text>"; });
+    L.plays.forEach(function (v, i) {
+      var d = new Date(L.days[i]), wd = d.getDay(), hgt = (H - pb - 8) * v / mx, x = pl + 2 + i * bw, y = H - pb - hgt;
+      var col = wd === 0 ? "#cbd5e1" : wd === 6 ? "#93a8c9" : "#0b2a5b";
+      s += '<rect x="' + (x + 1) + '" y="' + y + '" width="' + Math.max(1, bw - 2) + '" height="' + hgt + '" rx="2" fill="' + col + '"><title>' + L.days[i] + " · " + won(v) + "회</title></rect>";
+      if (i % 7 === 0) s += '<text x="' + (x + bw / 2) + '" y="' + (H - 7) + '" font-size="9" fill="#64748b" text-anchor="middle">' + (d.getMonth() + 1) + "/" + d.getDate() + "</text>";
+    });
+    return s + "</svg>";
+  }
+  function renderOps() {
+    var h = '<div class="sec"><div class="h3">집행 일정 (제안)</div><div class="steps">' + [
+      ["매체 · 구성 확정", "예산안 선택 → 매체별 지면·기간 가용 확인 (확정 후 3영업일)"],
+      ["소재 기획 · 규격", "15초 기본, 매체별 가로·세로 규격 — 보유 영상 기준 규격 변환 포함"],
+      ["광고 심의", "금융투자상품 광고 심의(광고주 준법 절차) 완료본으로 매체 소재 심의 진행"],
+      ["소재 입고", "송출 3~7영업일 전 매체별 입고"],
+      ["송출 시작", "1월 연말정산·세액공제 시즌에 맞춰 '13월의 월급' 메시지 우선 송출 권장"],
+      ["결과 보고", "게첨·송출 사진, 매체별 송출 기록, 노출 집계 보고"]
+    ].map(function (s, i) { return '<div class="step"><span class="n">' + (i + 1) + '</span><div><div class="a">' + esc(s[0]) + '</div><div class="b">' + esc(s[1]) + "</div></div></div>"; }).join("") + "</div></div>";
+    h += '<div class="sec"><div class="h3">성과 측정 설계 — 3단계 KPI</div><table class="t"><thead><tr><th>단계</th><th>지표</th><th>데이터</th></tr></thead><tbody>' +
+      '<tr><td><b>1. 노출</b></td><td>보장 노출 대비 송출률 · 매체별 CPM · 설치처 수</td><td class="sm" style="color:#475569">매체 송출 기록 (광고플레이 보고)</td></tr>' +
+      '<tr><td><b>2. 반응</b></td><td>KODEX·연금 키워드 검색량 — 집행 지역 vs 비집행 지역</td><td class="sm" style="color:#475569">검색 트렌드 지역별 비교 (공개 도구)</td></tr>' +
+      '<tr><td><b>3. 전환</b></td><td>연금계좌·ETF 매수·앱 방문 지역별 증감</td><td class="sm" style="color:#475569">광고주 자체 데이터</td></tr></tbody></table>' +
+      '<div class="note">아파트·오피스·헬스장은 시·구 단위로 집행 지역을 나눌 수 있어, 집행 지역과 비집행 지역을 비교하는 방식으로 중간 KPI를 설계할 수 있습니다.</div></div>';
+    h += '<div class="sec"><div class="h3">결과 보고 — 제공 범위</div><div class="two"><div class="we"><b class="h">광고플레이가 제공</b>· 게첨·송출 현장 사진<br>· 매체별 송출 기록 (기기·일자별)<br>· 보장 노출 대비 실제 송출<br>· 매체 자료 기준 이용자 규모</div>' +
+      '<div class="you"><b class="h">광고주 자체 데이터로 확인</b>· 앱 설치·계좌 개설 증감<br>· 브랜드 검색량 변화<br>· 상품(ETF) 순매수·유입<br>· 캠페인 기간 전후 비교</div></div>' +
+      '<div class="note">옥외광고는 개별 계좌 개설로 직접 연결을 증명하기 어렵습니다. 송출·노출까지는 저희가, 전환 지표는 광고주 데이터로 함께 비교하는 방식을 권합니다.</div></div>';
+    h += '<div class="sec"><div class="eyebrow">보고 사례</div><div class="h3">병의원 메디컬보드 100대 · 일별 송출 기록 (2025년 9월)</div>' + logChart() +
+      '<div class="note">100대 월 합계 <b>' + won(D.medlog.plays.reduce(function (a, b) { return a + b; }, 0)) + '회</b> · 평일 <span style="color:#0b2a5b;font-weight:800">■</span> 토 <span style="color:#93a8c9;font-weight:800">■</span> 일 <span style="color:#cbd5e1;font-weight:800">■</span> — 병원 운영일에 맞춰 송출되는 패턴을 그대로 보여 드립니다. (실제 송출 기록, 광고주명 비공개)</div></div>';
+    panel.innerHTML = h;
+    setLayers(Object.keys(LAYERS));
+  }
+  function renderQA() {
+    var h = '<div class="sec"><div class="eyebrow">문의 사항 회신</div>' +
+      '<div class="qa"><div class="q">기존 집행 이력</div><div class="a">공개 자료 기준, 삼성자산운용의 옥외광고는 버스·지하철·도심 전광판 등 <b>교통·도심 매체 중심</b>입니다. 이번 제안의 생활권 매체(병원·카페·헬스장·스크린골프·엘리베이터) 집행 이력은 확인되지 않아 <b>신규 매체 발굴</b>에 해당합니다. 매체 확정 시 매체별 과거 집행 여부를 개별 확인해 회신드립니다.</div></div>' +
+      '<div class="qa"><div class="q">매체별 베네핏 · 예산 역제안</div><div class="a">동일 예산으로 노출을 늘리는 조건을 매체별로 정리했습니다.<ul>' +
+      ["unicafe", "gym_a", "office_a", "apt_a", "golf_b", "hospitaltv", "golfkiosk", "gvalley"].map(function (id) { return "<li><b>" + esc(MID[id].name) + "</b> — " + esc(MID[id].benefit) + "</li>"; }).join("") +
+      '</ul>집행 확정 시 매체별 추가 노출(서비스 구좌)·우수 지면 우선 배정을 협의해 드립니다. 예산 역제안은 <b>예산 3안</b>과, 같은 예산대에서 노출을 늘린 <b>광고플레이 추천안</b>(B+ · C+)으로 정리했습니다.<br><button type="button" class="btn" data-go="plan">예산안 · 추천안 보기</button></div></div>' +
+      '<div class="qa"><div class="q">매체 소개 · 운영 정보 · 예상 도달 · 산출근거</div><div class="a">타깃 탭마다 매체 카드(규모·이용자·운영·비용·혜택)를, <b>노출 산출근거</b> 탭에 산식과 1회당 비용을 정리했습니다.<br><button type="button" class="btn" data-go="calc">노출 산출근거 보기</button></div></div>' +
+      '<div class="qa"><div class="q">대학 카페 디지털 사이니지</div><div class="a"><b>현재 집행 가능합니다.</b> 전국 대학 카페 168곳(수도권 84곳), 43인치 가로형, 15초 · 매장당 1일 90~100회.<ul><li>매장당 월 15만원(10~40곳) → 14만(41~60) → 13만(61~80) → 11만(81~100) → 10만(101~120) → 9만(121~140) → 8만(141곳 이상)</li><li>예: 163곳 1개월 1,304만원 (VAT 별도)</li><li>컵홀더 결합 · 대학별 선별 가능</li></ul>' +
+      '<button type="button" class="btn" id="unidl">노출 가능 리스트 다운로드 (CSV)</button> <button type="button" class="btn ghost" id="unimap">지도에서 보기</button></div></div></div>';
+    panel.innerHTML = h;
+    panel.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-go")); }); });
+    document.getElementById("unidl").addEventListener("click", function () {
+      var rows = [["번호", "매장(캠퍼스)", "주소"]].concat(D.unilist.map(function (r, i) { return [i + 1, r[0], r[1]]; }));
+      var csv = "﻿" + rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "대학카페_사이니지_노출가능리스트_2026.csv"; a.click();
+    });
+    document.getElementById("unimap").addEventListener("click", function () { focusMedia("unicafe"); });
+    setLayers(["unicafe"]);
+  }
+
+  function setTab(id) {
+    cur.tab = id; cur.focus = null;
+    nav.querySelectorAll("button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === id)); });
+    var btn = nav.querySelector('[data-tab="' + id + '"]'); if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+    panel.scrollTop = 0;
+    if (id === "home") renderHome(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "ops") renderOps(); else if (id === "qa") renderQA();
+    decorateHeads(PID[id] ? PID[id].color : "#0b2a5b");
+    if (iw) iw.close();
+    fitActive();
+  }
+  nav.addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) setTab(b.getAttribute("data-tab")); });
+
+  // ---------- 지도 ----------
+  var map, iw, ov, active = [], hidden = {};
+  try {
+    map = new naver.maps.Map("map", { center: new naver.maps.LatLng(36.6, 127.6), zoom: 7, minZoom: 6, scaleControl: false, logoControlOptions: { position: naver.maps.Position.BOTTOM_LEFT }, mapDataControl: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.LEFT_BOTTOM, style: naver.maps.ZoomControlStyle.SMALL } });
+    iw = new naver.maps.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new naver.maps.Point(0, -8) });
+  } catch (e) { document.getElementById("err").style.display = "block"; }
+
+  function Overlay() { this.cv = document.createElement("canvas"); this.cv.style.position = "absolute"; this.cv.style.pointerEvents = "none"; this.hits = []; }
+  if (window.naver && naver.maps) {
+    Overlay.prototype = new naver.maps.OverlayView();
+    Overlay.prototype.onAdd = function () { this.getPanes().overlayLayer.appendChild(this.cv); };
+    Overlay.prototype.onRemove = function () { this.cv.remove(); };
+    Overlay.prototype.draw = function () {
+      var m = this.getMap(); if (!m) return;
+      var proj = this.getProjection(), sz = m.getSize(), b = m.getBounds(), pad = 300;
+      var tl = proj.fromCoordToOffset(new naver.maps.LatLng(b.getNE().lat(), b.getSW().lng()));
+      var ox = tl.x - pad, oy = tl.y - pad, W = sz.width + pad * 2, H = sz.height + pad * 2, dpr = window.devicePixelRatio || 1;
+      var cv = this.cv; cv.style.left = ox + "px"; cv.style.top = oy + "px"; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
+      var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var z = m.getZoom(), r = z <= 8 ? 2.2 : z <= 10 ? 3 : z <= 12 ? 4 : 5.5, hits = [], labels = [];
+      var LL = naver.maps.LatLng;
+      // 버블
+      active.forEach(function (k) {
+        var L = LAYERS[k]; if (!L || hidden[k] || L.kind === "pt") return;
+        var arr = L.kind === "gym" ? D.gym : D.htv;
+        arr.forEach(function (p) {
+          var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
+          var v = L.kind === "gym" ? p[3] : p[3], rad = L.kind === "gym" ? Math.max(7, Math.sqrt(v) * 4.2 * Math.max(1, (z - 7) * 0.55)) : Math.max(8, Math.sqrt(v) * (z <= 7 ? 0.9 : 1.15));
+          g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fillStyle = L.color + "33"; g.fill(); g.lineWidth = 2; g.strokeStyle = L.color; g.stroke();
+          if (z >= 9 || L.kind === "htv") labels.push({ t: L.kind === "gym" ? String(p[3]) : won(p[3]) + "대", x: x, y: y, v: v });
+          hits.push({ x: o.x, y: o.y, rr: rad, k: k, p: p });
+        });
+      });
+      // 점
+      active.forEach(function (k) {
+        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "pt") return;
+        g.fillStyle = L.color; g.strokeStyle = "#fff"; g.lineWidth = z >= 11 ? 1.4 : 0.8;
+        L.pts.forEach(function (p) {
+          var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
+          if (x < -10 || y < -10 || x > W + 10 || y > H + 10) return;
+          g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); if (z >= 9) g.stroke();
+          hits.push({ x: o.x, y: o.y, rr: Math.max(r, 6), k: k, p: p });
+        });
+      });
+      // 버블 라벨 — 점 위에 흰 테두리로, 큰 값부터 겹치지 않게 (겹치면 생략 · 클릭 시 확인)
+      var boxes = [];
+      g.font = "800 11px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+      labels.sort(function (a, b) { return b.v - a.v; }).forEach(function (l) {
+        var w = g.measureText(l.t).width + 6, bx = { l: l.x - w / 2, r: l.x + w / 2, t: l.y - 8, b: l.y + 8 };
+        if (boxes.some(function (o) { return !(bx.r < o.l || bx.l > o.r || bx.b < o.t || bx.t > o.b); })) return;
+        boxes.push(bx); g.lineWidth = 3.5; g.strokeStyle = "rgba(255,255,255,.95)"; g.strokeText(l.t, l.x, l.y); g.fillStyle = "#0f172a"; g.fillText(l.t, l.x, l.y);
+      });
+      this.hits = hits;
+    };
+    if (map) {
+      ov = new Overlay(); ov.setMap(map);
+      naver.maps.Event.addListener(map, "idle", function () { ov.draw(); });
+      naver.maps.Event.addListener(map, "zoom_changed", function () { ov.draw(); });
+      naver.maps.Event.addListener(map, "click", function (e) {
+        var o = ov.getProjection().fromCoordToOffset(e.coord), best = null, bd = 1e9;
+        ov.hits.forEach(function (h) { var d = Math.hypot(h.x - o.x, h.y - o.y); if (d <= h.rr + 2 && d < bd) { bd = d; best = h; } });
+        if (!best) { iw.close(); return; }
+        var L = LAYERS[best.k], p = best.p, html;
+        if (L.kind === "gym") html = '<div class="iw"><div class="m" style="color:' + L.color + '">헬스장 TV</div><div class="n">' + esc(p[2]) + '</div><div class="x">센터 ' + p[3] + "곳 · 패널 " + p[4] + "대</div></div>";
+        else if (L.kind === "htv") html = '<div class="iw"><div class="m" style="color:' + L.color + '">병원 대기실 TV</div><div class="n">' + esc(p[2]) + '</div><div class="x">설치 ' + won(p[3]) + "대</div></div>";
+        else html = '<div class="iw"><div class="m" style="color:' + L.color + '">' + esc(L.name) + '</div><div class="n">' + esc(p[2] || "설치처") + "</div></div>";
+        iw.setContent(html); iw.open(map, new naver.maps.LatLng(p[0], p[1]));
+      });
+    }
+  }
+  function setLayers(keys) { active = keys; hidden = {}; renderLegend(); if (ov) ov.draw(); }
+  function fitActive() {
+    if (!map) return;
+    var b = null;
+    active.forEach(function (k) {
+      if (hidden[k]) return; var L = LAYERS[k];
+      var arr = L.kind === "pt" ? L.pts : L.kind === "gym" ? D.gym : D.htv;
+      arr.forEach(function (p) { var ll = new naver.maps.LatLng(p[0], p[1]); if (!b) b = new naver.maps.LatLngBounds(ll, ll); else b.extend(ll); });
+    });
+    if (/[?&]z=metro/.test(location.search)) { map.setCenter(new naver.maps.LatLng(37.47, 126.98)); map.setZoom(10, false); return; }
+    if (b) map.fitBounds(b, { top: 30, right: 270, bottom: 30, left: 30 });
+  }
+  function focusMedia(mid) {
+    var m = MID[mid];
+    panel.querySelectorAll(".mcard").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-mid") === mid); });
+    if (!m.layer) return;
+    hidden = {}; active.forEach(function (k) { if (k !== m.layer) hidden[k] = true; });
+    if (active.indexOf(m.layer) < 0) active.push(m.layer);
+    renderLegend(); if (ov) ov.draw(); fitActive();
+  }
+  function renderLegend() {
+    var body = document.getElementById("lgbody");
+    var shown = active.map(function (k) {
+      var L = LAYERS[k], n = L.kind === "pt" ? L.pts.length : L.kind === "gym" ? 598 : 2365;
+      return '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : " bub") + '" style="background:' + L.color + ";border-color:" + L.color + '"></span>' + esc(L.name) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
+    }).join("");
+    var mids = cur.tab && PID[cur.tab] ? PID[cur.tab].media : cur.tab === "plan" ? (cur.plan === "S" ? SIM : PLAN[cur.plan].items.map(function (x) { return x.id; })) : D.media.map(function (m) { return m.id; });
+    var nomap = mids.filter(function (id) { return !MID[id].layer; }).map(function (id) { return MID[id].name; });
+    body.innerHTML = (shown || '<div class="nomap" style="border:0;margin:0;padding:0">표시할 위치 정보가 없습니다</div>') + (nomap.length ? '<div class="nomap">지도 미표시 (지점 목록 별도 제공): ' + nomap.map(esc).join(" · ") + "</div>" : "");
+    body.querySelectorAll("input[data-k]").forEach(function (c) { c.addEventListener("change", function () { var k = c.getAttribute("data-k"); if (c.checked) delete hidden[k]; else hidden[k] = true; if (ov) ov.draw(); }); });
+  }
+  document.getElementById("lgmin").addEventListener("click", function () { var lg = document.getElementById("legend"); lg.classList.toggle("min"); this.textContent = lg.classList.contains("min") ? "펼치기" : "접기"; });
+  if (window.innerWidth < 768 && !/shot=1/.test(location.search)) { document.getElementById("legend").classList.add("min"); document.getElementById("lgmin").textContent = "펼치기"; }
+
+  if (/[?&]shot=1/.test(location.search)) { document.querySelector("header").style.display = "none"; panel.style.display = "none"; document.getElementById("ap-copy").style.display = "none"; if (map) setTimeout(function () { naver.maps.Event.trigger(map, "resize"); fitActive(); if (/[?&]z=metro/.test(location.search)) { map.setCenter(new naver.maps.LatLng(37.47, 126.98)); map.setZoom(10); } }, 300); }
+  var h0 = (location.hash || "").replace("#", "");
+  setTab(TABS.some(function (t) { return t.id === h0; }) ? h0 : "home");
+  window.addEventListener("hashchange", function () { var h = location.hash.replace("#", ""); if (TABS.some(function (t) { return t.id === h; })) setTab(h); });
+})();
+</script>
+</body>
+</html>
