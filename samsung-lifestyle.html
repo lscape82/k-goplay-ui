@@ -65,6 +65,46 @@
     .mcard .ph .cat { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 800; color: #fff; padding: 3px 9px 3px 7px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
     .mcard .bd { padding: 11px 13px 12px; }
     .mcard .nm { font-size: 14.5px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; gap: 7px; }
+    .tgu { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tgu span { font-size: 12px; font-weight: 700; color: #334155; border: 1px solid; border-radius: 999px; padding: 3px 9px; background: #fff; }
+    #legend label .sw.rng { border-style: dashed; border-width: 2px; border-radius: 3px; }
+    .kgo { margin-top: 10px; width: 100%; display: flex; align-items: center; gap: 6px; justify-content: center; background: #eef3fb; color: #0b2a5b; border: 0; border-radius: 9px; padding: 9px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .kgo:hover { background: #e2eaf7; }
+    .kchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .kchips button { border: 1px solid #e2e8f0; background: #fff; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .kchips button .d { width: 8px; height: 8px; border-radius: 50%; }
+    .kchips button .c { color: #94a3b8; font-weight: 800; }
+    .kchips button[aria-pressed="true"] { background: #0b2a5b; color: #fff; border-color: #0b2a5b; }
+    .kchips button[aria-pressed="true"] .c { color: #b9c9e8; }
+    .khd { display: flex; align-items: center; gap: 9px; }
+    .khd .ki { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+    .khd b { font-size: 17px; color: #0f172a; }
+    .khd .kn { margin-left: auto; font-size: 13px; font-weight: 800; }
+    .nw { white-space: nowrap; }
+    .kmed { border: 1px solid #e5e9f0; border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: #fff; }
+    .kmed .mcard { border: 0; border-radius: 0; margin: 0; border-bottom: 1px solid #eef1f5; }
+    .ops { padding: 8px 13px 11px; }
+    .ops .or { display: grid; grid-template-columns: 66px 1fr; gap: 8px; font-size: 12px; line-height: 1.55; padding: 3px 0; }
+    .ops .ol { color: #64748b; font-weight: 800; white-space: nowrap; }
+    .ops .ov { color: #1f2937; font-weight: 600; }
+    .ops .or.bn .ov { color: #0b2a5b; font-weight: 800; }
+    .ops .btns { margin-top: 7px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .cs2 td .br { font-weight: 800; color: #0b2a5b; }
+    .case { border: 1px solid #e5e9f0; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+    .case .ch { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px; color: #0b2a5b; }
+    .case .ch span { font-size: 11.5px; color: #64748b; font-weight: 800; white-space: nowrap; }
+    .case .cw { font-size: 12.5px; color: #1f2937; font-weight: 700; margin-top: 4px; line-height: 1.55; }
+    .case .cn { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.55; }
+    .case .cimg { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+    .case .cimg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; }
+    .case .btn { margin-top: 8px; }
+    .case .cc { font-size: 12px; color: #0b2a5b; margin-top: 6px; line-height: 1.6; background: #f1f5fb; border-radius: 6px; padding: 5px 8px; }
+    .case .cc.r { background: #f8fafc; color: #475569; }
+    .mcard .cbadge { font-size: 11px; font-weight: 800; color: #b45309; background: #fef3c7; border-radius: 5px; padding: 2px 7px; margin-top: 5px; display: inline-block; }
+    .kd { font-size: 13px; color: #334155; margin: 9px 0; line-height: 1.6; }
+    .kmeta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .kmeta .rl { font-size: 11.5px; font-weight: 800; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 3px 9px; }
+    .kmeta .tg { border: 0; border-radius: 999px; padding: 3px 9px; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .t5 { display: grid; gap: 4px; }
     .t5r { display: grid; grid-template-columns: 10px 92px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; background: #fff; border: 1px solid #eef1f5; border-radius: 8px; padding: 7px 10px; cursor: pointer; font: inherit; }
     .t5r:hover { border-color: #cbd5e1; background: #f8fafc; }
@@ -127,6 +167,18 @@
     .plans .pn { font-size: 12px; font-weight: 800; color: #0b2a5b; }
     .plans .pc { font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; margin-top: 2px; }
     .plans .ps { font-size: 10.5px; color: #64748b; font-weight: 700; margin-top: 1px; }
+    .plans .pd { display: flex; gap: 3px; align-items: center; margin-top: 5px; }
+    .plans .pd span { width: 9px; height: 9px; border-radius: 50%; }
+    .plans .pd em { font-style: normal; font-size: 10.5px; color: #475569; font-weight: 800; margin-left: 4px; }
+    .pinc { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 10px; padding-top: 9px; border-top: 1px solid #eef1f5; font-size: 11.5px; font-weight: 800; }
+    .pinc .l { color: #64748b; margin-right: 2px; }
+    .pinc span.y, .pinc span.n { padding: 2px 7px; border-radius: 6px; }
+    .pinc span.n { background: #f8fafc; color: #cbd5e1; }
+    .pinc button { margin-left: auto; border: 0; background: none; color: #0b2a5b; font: inherit; font-weight: 800; cursor: pointer; }
+    .tmx th.c, .tmx td.c { text-align: center; white-space: nowrap; width: 44px; }
+    .tmx .on { background: #eef3fb; }
+    .tmx tr[data-go] { cursor: pointer; }
+    td.tgd span { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin: 1px 2px 1px 0; white-space: nowrap; }
     table.t { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.t th { text-align: left; color: #64748b; font-weight: 800; font-size: 11px; padding: 6px 5px; border-bottom: 1px solid #e2e8f0; }
     table.t td { padding: 7px 5px; border-bottom: 1px solid #f1f5f9; vertical-align: top; line-height: 1.45; }
@@ -315,10 +367,11 @@
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
   var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "골프": "#a16207", "피트니스": "#dc2626" };
   var ICO = {"sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
+  function escN(t) { return esc(t).replace(/\(([^)]*)\)/g, '<span class="nw">($1)</span>'); }
   function ic(n, c, s) { return '<svg class="ico" width="' + (s || 14) + '" height="' + (s || 14) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || "") + "</svg>"; }
   var CATI = { "캠퍼스": "graduation-cap", "오피스": "building-2", "주거": "house", "가족": "baby", "헬스케어": "stethoscope", "골프": "flag", "피트니스": "dumbbell" };
   var PICO = { p1: "sprout", p2: "briefcase", p3: "users", p4: "sparkles", p5: "sunset" };
-  var TABI = { home: "layout-dashboard", plan: "wallet", calc: "calculator", ops: "calendar-days", qa: "message-circle" };
+  var TABI = { home: "layout-dashboard", kinds: "layout-grid", plan: "wallet", calc: "calculator", ops: "calendar-days", cases: "history" };
   var HEADI = [["왜 이 타깃", "search"], ["데이터로", "chart-column"], ["효과", "trending-up"], ["브랜드 현황", "coins"], ["페르소나", "users"], ["타깃을 누르면", "mouse-pointer-click"], ["매체 규모", "layout-grid"],
     ["예산 3안", "wallet"], ["추천안", "sparkles"], ["바꾸는 매체", "arrow-left-right"], ["매체 선택", "list-checks"], ["구성", "layers"], ["합계", "sigma"], ["산출 원칙", "calculator"], ["매체 역할", "chart-column"], ["산식", "ruler"],
     ["일정", "calendar-days"], ["KPI", "chart-line"], ["결과 보고", "file-chart-column"], ["송출 기록", "chart-column"]];
@@ -338,7 +391,7 @@
     keys.forEach(function (k) { var L = LAYERS[k]; if (!L) return; L.color = L.kind === "gym" ? GYMC : GROUPED ? (CATC[MID[L.mids[0]].cat] || "#334155") : PAL[i++]; L.mids.forEach(function (id) { VC[id] = L.color; }); });
   }
   function colOf(mid) { return VC[mid] || null; }
-  function dotHTML(mid, cls) { var c = colOf(mid); return '<span class="' + cls + (c ? "" : " nomap") + '"' + (c ? ' style="background:' + c + '"' : ' title="지도 미표시 (지점 목록 별도 제공)"') + "></span>"; }
+  function dotHTML(mid, cls) { var c = colOf(mid); return '<span class="' + cls + (c ? "" : " nomap") + '"' + (c ? ' style="background:' + c + '"' : ' title="지도 미표시"') + "></span>"; }
   var GYMN = D.gym.reduce(function (a, p) { return a + p[3]; }, 0); // 헬스장 센터 수 (지역표 합계)
   var LAYERS = {}; // layerKey -> {pts, color, name, mids}
   D.media.forEach(function (m) {
@@ -350,8 +403,8 @@
   MID.hospitaltv.layer = "htv";
 
   // ---------- 탭 ----------
-  var TABS = [{ id: "home", label: "전체 · 제안 개요" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
-    .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "qa", label: "문의 회신" }]);
+  var TABS = [{ id: "home", label: "전체 · 제안 개요" }, { id: "kinds", label: "생활권 매체소개" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
+    .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
   var nav = document.getElementById("nav");
   nav.innerHTML = TABS.map(function (t) {
     if (t.sep) return '<span class="sep"></span>';
@@ -375,8 +428,8 @@
     var m = MID[mid], k = D.pkgs[mid];
     return '<div class="mcard" data-mid="' + mid + '" role="button" tabindex="0" aria-label="' + esc(m.name) + ' 상세 보기"><div class="th" style="--img:url(assets/samsung/' + mid + '.jpg)"><img src="assets/samsung/' + mid + '.jpg" alt="' + esc(m.name) + ' 현장 사진" loading="lazy"></div><div class="bd">' +
       '<div class="tp"><span class="chip" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 11) + esc(m.cat) + '</span><span class="chip rl">' + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + "</span></div>" +
-      '<div class="nm">' + dotHTML(mid, "dot") + esc(m.name) + "</div>" +
-      '<div class="sc">' + esc(m.scale) + "</div>" +
+      '<div class="nm">' + dotHTML(mid, "dot") + escN(m.name) + "</div>" +
+      '<div class="sc">' + esc(m.scale) + "</div>" + (m.case ? '<div class="cbadge">★ ' + esc(m.case) + "</div>" : "") +
       '<div class="kp"><span><b>월 노출</b>' + (k.imps ? cnt(k.imps) + "회" : "송출 기록 보고") + "</span>" + (k.imps ? "<span><b>CPM</b>" + won(Math.round(k.cost / k.imps * 1000)) + "원</span>" : "") + "<span><b>기본</b>" + won(k.cost / 1e4) + "만원</span></div>" +
       '<div class="pl"><span style="white-space:nowrap">예산안</span> ' + planBadges(mid) + '<span class="more">상세 보기 ›</span></div>' +
       "</div></div>";
@@ -405,23 +458,82 @@
       '<div class="note">삼성자산운용 연금 가이드북(THE ACTION BOOK, 2026 1분기)의 연령 구분(20~30대 · 30~40대 · 50~60대)에 직장인·가족·여성 생활 동선을 더해 나눴습니다. 누르면 타깃별 근거·매체로 이동합니다.</div></div>';
     var totPts = 0; Object.keys(D.layers).forEach(function (k) { totPts += D.layers[k].length; });
     h += '<div class="sec"><div class="h3">한눈에 보는 매체 규모</div><div class="stat4">' +
-      '<div><div class="v">' + D.media.length + '종</div><div class="l">제안 매체</div><div class="p">캠퍼스·오피스·주거·헬스케어·골프·피트니스</div></div>' +
-      '<div><div class="v">' + won(totPts + GYMN) + '곳</div><div class="l">지도 표시 설치처</div><div class="p">주소 기준 + 헬스장 ' + GYMN + '센터</div></div>' +
+      '<div><div class="v">' + D.media.length + '종</div><div class="l">제안 매체</div><div class="p">캠퍼스·오피스·주거·가족·헬스케어·골프·피트니스</div></div>' +
+      '<div><div class="v">' + won(totPts) + '곳</div><div class="l">지도 표시 설치처</div><div class="p">주소·지점 기준</div></div>' +
       '<div><div class="v">' + man(PLAN.A.cost).replace("원", "") + "~" + man(PLAN.C.cost).replace("원", "") + '</div><div class="l">예산 3안 (월)</div><div class="p">정가 · VAT 별도</div></div>' +
-      '<div><div class="v">' + cnt(PLAN.A.imps) + "~" + cnt(PLAN.C.imps) + '회</div><div class="l">월 보장·예상 노출</div><div class="p">3안 합계</div></div></div></div>';
+      '<div><div class="v">' + cnt(PLAN.A.imps) + "~" + cnt(PLAN.C.imps) + '회</div><div class="l">월 보장·예상 노출</div><div class="p">3안 합계</div></div></div>' +
+      '<button type="button" class="kgo" data-go="kinds">' + ic("layout-grid", "#0b2a5b", 14) + '생활권 매체소개 — 소재 규격 · 운영 · 베네핏 <span>›</span></button></div>';
     panel.innerHTML = h; hookGo();
     setLayers(Object.keys(LAYERS));
   }
+  // ---------- 매체 종류 ----------
+  var KD = {
+    "캠퍼스": "대학 캠퍼스 카페 · 스터디카페 · 대학 무인 복합기. 강의와 공부 사이 줄 서고 머무는 곳에서 2030을 매일 만납니다. 첫 연금 · 첫 ETF 메시지에 맞습니다.",
+    "오피스": "업무 빌딩 엘리베이터 · 지식산업센터 · 공유오피스. 출근 · 점심 · 퇴근으로 하루 4~6회 반복해서 봅니다. 세액공제 · 퇴직연금(IRP · TDF) 메시지에 맞습니다.",
+    "주거": "아파트 · 고급 주거빌딩 엘리베이터. 가족 모두가 하루 여러 번 타는 곳이고, 일부 상품은 구 단위로 집행 지역을 나눌 수 있습니다. 노후 · 자녀 자산 메시지에 맞습니다.",
+    "가족": "백화점 · 쇼핑몰 안 키즈 실내놀이터. 부모가 아이를 기다리며 2시간 넘게 머뭅니다. 자녀 명의 ETF · TDF 메시지에 맞습니다.",
+    "헬스케어": "병의원 대기실 · 피부과 · 성형외과 클리닉 · 약국. 진료를 기다리는 평균 18분 동안 화면을 정면으로 봅니다. 연금 수령 · 월배당 메시지에 맞습니다.",
+    "골프": "스크린골프 · 골프 룸 키오스크 · 프리미엄 골프연습장. 2~3시간 플레이 · 연습하는 3040 직장인과 5060 자산가를 만납니다.",
+    "피트니스": "수도권 대형 헬스장. 하루 110분 머물고 월 16회 방문하는 2030 · 여성 회원에게 반복해서 노출합니다."
+  };
+  var OPSL = [["cr", "소재 규격"], ["run", "송출 · 운영"], ["buy", "집행 조건"], ["ben", "베네핏"], ["rpt", "결과 보고"]];
+  function opsBlock(mid) {
+    var o = MID[mid].ops || {}, k = D.pkgs[mid];
+    return '<div class="ops">' + OPSL.filter(function (r) { return o[r[0]]; }).map(function (r) {
+      return '<div class="or' + (r[0] === "ben" ? " bn" : "") + '"><span class="ol">' + r[1] + '</span><span class="ov">' + esc(o[r[0]]) + "</span></div>";
+    }).join("") + '<div class="or"><span class="ol">노출 산식</span><span class="ov">' + esc(k.label) + " · " + esc(k.calc) + (k.imps ? " → 월 " + cnt(k.imps) + "회 · CPM " + won(Math.round(k.cost / k.imps * 1000)) + "원" : "") + "</span></div>" +
+      (mid === "unicafe" ? '<div class="btns"><button type="button" class="btn" data-uni="dl">노출 가능 리스트 다운로드 (CSV)</button><button type="button" class="btn ghost" data-uni="map">지도에서 보기</button></div>' : "") + "</div>";
+  }
+  function hookUni() {
+    panel.querySelectorAll("[data-uni]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (b.getAttribute("data-uni") === "map") { focusMedia("unicafe"); return; }
+        var rows = [["번호", "매장(캠퍼스)", "주소"]].concat(D.unilist.map(function (r, i) { return [i + 1, r[0], r[1]]; }));
+        var csv = "\ufeff" + rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "대학카페_사이니지_노출가능리스트_2026.csv"; a.click();
+      });
+    });
+  }
+  function renderKinds(sel) {
+    var cats = Object.keys(CATC), show = sel ? [sel] : cats;
+    var h = '<div class="sec"><div class="eyebrow">생활권 매체소개</div><div class="h2">' + cats.length + "개 분류 " + D.media.length + "종 — 머무는 곳마다 만나는 사람이 다릅니다</div>" +
+      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 지도에 표시됩니다.</div>' +
+      '<div class="kchips"><button type="button" data-k="" aria-pressed="' + !sel + '">전체 <span class="c">' + D.media.length + "</span></button>" + cats.map(function (c) {
+        var n = D.media.filter(function (m) { return m.cat === c; }).length;
+        return '<button type="button" data-k="' + c + '" aria-pressed="' + (sel === c) + '"><span class="d" style="background:' + CATC[c] + '"></span>' + c + ' <span class="c">' + n + "</span></button>";
+      }).join("") + "</div></div>";
+    var mids = [];
+    show.forEach(function (c) {
+      var ms = D.media.filter(function (m) { return m.cat === c; }), roles = [], tg = [];
+      ms.forEach(function (m) { mids.push(m.id); var r = m.role === "도달" ? "도달형" : "체류형"; if (roles.indexOf(r) < 0) roles.push(r); D.personas.forEach(function (p) { if (p.media.indexOf(m.id) >= 0 && tg.indexOf(p) < 0) tg.push(p); }); });
+      h += '<div class="sec ksec" style="border-top:4px solid ' + CATC[c] + '"><div class="khd"><span class="ki" style="background:' + CATC[c] + '">' + ic(CATI[c], "#fff", 15) + "</span><b>" + c + '</b><span class="kn" style="color:' + CATC[c] + '">' + ms.length + "종</span></div>" +
+        '<div class="kd">' + esc(KD[c] || "") + "</div>" +
+        '<div class="kmeta"><span class="rl">' + roles.join(" · ") + "</span>" + tg.map(function (p) { return '<button type="button" class="tg" data-go="' + p.id + '" style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip) + " ›</button>"; }).join("") + "</div></div>" +
+        ms.map(function (m) { return '<div class="kmed">' + mediaCard(m.id) + opsBlock(m.id) + "</div>"; }).join("");
+    });
+    h += '<div class="cs" style="font-size:10.5px;color:#94a3b8;margin:2px 2px 10px">매체 정가 · VAT 별도 · 기본 패키지 기준 (2026.12) · 카드를 누르면 사진 · 규격 · 전체 단가 · PDF</div>';
+    panel.innerHTML = h; hookCards(); hookGo(); hookUni(); panel.scrollTop = 0;
+    panel.querySelectorAll(".kchips button").forEach(function (b) { b.addEventListener("click", function () { renderKinds(b.getAttribute("data-k") || null); }); });
+    setLayers(sel ? layersOf(mids) : Object.keys(LAYERS));
+    decorateHeads("#0b2a5b");
+  }
+
   function renderPersona(p) {
-    var h = tsel(p.id) + '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + '</b></div><div class="effect" style="margin-top:8px">' + esc(p.effect) + "</div></div>";
+    var h = tsel(p.id) + '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + '</b></div><div class="effect" style="margin-top:8px">' + esc(p.effect) + "</div>" +
+      '<div class="pinc"><span class="l">예산안 포함</span>' + ["A", "B", "C", "BP", "CP"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<span class="' + (n ? "y" : "n") + '"' + (n ? ' style="background:' + p.color + '1a;color:' + p.color + '"' : "") + ">" + esc(PLAN[k].name.split(" ")[0]) + " " + (n ? n + "종" : "—") + "</span>"; }).join("") + '<button type="button" data-go="plan">예산안 보기 ›</button></div></div>';
     paint(layersOf(p.media));
-    h += '<div class="sec"><div class="h3">왜 이 타깃인가 — 상품 수요 공개 통계</div>' + p.why.map(function (w, i) {
-      return '<div class="why"><span class="n" style="background:' + p.color + '">' + (i + 1) + '</span><div><div class="c">' + esc(w[0]) + '</div><div class="d">' + esc(w[1]) + '</div><div class="s">' + esc(w[2]) + "</div></div></div>";
-    }).join("") + '<div class="charts2" style="margin-top:10px;padding-top:10px;border-top:1px solid #eef1f5">' + barChart(p.chart, p.color) + barChart(p.chart2, p.color) + "</div></div>";
-    h += '<div class="sec"><div class="h3">왜 이 매체인가 — 이 타깃이 실제로 머무는 곳</div><div class="note" style="margin:0 0 6px">위 통계는 \'왜 이 연령대인가\'의 근거이고, 매체 선정 근거는 아래 매체별 이용자 자료입니다.</div><div class="fitt">' +
+    h += '<div class="sec"><div class="h3">왜 이 매체인가 — 이 타깃이 실제로 머무는 곳</div><div class="note" style="margin:0 0 6px">매체별 이용자 자료로 고른 매체입니다. 타깃 선정 근거(공개 통계)는 아래와 <b>예산안 · 추천안</b> 탭에 있습니다.</div><div class="fitt">' +
       p.media.map(function (mid) { var m = MID[mid]; return '<div class="fitr" data-mid="' + mid + '" role="button" tabindex="0">' + dotHTML(mid, "dt") + '<span class="fn">' + esc(m.name.split(" (")[0]) + '</span><span class="fe">' + esc(m.fit) + '</span><span class="fd">' + esc(m.dwell) + "</span></div>"; }).join("") +
       '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">출처: 각 매체 이용자·설치 자료 (2026.12 기준) · ○ = 지도 미표시 매체</div></div>';
     h += '<div class="eyebrow" style="margin:4px 2px 8px">이 타깃을 만나는 매체 ' + p.media.length + "종 — 카드를 누르면 상세 정보 · 노출 근거 · PDF</div>" + p.media.map(mediaCard).join("");
+    h += '<div class="sec"><div class="h3">왜 이 타깃인가 — 타깃 선정 근거 (상품 수요 공개 통계)</div>' + p.why.map(function (w, i) {
+      return '<div class="why"><span class="n" style="background:' + p.color + '">' + (i + 1) + '</span><div><div class="c">' + esc(w[0]) + '</div><div class="d">' + esc(w[1]) + '</div><div class="s">' + esc(w[2]) + "</div></div></div>";
+    }).join("") + '<div class="charts2" style="margin-top:10px;padding-top:10px;border-top:1px solid #eef1f5">' + barChart(p.chart, p.color) + barChart(p.chart2, p.color) + "</div></div>";
+    var TG = D.tgeo && D.tgeo[p.id];
+    if (TG) h += '<div class="sec"><div class="h3">타깃 권역 — 지도 점선 범위</div><div class="note" style="margin:0 0 8px">' + esc(TG.rule) + '</div><div class="tgu">' +
+      TG.units.map(function (u) { return '<span style="border-color:' + p.color + '40">' + esc(u[0]) + (u[1] != null ? ' <b style="color:' + p.color + '">' + u[1] + "%</b>" : "") + "</span>"; }).join("") +
+      '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">출처: ' + esc(TG.src) + (TG.avg != null ? " · 수도권 평균 " + TG.avg + "%" : "") + ' · 지역 선택이 가능한 매체는 이 범위 안에서 우선 선별</div></div>';
     panel.innerHTML = h; hookCards(); hookGo();
     panel.querySelectorAll(".fitr").forEach(function (el) { el.addEventListener("click", function () { openDetail(el.getAttribute("data-mid")); }); el.addEventListener("keydown", function (e) { if (e.key === "Enter") openDetail(el.getAttribute("data-mid")); }); });
     setLayers(layersOf(p.media));
@@ -431,15 +543,29 @@
   function coverOf(ids) { var c = {}; D.personas.forEach(function (p) { c[p.id] = ids.filter(function (i) { return p.media.indexOf(i) >= 0; }).length; }); return c; }
   function sumOf(ids) { var cost = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) imps += k.imps; else na++; }); return { cost: cost, imps: imps, na: na }; }
   var SIM = PLAN.B.items.map(function (x) { return x.id; });
+  function pcov(x) { return coverOf(x.items.map(function (i) { return i.id; })); }
+  function tdots(x) { var c = pcov(x); return '<div class="pd">' + D.personas.map(function (p) { return '<span title="' + esc(p.chip) + '" style="background:' + (c[p.id] ? p.color : "#e2e8f0") + '"></span>'; }).join("") + '<em>타깃 ' + D.personas.filter(function (p) { return c[p.id]; }).length + "/" + D.personas.length + "</em></div>"; }
+  function mtd(mid) { return D.personas.filter(function (p) { return p.media.indexOf(mid) >= 0; }).map(function (p) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip.replace(/ .*/, "") === p.chip ? p.chip : p.chip) + "</span>"; }).join(""); }
+  function covLine(P) { var c = pcov(P), out = D.personas.filter(function (p) { return !c[p.id]; }); return '<br><span style="color:#0b2a5b;font-weight:800">커버 타깃 ' + (D.personas.length - out.length) + "/" + D.personas.length + "</span>" + (out.length ? " — " + out.map(function (p) { return esc(p.chip); }).join(" · ") + " 미포함 (해당 타깃 매체가 이 안에 없음)" : " — 5개 타깃 모두 포함"); }
+  function tmatrix() {
+    var ks = ["A", "B", "C", "BP", "CP"];
+    return '<div class="sec"><div class="h3">타깃 선정 × 예산안 — 안마다 어떤 타깃을 몇 개 매체로 만나는가</div>' +
+      '<div class="note" style="margin:0 0 8px">5개 타깃은 연금 · ETF 상품 수요 공개 통계로 선정했습니다 (타깃별 근거 3개는 각 타깃 탭). 칸의 숫자 = 그 안에 들어간 해당 타깃 매체 수.</div>' +
+      '<table class="t tmx"><thead><tr><th>타깃 · 선정 근거</th>' + ks.map(function (k) { return '<th class="c' + (k === cur.plan ? " on" : "") + '">' + esc(PLAN[k].name.split(" ")[0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      D.personas.map(function (p) {
+        return '<tr data-go="' + p.id + '"><td><b style="color:' + p.color + '">' + esc(p.chip) + '</b><div class="sm">' + esc(p.why[0][0]) + "</div></td>" + ks.map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<td class="c' + (k === cur.plan ? " on" : "") + '">' + (n ? '<b style="color:' + p.color + '">' + n + "종</b>" : '<span style="color:#cbd5e1">—</span>') + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>";
+  }
   function renderPlan() {
     var sim = cur.plan === "S", P = sim ? null : PLAN[cur.plan];
     var h = '<div class="sec"><div class="h3">예산 3안 — 1개월 기준 · 매체 정가</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["A", "B", "C"].map(function (k) {
-      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div></button>";
+      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
     }).join("") + '<button type="button" data-plan="S" aria-pressed="' + sim + '"><div class="pn">직접 구성</div><div class="pc" style="font-size:14px">시뮬레이션</div><div class="ps">매체를 골라 노출·CPM 계산</div></button></div></div>' +
       '<div class="sec"><div class="h3">광고플레이 추천안 — 같은 예산대, 더 많은 노출</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
-      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div></button>";
+      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
     }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
-      '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc)) + "</div></div>";
+      tmatrix() +
+      '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc) + covLine(P)) + "</div></div>";
     if (!sim && P.alt) {
       var B0 = PLAN[P.base], li = function (ids, sign, col) { return ids.map(function (i) { var k = D.pkgs[i]; return '<tr data-mid="' + i + '"><td><span style="color:' + col + ';font-weight:800">' + sign + "</span> <b>" + esc(MID[i].name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + cnt(k.imps) + '회</td><td class="r">' + won(Math.round(k.cost / k.imps * 1000)) + "원</td></tr>"; }).join(""); };
       h += '<div class="sec"><div class="h3">바꾸는 매체 — ' + esc(B0.name.replace(" (추천)", "")) + ' 대비</div><table class="t"><thead><tr><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
@@ -453,15 +579,15 @@
     if (sim) {
       h += '<div class="sec"><div class="h3">매체 선택 (기본 패키지 기준)</div><table class="t"><tbody>' + D.media.map(function (m) {
         var k = D.pkgs[m.id], on = SIM.indexOf(m.id) >= 0;
-        return '<tr><td style="width:22px"><input type="checkbox" data-sim="' + m.id + '"' + (on ? " checked" : "") + '></td><td><b>' + esc(m.name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + (k.imps ? cnt(k.imps) + "회" : "—") + "</td></tr>";
+        return '<tr><td style="width:22px"><input type="checkbox" data-sim="' + m.id + '"' + (on ? " checked" : "") + '></td><td><b>' + escN(m.name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + (k.imps ? cnt(k.imps) + "회" : "—") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
     } else {
-      h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
-        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + esc(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + cnt(x.imps) + "회</td></tr>"; }).join("") +
-        '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
+      h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th>타깃</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
+        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + escN(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="tgd">' + mtd(x.id) + '</td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + cnt(x.imps) + "회</td></tr>"; }).join("") +
+        '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td></td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
     }
     h += '<div class="sec" id="simtot">' + totBlock(S, ids, cov) + "</div>";
-    panel.innerHTML = h; hookCards();
+    panel.innerHTML = h; hookCards(); hookGo();
     panel.querySelectorAll("[data-plan]").forEach(function (b) { b.addEventListener("click", function () { cur.plan = b.getAttribute("data-plan"); renderPlan(); }); });
     panel.querySelectorAll("[data-sim]").forEach(function (c) {
       c.addEventListener("change", function () {
@@ -498,7 +624,7 @@
         return '<div class="bar" style="grid-template-columns:130px 1fr 62px"><span class="bl" title="' + esc(r.m.name) + '">' + esc(r.m.name.replace(/\s*\(.*\)$/, "")) + '</span><span class="bt"><span class="bf" style="width:' + Math.min(100, r.cpm / mx * 100).toFixed(1) + "%;background:" + col + '"></span></span><span class="bv">' + won(Math.round(r.cpm)) + "원</span></div>";
       }).join("") + '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:4px">기본 패키지 기준 CPM · 남색 도달형 / 주황 체류형</div></div>';
     h += '<div class="sec"><div class="h3">매체별 산식 · 체류</div><table class="t"><thead><tr><th>매체 · 산식</th><th>체류</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
-      rows.map(function (r) { return "<tr><td><b>" + esc(r.m.name) + '</b><div class="sm">' + esc(r.k.label) + " · " + esc(r.k.calc) + '</div></td><td class="sm" style="color:#475569;white-space:nowrap">' + esc(r.m.dwell) + '</td><td class="r">' + (r.k.imps ? cnt(r.k.imps) + "회" : "—") + '</td><td class="r">' + (r.cpm ? won(Math.round(r.cpm)) + "원" : "—") + "</td></tr>"; }).join("") + "</tbody></table>" +
+      rows.map(function (r) { return "<tr><td><b>" + escN(r.m.name) + '</b><div class="sm">' + esc(r.k.label) + " · " + esc(r.k.calc) + '</div></td><td class="sm" style="color:#475569;white-space:nowrap">' + esc(r.m.dwell) + '</td><td class="r">' + (r.k.imps ? cnt(r.k.imps) + "회" : "—") + '</td><td class="r">' + (r.cpm ? won(Math.round(r.cpm)) + "원" : "—") + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<div class="note">약국은 월 25영업일, 대학 카페는 매체 제시 1일 90~100회 중 최소값 90회를 적용했습니다.</div></div>';
     h += '<div class="sec"><div class="h3">안별 합계</div><table class="t"><thead><tr><th>안</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
       D.plans.map(function (p) { return "<tr><td><b>" + esc(p.name) + '</b></td><td class="r">' + man(p.cost) + '</td><td class="r">' + cnt(p.imps) + '회</td><td class="r">' + won(p.cpm) + "원</td></tr>"; }).join("") + "</tbody></table></div>";
@@ -539,25 +665,39 @@
     panel.innerHTML = h;
     setLayers(Object.keys(LAYERS));
   }
-  function renderQA() {
-    var h = '<div class="sec"><div class="eyebrow">문의 사항 회신</div>' +
-      '<div class="qa"><div class="q">기존 집행 이력</div><div class="a">공개 자료 기준, 삼성자산운용의 옥외광고는 버스·지하철·도심 전광판 등 <b>교통·도심 매체 중심</b>입니다. 생활권 매체 중에서는 <b>오피스 엘리베이터 B에 KODEX ETF 집행 사례</b>가 있으며(매체 집행 사례집, 같은 매체에 타 운용사 ETF도 집행), 그 외 병원·카페·헬스장·골프·아파트 매체는 집행 이력이 확인되지 않아 <b>신규 매체 발굴</b>에 해당합니다. 매체 확정 시 매체별 과거 집행 여부를 개별 확인해 회신드립니다.</div></div>' +
-      '<div class="qa"><div class="q">매체별 베네핏 · 예산 역제안</div><div class="a">동일 예산으로 노출을 늘리는 조건을 매체별로 정리했습니다.<ul>' +
-      ["unicafe", "office_a", "apt_a", "golf_b", "hospitaltv", "golfkiosk", "gvalley"].map(function (id) { return "<li><b>" + esc(MID[id].name) + "</b> — " + esc(MID[id].benefit) + "</li>"; }).join("") +
-      '</ul>집행 확정 시 매체별 추가 노출(서비스 구좌)·우수 지면 우선 배정을 협의해 드립니다. 예산 역제안은 <b>예산 3안</b>과, 같은 예산대에서 노출을 늘린 <b>광고플레이 추천안</b>(B+ · C+)으로 정리했습니다.<br><button type="button" class="btn" data-go="plan">예산안 · 추천안 보기</button></div></div>' +
-      '<div class="qa"><div class="q">매체 소개 · 운영 정보 · 예상 도달 · 산출근거</div><div class="a">타깃 탭마다 매체 카드(규모·이용자·운영·비용·혜택)를, <b>노출 산출근거</b> 탭에 산식과 1회당 비용을 정리했습니다.<br><button type="button" class="btn" data-go="calc">노출 산출근거 보기</button></div></div>' +
-      '<div class="qa"><div class="q">대학 카페 디지털 사이니지</div><div class="a"><b>현재 집행 가능합니다.</b> 전국 대학 카페 168곳(수도권 84곳), 43인치 가로형, 15초 · 매장당 1일 90~100회.<ul><li>매장당 월 15만원(10~40곳) → 14만(41~60) → 13만(61~80) → 11만(81~100) → 10만(101~120) → 9만(121~140) → 8만(141곳 이상)</li><li>예: 163곳 1개월 1,304만원 (VAT 별도)</li><li>컵홀더 결합 · 대학별 선별 가능</li></ul>' +
-      '<button type="button" class="btn" id="unidl">노출 가능 리스트 다운로드 (CSV)</button> <button type="button" class="btn ghost" id="unimap">지도에서 보기</button></div></div></div>';
-    panel.innerHTML = h;
-    panel.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-go")); }); });
-    document.getElementById("unidl").addEventListener("click", function () {
-      var rows = [["번호", "매장(캠퍼스)", "주소"]].concat(D.unilist.map(function (r, i) { return [i + 1, r[0], r[1]]; }));
-      var csv = "﻿" + rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
-      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "대학카페_사이니지_노출가능리스트_2026.csv"; a.click();
-    });
-    document.getElementById("unimap").addEventListener("click", function () { focusMedia("unicafe"); });
-    setLayers(["unicafe"]);
+  var FINC = [
+    ["office_b", "삼성자산운용 KODEX ETF · 타 자산운용사 ETF · 증권 · 은행", "같은 매체에 자산운용 ETF 집행 이력 — 금융 소재 심의 · 송출 경험 보유"],
+    ["office_a", "국민은행 · 미래에셋증권 · 신한투자증권", "업무지구 직장인 대상 금융 브랜드 집행"],
+    ["office_c", "미래에셋증권 (풀스크린)", "오피스 엘리베이터 풀스크린 금융 집행"],
+    ["hospitaltv", "삼성생명 · 삼성화재 · 신한은행 · 삼성카드 등", "병원 대기 시간에 보험 · 은행 · 카드 집행"],
+    ["medical", "토스 · 보험사 등", "병의원 고소득 환자층 대상 금융 브랜드 진행"]
+  ];
+  function caseImgs(a) { return a.length ? '<div class="cimg">' + a.map(function (k) { return '<a href="assets/samsung/case/' + k + '.jpg" target="_blank" rel="noopener"><img src="assets/samsung/case/' + k + '.jpg" alt="집행 현장 사진" loading="lazy"></a>'; }).join("") + "</div>" : ""; }
+  function caseCost(c) {
+    var h = "";
+    if (c.cost) { var t = c.cost.reduce(function (a, x) { return a + x[1]; }, 0); h += '<div class="cc"><b>' + esc(c.costsrc || "집행비용") + "</b> " + c.cost.map(function (x) { return '<span class="nw">' + esc(x[0]) + " " + man(x[1]) + "</span>"; }).join(" · ") + (c.cost.length > 1 ? ' → <b class="nw">합계 ' + man(t) + "</b>" : "") + "</div>"; }
+    if (c.ref) h += '<div class="cc r">' + esc(c.ref) + "</div>";
+    return h;
   }
+  function renderCases() {
+    var C = D.cases;
+    var h = '<div class="sec"><div class="eyebrow">집행사례</div><div class="h2">삼성자산운용 2026 옥외광고 집행사례</div>' +
+      '<div class="note" style="margin-top:0">이번 제안 매체 중 <b>아파트 엘리베이터 B는 2026년 4~8월 5개월 연속 집행</b>한 매체입니다. 그 밖에 지하철 · 역사 · 버스 등 출퇴근 동선 매체에서 KODEX ETF · 연금 메시지를 집행했습니다.</div>' +
+      C.own.map(function (c) {
+        return '<div class="case"' + (c.mid ? ' data-mid="' + c.mid + '"' : "") + '><div class="ch"><b>' + esc(c.media) + '</b><span>' + esc(c.when) + '</span></div><div class="cw">' + esc(c.what) + '</div><div class="cn">' + esc(c.note) + "</div>" + caseCost(c) + caseImgs(c.img) +
+          (c.mid ? '<button type="button" class="btn ghost" data-open="' + c.mid + '">이번 제안의 ' + esc(MID[c.mid].name.split(" (")[0]) + " 보기 ›</button>" : "") + "</div>";
+      }).join("") + "</div>";
+    h += '<div class="sec"><div class="h3">삼성 금융 계열 집행사례</div>' + C.group.map(function (c) {
+      return '<div class="case"><div class="ch"><b>' + esc(c.brand) + " · " + esc(c.media) + '</b><span>' + esc(c.when) + '</span></div><div class="cw">' + esc(c.what) + "</div>" + caseImgs(c.img) + "</div>";
+    }).join("") + "</div>";
+    h += '<div class="sec"><div class="h3">제안 매체의 금융 브랜드 집행사례</div><div class="note" style="margin:0 0 8px">제안 매체 중 금융 브랜드 집행 이력이 있는 매체입니다. 출처: 각 매체 집행 사례 자료 (2026.12 기준).</div>' +
+      '<table class="t cs2"><thead><tr><th>매체</th><th>집행 브랜드</th><th>의미</th></tr></thead><tbody>' +
+      FINC.map(function (r) { return '<tr data-mid="' + r[0] + '"><td><b>' + escN(MID[r[0]].name) + '</b></td><td class="br">' + esc(r[1]) + '</td><td class="sm" style="color:#475569">' + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    panel.innerHTML = h; hookCards();
+    panel.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function () { openDetail(b.getAttribute("data-open")); }); });
+    setLayers(layersOf(["apt_b"].concat(FINC.map(function (r) { return r[0]; }))));
+  }
+
 
 
   // ===== 지도 보기 범위 — 모든 탭·안 전환 시 같은 초기 화면 =====
@@ -651,7 +791,7 @@
     else { var rp = regionPairs(m.scale); if (rp.length >= 2) dist = '<div class="lbl" style="margin-top:0">지역별 (매체 자료)</div>' + hbars(rp.map(function (r) { return [r[0], r[1]]; }), (colOf(mid) || CATC[m.cat]), rp[0][2] || (/\d기/.test(m.scale) ? "기" : "")); }
     var ptsN = m.layer === "gym" ? GYMN + "센터 · " + D.gym.length + "개 시·군·구" : m.layer === "htv" ? "17개 시·도 2,365대" : m.layer ? cnt(D.layers[m.layer].length) + "곳 (주소 기준)" : null;
     h += '<div class="msec">' + mt("map-pin", "설치 분포", ptsN ? "지도 표시 " + ptsN : "지도 미표시") + '<div style="font-size:12.5px;color:#334155;line-height:1.6;margin-bottom:6px">' + esc(m.scale) + "</div>" + dist +
-      (ptsN ? "" : '<div class="mnote">설치 지점 목록은 집행 검토 시 별도로 드립니다.</div>') + "</div>";
+      (ptsN ? "" : '<div class="mnote">매체가 설치처 목록을 공개하지 않는 패키지 상품이라 지도에 표시하지 않았습니다 (전국 매장 송출 · 빌딩 지정 불가).</div>') + "</div>";
     // 운영·비용
     h += '<div class="msec full">' + mt("wallet", "운영 · 비용 · 혜택", "1개월 정가 · VAT 별도") +
       '<div class="mrow"><span class="k">운영</span><span class="v">' + esc(m.spec) + "</span></div>" +
@@ -715,7 +855,7 @@
     nav.querySelectorAll("button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === id)); });
     var btn = nav.querySelector('[data-tab="' + id + '"]'); if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
     panel.scrollTop = 0;
-    if (id === "home") renderHome(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "ops") renderOps(); else if (id === "qa") renderQA();
+    if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps();
     decorateHeads(PID[id] ? PID[id].color : "#0b2a5b");
     if (iw) iw.close();
     applyView();
@@ -729,6 +869,11 @@
     iw = new naver.maps.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new naver.maps.Point(0, -8) });
   } catch (e) { document.getElementById("err").style.display = "block"; }
 
+  function ptName(k, n) {
+    n = String(n || "");
+    if (k === "unicafe") { var mm = n.match(/^[가-힣A-Za-z]+?(여자대학교|대학교|여대|대학|대)/); return mm ? mm[0] : n.replace(/\s*교내 카페/, ""); }
+    return n.length > 14 ? n.slice(0, 13) + "…" : n;
+  }
   function Overlay() { this.cv = document.createElement("canvas"); this.cv.style.position = "absolute"; this.cv.style.pointerEvents = "none"; this.hits = []; }
   if (window.naver && naver.maps) {
     Overlay.prototype = new naver.maps.OverlayView();
@@ -741,8 +886,16 @@
       var ox = tl.x - pad, oy = tl.y - pad, W = sz.width + pad * 2, H = sz.height + pad * 2, dpr = window.devicePixelRatio || 1;
       var cv = this.cv; cv.style.left = ox + "px"; cv.style.top = oy + "px"; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
       var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      var z = m.getZoom(), r = z <= 8 ? 2.6 : z <= 10 ? 3.4 : z <= 12 ? 4.2 : 5.5, hits = [], labels = [];
+      var z = m.getZoom(), r = z <= 8 ? 2.6 : z <= 10 ? 3.4 : z <= 12 ? 4.2 : 5.5, hits = [], labels = [], plabels = [];
       var LL = naver.maps.LatLng;
+      // 타깃 권역 — 범위 표시 (점선 테두리 + 아주 옅은 바탕, 매체 점과 구분)
+      var TP = PID[cur.tab];
+      if (TP && D.tgeo && D.tgeo[TP.id] && !hidden._t) {
+        g.beginPath();
+        D.tgeo[TP.id].rings.forEach(function (r) { r.forEach(function (c, i) { var o = proj.fromCoordToOffset(new LL(c[0], c[1])); if (i) g.lineTo(o.x - ox, o.y - oy); else g.moveTo(o.x - ox, o.y - oy); }); g.closePath(); });
+        g.globalAlpha = 0.07; g.fillStyle = TP.color; g.fill("evenodd"); g.globalAlpha = 1;
+        g.setLineDash([7, 5]); g.lineWidth = 2.2; g.strokeStyle = TP.color; g.stroke(); g.setLineDash([]);
+      }
       // 헬스장 — 시·군·구 경계 색칠 (매체 자료가 시·군·구별 센터 수만 제공)
       active.forEach(function (k) {
         var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "gym") return;
@@ -779,6 +932,7 @@
           if (x < -10 || y < -10 || x > W + 10 || y > H + 10) return;
           g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); if (z >= 9) g.stroke();
           hits.push({ x: o.x, y: o.y, rr: Math.max(r, 6), k: k, p: p });
+          if (z >= (L.pts.length > 300 ? 14 : 12) && L.pts.length <= 1000 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: ptName(k, p[2]), x: x, y: y - r - 8, c: L.color, pr: k === "unicafe" ? 0 : L.pts.length });
         });
       });
       // 버블 라벨 — 점 위에 흰 테두리로, 큰 값부터 겹치지 않게 (겹치면 생략 · 클릭 시 확인)
@@ -788,6 +942,14 @@
         var w = g.measureText(l.t).width + 6, bx = { l: l.x - w / 2, r: l.x + w / 2, t: l.y - 8, b: l.y + 8 };
         if (boxes.some(function (o) { return !(bx.r < o.l || bx.l > o.r || bx.b < o.t || bx.t > o.b); })) return;
         boxes.push(bx); g.lineWidth = 3.5; g.strokeStyle = "rgba(255,255,255,.95)"; g.strokeText(l.t, l.x, l.y); g.fillStyle = "#0f172a"; g.fillText(l.t, l.x, l.y);
+      });
+      // 설치처 이름 (확대 시) — 대학 카페는 대학명, 겹치면 생략
+      g.font = "700 11px Pretendard, sans-serif";
+      plabels.sort(function (a, b) { return a.pr - b.pr; }).forEach(function (l) {
+        if (!l.t) return;
+        var w = g.measureText(l.t).width + 6, bx = { l: l.x - w / 2, r: l.x + w / 2, t: l.y - 7, b: l.y + 7 };
+        if (boxes.some(function (o) { return !(bx.r < o.l || bx.l > o.r || bx.b < o.t || bx.t > o.b); })) return;
+        boxes.push(bx); g.lineWidth = 3.5; g.strokeStyle = "rgba(255,255,255,.95)"; g.strokeText(l.t, l.x, l.y); g.fillStyle = "#1e293b"; g.fillText(l.t, l.x, l.y);
       });
       this.hits = hits;
     };
@@ -852,13 +1014,16 @@
         return '<label><input type="checkbox" data-g="' + esc(c) + '"' + (on ? " checked" : "") + ' style="margin:0"><span class="sw" style="background:' + CATC[c] + ";border-color:" + CATC[c] + '"></span>' + esc(c) + ' <span style="color:#94a3b8;font-weight:700">· ' + ks.length + '종</span><span class="cnt">' + won(n) + "곳</span></label>";
       }
       var L = LAYERS[k], n = L.kind === "pt" ? L.pts.length : L.kind === "gym" ? GYMN : 2365;
-      return '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : L.kind === "gym" ? " area" : " bub") + '" style="background:' + (L.kind === "gym" ? L.color + "59" : L.color) + ";border-color:" + L.color + '"></span>' + esc(L.name) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
+      return '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : L.kind === "gym" ? " area" : " bub") + '" style="background:' + (L.kind === "gym" ? L.color + "59" : L.color) + ";border-color:" + L.color + '"></span>' + escN(L.name) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
     }).join("");
     var mids = cur.tab && PID[cur.tab] ? PID[cur.tab].media : cur.tab === "plan" ? (cur.plan === "S" ? SIM : PLAN[cur.plan].items.map(function (x) { return x.id; })) : D.media.map(function (m) { return m.id; });
     var nomap = mids.filter(function (id) { return !MID[id].layer; }).map(function (id) { return MID[id].name; });
-    if (GROUPED) shown = '<div class="nomap" style="border:0;margin:0 0 4px;padding:0">전체 매체 — 카테고리별 색 (타깃 탭에서는 매체별 색)</div>' + shown;
+    var TPl = PID[cur.tab];
+    if (TPl && D.tgeo && D.tgeo[TPl.id]) shown = '<label><input type="checkbox" data-t="1"' + (hidden._t ? "" : " checked") + ' style="margin:0"><span class="sw rng" style="border-color:' + TPl.color + ";background:" + TPl.color + '12"></span>타깃 권역 · ' + esc(D.tgeo[TPl.id].metric) + '<span class="cnt">' + D.tgeo[TPl.id].units.length + "곳</span></label>" + shown;
+    if (GROUPED) shown = '<div class="nomap" style="border:0;margin:0 0 4px;padding:0"><span class="nw">전체 매체 · 카테고리별 색</span> <span class="nw">(타깃 탭은 매체별 색)</span></div>' + shown;
     if (active.indexOf("gym") >= 0 && !hidden.gym) shown += '<div class="nomap" style="margin-top:2px">헬스장: 시·군·구 색이 진할수록 센터 많음 (1~4 · 5~9 · 10~14 · 15~24 · 25곳+)</div>';
-    body.innerHTML = (shown || '<div class="nomap" style="border:0;margin:0;padding:0">표시할 위치 정보가 없습니다</div>') + (nomap.length ? '<div class="nomap">지도 미표시 (지점 목록 별도 제공): ' + nomap.map(esc).join(" · ") + "</div>" : "");
+    body.innerHTML = (shown || '<div class="nomap" style="border:0;margin:0;padding:0">표시할 위치 정보가 없습니다</div>') + (nomap.length ? '<div class="nomap">지도 미표시: ' + nomap.map(escN).join(" · ") + "</div>" : "");
+    body.querySelectorAll("input[data-t]").forEach(function (c) { c.addEventListener("change", function () { if (c.checked) delete hidden._t; else hidden._t = true; if (ov) ov.draw(); }); });
     body.querySelectorAll("input[data-g]").forEach(function (c) { c.addEventListener("change", function () { grp[c.getAttribute("data-g")].forEach(function (k) { if (c.checked) delete hidden[k]; else hidden[k] = true; }); if (ov) ov.draw(); }); });
     body.querySelectorAll("input[data-k]").forEach(function (c) { c.addEventListener("change", function () { var k = c.getAttribute("data-k"); if (c.checked) delete hidden[k]; else hidden[k] = true; if (ov) ov.draw(); }); });
   }
