@@ -325,6 +325,17 @@
       body.printing .mdl .mb { overflow: visible; }
     }
     #mobtoggle { display: none; }
+    /* 지도 없는 탭 (노출 산출근거 · 일정·결과 보고 · 집행사례) — 본문 전체 폭 */
+    #wrap.nomap #mapwrap { display: none; }
+    #wrap.nomap #panel { width: 100%; height: auto; flex: 1; border: 0; padding: 20px 20px 48px; }
+    #wrap.nomap #panel > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+    #wrap.nomap .case { padding: 14px 16px; }
+    #wrap.nomap .case .cimg { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    #wrap.nomap .case .cimg img { aspect-ratio: 16/10; }
+    #wrap.nomap .kgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; margin-bottom: 12px; }
+    #wrap.nomap .kgrid .kmed { margin-bottom: 0; }
+    @media (max-width: 900px) { #wrap.nomap .kgrid { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { #wrap.nomap .case .cimg { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 820px) {
       #stage { flex-direction: column-reverse; }
       #panel { width: 100%; height: 52%; border-right: 0; border-top: 1px solid #e2e8f0; }
@@ -482,7 +493,7 @@
     return '<div class="ops">' + OPSL.filter(function (r) { return o[r[0]]; }).map(function (r) {
       return '<div class="or' + (r[0] === "ben" ? " bn" : "") + '"><span class="ol">' + r[1] + '</span><span class="ov">' + esc(o[r[0]]) + "</span></div>";
     }).join("") + '<div class="or"><span class="ol">노출 산식</span><span class="ov">' + esc(k.label) + " · " + esc(k.calc) + (k.imps ? " → 월 " + cnt(k.imps) + "회 · CPM " + won(Math.round(k.cost / k.imps * 1000)) + "원" : "") + "</span></div>" +
-      (mid === "unicafe" ? '<div class="btns"><button type="button" class="btn" data-uni="dl">노출 가능 리스트 다운로드 (CSV)</button><button type="button" class="btn ghost" data-uni="map">지도에서 보기</button></div>' : "") + "</div>";
+      ((mid === "unicafe" || MID[mid].layer) ? '<div class="btns">' + (mid === "unicafe" ? '<button type="button" class="btn" data-uni="dl">노출 가능 리스트 다운로드 (CSV)</button>' : "") + (MID[mid].layer ? '<button type="button" class="btn ghost" data-mapgo="' + mid + '">지도에서 위치 보기 ›</button>' : "") + "</div>" : "") + "</div>";
   }
   function hookUni() {
     panel.querySelectorAll("[data-uni]").forEach(function (b) {
@@ -497,8 +508,8 @@
   }
   function renderKinds(sel) {
     var cats = Object.keys(CATC), show = sel ? [sel] : cats;
-    var h = '<div class="sec"><div class="eyebrow">매체소개 · 생활권 + 도심 핵심 거점</div><div class="h2">' + cats.length + "개 분류 " + D.media.length + "종 — 머무는 곳마다 만나는 사람이 다릅니다</div>" +
-      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. <b>도심 핵심 거점</b>은 타깃 연령이 많은 7개 상권(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대형 전광판과 지하철 매체로, D안(역제안)에 포함됩니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 지도에 표시됩니다.</div>' +
+    var h = '<div class="sec"><div class="eyebrow">매체소개 · 생활권 + 도심 핵심 거점</div><div class="h2">' + "생활권 " + D.media.filter(function (m) { return m.cat !== "도심 핵심"; }).length + "종 + 도심 핵심 " + D.media.filter(function (m) { return m.cat === "도심 핵심"; }).length + "개 거점 — 머무는 곳에서 반복, 도심에서 규모</div>" +
+      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. <b>도심 핵심 거점</b>은 타깃 연령이 많은 7개 상권(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대형 전광판과 지하철 매체로, D안(역제안)에 포함됩니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 모아 보고, 카드의 <b>지도에서 위치 보기</b>를 누르면 설치 위치를 지도에서 확인합니다.</div>' +
       '<div class="kchips"><button type="button" data-k="" aria-pressed="' + !sel + '">전체 <span class="c">' + D.media.length + "</span></button>" + cats.map(function (c) {
         var n = D.media.filter(function (m) { return m.cat === c; }).length;
         return '<button type="button" data-k="' + c + '" aria-pressed="' + (sel === c) + '"><span class="d" style="background:' + CATC[c] + '"></span>' + c + ' <span class="c">' + n + "</span></button>";
@@ -510,10 +521,11 @@
       h += '<div class="sec ksec" style="border-top:4px solid ' + CATC[c] + '"><div class="khd"><span class="ki" style="background:' + CATC[c] + '">' + ic(CATI[c], "#fff", 15) + "</span><b>" + c + '</b><span class="kn" style="color:' + CATC[c] + '">' + ms.length + "종</span></div>" +
         '<div class="kd">' + esc(KD[c] || "") + "</div>" +
         '<div class="kmeta"><span class="rl">' + roles.join(" · ") + "</span>" + tg.map(function (p) { return '<button type="button" class="tg" data-go="' + p.id + '" style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip) + " ›</button>"; }).join("") + "</div></div>" +
-        ms.map(function (m) { return '<div class="kmed">' + mediaCard(m.id) + opsBlock(m.id) + "</div>"; }).join("");
+        '<div class="kgrid">' + ms.map(function (m) { return '<div class="kmed">' + mediaCard(m.id) + opsBlock(m.id) + "</div>"; }).join("") + "</div>";
     });
     h += '<div class="cs" style="font-size:10.5px;color:#94a3b8;margin:2px 2px 10px">매체 정가 · VAT 별도 · 기본 패키지 기준 (2026.12) · 카드를 누르면 사진 · 규격 · 전체 단가 · PDF</div>';
     panel.innerHTML = h; hookCards(); hookGo(); hookUni(); panel.scrollTop = 0;
+    panel.querySelectorAll("[data-mapgo]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var mid = b.getAttribute("data-mapgo"); setTab("home"); setTimeout(function () { focusMedia(mid); }, 60); }); });
     panel.querySelectorAll(".kchips button").forEach(function (b) { b.addEventListener("click", function () { renderKinds(b.getAttribute("data-k") || null); }); });
     setLayers(sel ? layersOf(mids) : Object.keys(LAYERS));
     decorateHeads("#0b2a5b");
@@ -858,6 +870,9 @@
     nav.querySelectorAll("button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === id)); });
     var btn = nav.querySelector('[data-tab="' + id + '"]'); if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
     panel.scrollTop = 0;
+    var noMap = id === "kinds" || id === "calc" || id === "ops" || id === "cases", wasNo = document.getElementById("wrap").classList.contains("nomap");
+    document.getElementById("wrap").classList.toggle("nomap", noMap);
+    if (wasNo && !noMap && map) setTimeout(function () { try { if (map.autoResize) map.autoResize(); else naver.maps.Event.trigger(map, "resize"); } catch (e) {} if (ov) ov.draw(); }, 0);
     if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps();
     decorateHeads(PID[id] ? PID[id].color : "#0b2a5b");
     if (iw) iw.close();
