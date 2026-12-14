@@ -361,11 +361,11 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261214c")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261214h")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
-  var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "골프": "#a16207", "피트니스": "#dc2626" };
+  var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "골프": "#a16207", "피트니스": "#dc2626", "도심 핵심": "#0f766e" };
   var ICO = {"sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
   function escN(t) { return esc(t).replace(/\(([^)]*)\)/g, '<span class="nw">($1)</span>'); }
   function ic(n, c, s) { return '<svg class="ico" width="' + (s || 14) + '" height="' + (s || 14) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || "") + "</svg>"; }
@@ -388,7 +388,7 @@
   var VC = {}, GROUPED = false; // mid -> 현재 화면 지도 색
   function paint(keys) {
     VC = {}; var i = 0; GROUPED = keys.filter(function (k) { return LAYERS[k] && LAYERS[k].kind !== "gym"; }).length > PAL.length;
-    keys.forEach(function (k) { var L = LAYERS[k]; if (!L) return; L.color = L.kind === "gym" ? GYMC : GROUPED ? (CATC[MID[L.mids[0]].cat] || "#334155") : PAL[i++]; L.mids.forEach(function (id) { VC[id] = L.color; }); });
+    keys.forEach(function (k) { var L = LAYERS[k]; if (!L) return; L.color = L.kind === "gym" ? GYMC : k.indexOf("core_") === 0 ? (MID[L.mids[0]].color || "#0f766e") : GROUPED ? (CATC[MID[L.mids[0]].cat] || "#334155") : PAL[i++]; L.mids.forEach(function (id) { VC[id] = L.color; }); });
   }
   function colOf(mid) { return VC[mid] || null; }
   function dotHTML(mid, cls) { var c = colOf(mid); return '<span class="' + cls + (c ? "" : " nomap") + '"' + (c ? ' style="background:' + c + '"' : ' title="지도 미표시"') + "></span>"; }
@@ -403,7 +403,7 @@
   MID.hospitaltv.layer = "htv";
 
   // ---------- 탭 ----------
-  var TABS = [{ id: "home", label: "전체 · 제안 개요" }, { id: "kinds", label: "생활권 매체소개" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
+  var TABS = [{ id: "home", label: "전체 · 제안 개요" }, { id: "kinds", label: "매체소개" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
     .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
   var nav = document.getElementById("nav");
   nav.innerHTML = TABS.map(function (t) {
@@ -422,7 +422,7 @@
     }).join("") + '<div class="cs">출처: ' + esc(c.src) + "</div></div>";
   }
   function planBadges(mid) {
-    return ["A", "B", "C", "BP", "CP"].map(function (k) { var inn = PLAN[k].items.some(function (x) { return x.id === mid; }); return '<span class="pb' + (inn ? " in" : "") + '">' + k.replace("P", "+") + "</span>"; }).join("");
+    return ["A", "B", "C", "BP", "CP", "D"].map(function (k) { var inn = PLAN[k].items.some(function (x) { return x.id === mid; }); return '<span class="pb' + (inn ? " in" : "") + '">' + k.replace("P", "+") + "</span>"; }).join("");
   }
   function mediaCard(mid) {
     var m = MID[mid], k = D.pkgs[mid];
@@ -451,7 +451,7 @@
   function hookGo() { panel.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-go")); }); }); }
   function renderHome() {
     var h = tsel("home") + '<div class="sec"><div class="eyebrow">제안 한 줄</div><div class="h2">연금·ETF는 한 번 보고 결정하지 않습니다.<br>머무는 생활 공간에서, 같은 광고를 반복해서 만납니다.</div>' +
-      '<div class="note" style="margin-top:0">버스·지하철·도심 전광판이 이동 중 <b>\'스쳐 보며 넓게 알리는\' 노출</b>이라면, 생활권 매체는 같은 15초 광고를 병원 대기 18분 · 카페 체류 30분 · 헬스장 월 16회 방문처럼 머무는 동안 여러 번 보는 <b>\'머물며 이해시키는\' 노출</b>입니다. 이미 집행해 온 교통·전광판 캠페인에 반복 접점을 더합니다.</div></div>';
+      '<div class="note" style="margin-top:0">버스·지하철·도심 전광판이 이동 중 <b>\'스쳐 보며 넓게 알리는\' 노출</b>이라면, 생활권 매체는 같은 15초 광고를 병원 대기 18분 · 카페 체류 20분 · 헬스장 월 16회 방문처럼 머무는 동안 여러 번 보는 <b>\'머물며 이해시키는\' 노출</b>입니다. 이미 집행해 온 교통·전광판 캠페인에 반복 접점을 더합니다.</div></div>';
     h += '<div class="sec"><div class="h3">5개 타깃 — 연령 × 생활 동선</div><div class="t5">' + D.personas.map(function (p) {
       return '<button type="button" data-go="' + p.id + '" class="t5r"><span class="cd" style="background:' + p.color + '"></span><b>' + esc(p.chip) + '</b><span class="pp">' + esc(p.persona) + '</span><span class="pr">' + esc(p.product) + "</span></button>";
     }).join("") + "</div>" +
@@ -462,7 +462,7 @@
       '<div><div class="v">' + won(totPts) + '곳</div><div class="l">지도 표시 설치처</div><div class="p">주소·지점 기준</div></div>' +
       '<div><div class="v">' + man(PLAN.A.cost).replace("원", "") + "~" + man(PLAN.C.cost).replace("원", "") + '</div><div class="l">예산 3안 (월)</div><div class="p">정가 · VAT 별도</div></div>' +
       '<div><div class="v">' + cnt(PLAN.A.imps) + "~" + cnt(PLAN.C.imps) + '회</div><div class="l">월 보장·예상 노출</div><div class="p">3안 합계</div></div></div>' +
-      '<button type="button" class="kgo" data-go="kinds">' + ic("layout-grid", "#0b2a5b", 14) + '생활권 매체소개 — 소재 규격 · 운영 · 베네핏 <span>›</span></button></div>';
+      '<button type="button" class="kgo" data-go="kinds">' + ic("layout-grid", "#0b2a5b", 14) + '매체소개 (생활권 · 도심 핵심) — 소재 규격 · 운영 · 베네핏 <span>›</span></button></div>';
     panel.innerHTML = h; hookGo();
     setLayers(Object.keys(LAYERS));
   }
@@ -497,8 +497,8 @@
   }
   function renderKinds(sel) {
     var cats = Object.keys(CATC), show = sel ? [sel] : cats;
-    var h = '<div class="sec"><div class="eyebrow">생활권 매체소개</div><div class="h2">' + cats.length + "개 분류 " + D.media.length + "종 — 머무는 곳마다 만나는 사람이 다릅니다</div>" +
-      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 지도에 표시됩니다.</div>' +
+    var h = '<div class="sec"><div class="eyebrow">매체소개 · 생활권 + 도심 핵심 거점</div><div class="h2">' + cats.length + "개 분류 " + D.media.length + "종 — 머무는 곳마다 만나는 사람이 다릅니다</div>" +
+      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. <b>도심 핵심 거점</b>은 타깃 연령이 많은 7개 상권(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대형 전광판과 지하철 매체로, D안(역제안)에 포함됩니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 지도에 표시됩니다.</div>' +
       '<div class="kchips"><button type="button" data-k="" aria-pressed="' + !sel + '">전체 <span class="c">' + D.media.length + "</span></button>" + cats.map(function (c) {
         var n = D.media.filter(function (m) { return m.cat === c; }).length;
         return '<button type="button" data-k="' + c + '" aria-pressed="' + (sel === c) + '"><span class="d" style="background:' + CATC[c] + '"></span>' + c + ' <span class="c">' + n + "</span></button>";
@@ -521,7 +521,7 @@
 
   function renderPersona(p) {
     var h = tsel(p.id) + '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + '</b></div><div class="effect" style="margin-top:8px">' + esc(p.effect) + "</div>" +
-      '<div class="pinc"><span class="l">예산안 포함</span>' + ["A", "B", "C", "BP", "CP"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<span class="' + (n ? "y" : "n") + '"' + (n ? ' style="background:' + p.color + '1a;color:' + p.color + '"' : "") + ">" + esc(PLAN[k].name.split(" ")[0]) + " " + (n ? n + "종" : "—") + "</span>"; }).join("") + '<button type="button" data-go="plan">예산안 보기 ›</button></div></div>';
+      '<div class="pinc"><span class="l">예산안 포함</span>' + ["A", "B", "C", "BP", "CP", "D"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<span class="' + (n ? "y" : "n") + '"' + (n ? ' style="background:' + p.color + '1a;color:' + p.color + '"' : "") + ">" + esc(PLAN[k].name.split(" ")[0]) + " " + (n ? n + "종" : "—") + "</span>"; }).join("") + '<button type="button" data-go="plan">예산안 보기 ›</button></div></div>';
     paint(layersOf(p.media));
     h += '<div class="sec"><div class="h3">왜 이 매체인가 — 이 타깃이 실제로 머무는 곳</div><div class="note" style="margin:0 0 6px">매체별 이용자 자료로 고른 매체입니다. 타깃 선정 근거(공개 통계)는 아래와 <b>예산안 · 추천안</b> 탭에 있습니다.</div><div class="fitt">' +
       p.media.map(function (mid) { var m = MID[mid]; return '<div class="fitr" data-mid="' + mid + '" role="button" tabindex="0">' + dotHTML(mid, "dt") + '<span class="fn">' + esc(m.name.split(" (")[0]) + '</span><span class="fe">' + esc(m.fit) + '</span><span class="fd">' + esc(m.dwell) + "</span></div>"; }).join("") +
@@ -541,14 +541,14 @@
   function layersOf(mids) { var s = []; mids.forEach(function (id) { var l = MID[id].layer; if (l && s.indexOf(l) < 0) s.push(l); }); return s; }
 
   function coverOf(ids) { var c = {}; D.personas.forEach(function (p) { c[p.id] = ids.filter(function (i) { return p.media.indexOf(i) >= 0; }).length; }); return c; }
-  function sumOf(ids) { var cost = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) imps += k.imps; else na++; }); return { cost: cost, imps: imps, na: na }; }
+  function sumOf(ids) { var cost = 0, ci = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) { imps += k.imps; ci += k.cost; } else na++; }); return { cost: cost, ci: ci, imps: imps, na: na }; }
   var SIM = PLAN.B.items.map(function (x) { return x.id; });
   function pcov(x) { return coverOf(x.items.map(function (i) { return i.id; })); }
   function tdots(x) { var c = pcov(x); return '<div class="pd">' + D.personas.map(function (p) { return '<span title="' + esc(p.chip) + '" style="background:' + (c[p.id] ? p.color : "#e2e8f0") + '"></span>'; }).join("") + '<em>타깃 ' + D.personas.filter(function (p) { return c[p.id]; }).length + "/" + D.personas.length + "</em></div>"; }
   function mtd(mid) { return D.personas.filter(function (p) { return p.media.indexOf(mid) >= 0; }).map(function (p) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip.replace(/ .*/, "") === p.chip ? p.chip : p.chip) + "</span>"; }).join(""); }
   function covLine(P) { var c = pcov(P), out = D.personas.filter(function (p) { return !c[p.id]; }); return '<br><span style="color:#0b2a5b;font-weight:800">커버 타깃 ' + (D.personas.length - out.length) + "/" + D.personas.length + "</span>" + (out.length ? " — " + out.map(function (p) { return esc(p.chip); }).join(" · ") + " 미포함 (해당 타깃 매체가 이 안에 없음)" : " — 5개 타깃 모두 포함"); }
   function tmatrix() {
-    var ks = ["A", "B", "C", "BP", "CP"];
+    var ks = ["A", "B", "C", "BP", "CP", "D"];
     return '<div class="sec"><div class="h3">타깃 선정 × 예산안 — 안마다 어떤 타깃을 몇 개 매체로 만나는가</div>' +
       '<div class="note" style="margin:0 0 8px">5개 타깃은 연금 · ETF 상품 수요 공개 통계로 선정했습니다 (타깃별 근거 3개는 각 타깃 탭). 칸의 숫자 = 그 안에 들어간 해당 타깃 매체 수.</div>' +
       '<table class="t tmx"><thead><tr><th>타깃 · 선정 근거</th>' + ks.map(function (k) { return '<th class="c' + (k === cur.plan ? " on" : "") + '">' + esc(PLAN[k].name.split(" ")[0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -564,6 +564,9 @@
       '<div class="sec"><div class="h3">광고플레이 추천안 — 같은 예산대, 더 많은 노출</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
       var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
     }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
+      '<div class="sec"><div class="h3">역제안 — 생활권 + 도심 핵심 매체 믹스</div><div class="plans" style="grid-template-columns:1fr">' + ["D"].map(function (k) {
+      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
+    }).join("") + '</div><div class="note" style="margin-top:6px">B안에 타깃 연령이 많은 도심 7개 거점(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대표 전광판을 더한 구성입니다. 거점별 지하철 매체는 지도에서 켜고 끄며 추가 검토할 수 있습니다. 전광판 · 지하철은 유동 인구 기반 매체라 월 노출 · CPM 합계에서는 제외했습니다.</div></div>' +
       tmatrix() +
       '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc) + covLine(P)) + "</div></div>";
     if (!sim && P.alt) {
@@ -583,7 +586,7 @@
       }).join("") + "</tbody></table></div>";
     } else {
       h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th>타깃</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
-        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + escN(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="tgd">' + mtd(x.id) + '</td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + cnt(x.imps) + "회</td></tr>"; }).join("") +
+        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + escN(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="tgd">' + mtd(x.id) + '</td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + (x.imps ? cnt(x.imps) + "회" : '<span class="sm">유동 기반</span>') + "</td></tr>"; }).join("") +
         '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td></td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
     }
     h += '<div class="sec" id="simtot">' + totBlock(S, ids, cov) + "</div>";
@@ -603,11 +606,11 @@
     var vat = Math.round(S.cost / 10);
     return '<div class="h3">합계 · 효율 (' + ids.length + "개 매체)</div>" +
       '<div class="tot"><div><div class="l">광고비</div><div class="v">' + man(S.cost) + '</div></div><div><div class="l">부가세 10%</div><div class="v">' + man(vat) + '</div></div><div><div class="l">집행 총액</div><div class="v">' + man(S.cost + vat) + "</div></div></div>" +
-      '<div class="tot" style="margin-top:6px"><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">월 보장·예상 노출</div><div class="v">' + cnt(S.imps) + '회</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.cost / S.imps * 1000)) + "원" : "—") + '</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return cov[p.id]; }).length + " / 5</div></div></div>" +
+      '<div class="tot" style="margin-top:6px"><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">월 보장·예상 노출</div><div class="v">' + cnt(S.imps) + '회</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.ci / S.imps * 1000)) + "원" : "—") + '</div></div><div style="background:#eef3fb;color:#0b2a5b"><div class="l" style="color:#64748b">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return cov[p.id]; }).length + " / 5</div></div></div>" +
       '<div class="cov" style="grid-template-columns:110px 1fr;margin-top:10px">' + D.personas.map(function (p) {
         return '<span class="tn"><span class="cd" style="width:8px;height:8px;border-radius:50%;background:' + p.color + '"></span>' + esc(p.chip) + '</span><span class="cell ' + (cov[p.id] ? "y" : "n") + '" style="text-align:left;padding-left:8px">' + (cov[p.id] ? "매체 " + cov[p.id] + "종" : "미포함") + "</span>";
       }).join("") + "</div>" +
-      (S.na ? '<div class="note">노출 산정이 어려운 매체 ' + S.na + "종은 노출 합계에서 제외했습니다.</div>" : "") +
+      (S.na ? '<div class="note">송출 기록 · 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외했습니다.</div>" : "") +
       '<div class="note">소재는 보유 영상 기준 매체별 규격 변환 포함. 기간(3·6개월)·수량 할인 적용 시 금액이 낮아집니다.</div>';
   }
   function renderCalc() {
@@ -682,7 +685,7 @@
   function renderCases() {
     var C = D.cases;
     var h = '<div class="sec"><div class="eyebrow">집행사례</div><div class="h2">삼성자산운용 2026 옥외광고 집행사례</div>' +
-      '<div class="note" style="margin-top:0">이번 제안 매체 중 <b>아파트 엘리베이터 B는 2026년 4~8월 5개월 연속 집행</b>한 매체입니다. 그 밖에 <b>서울역 앞 대형 전광판 2년 연속(2025~2026)</b>, 지하철 · 역사 · 버스 등 출퇴근 동선 매체에서 KODEX ETF · 연금 메시지를 집행했습니다.</div>' +
+      '<div class="note" style="margin-top:0">이번 제안 매체 중 <b>아파트 엘리베이터 B는 2026년 4~8월 5개월 연속 집행</b>한 매체입니다. 그 밖에 <b>서울역 앞 대형 전광판 2년 연속(2025~2026)</b>, <b>2026년 연간(12개월) 서울 시내버스 차내 영상 · 영화관 스크린 · 도산대로 전광판</b>, 지하철 · 역사 · 버스 등 출퇴근 동선 매체에서 KODEX ETF · 연금 메시지를 집행했습니다.</div>' +
       C.own.map(function (c) {
         return '<div class="case"' + (c.mid ? ' data-mid="' + c.mid + '"' : "") + '><div class="ch"><b>' + esc(c.media) + '</b><span>' + esc(c.when) + '</span></div><div class="cw">' + esc(c.what) + '</div><div class="cn">' + esc(c.note) + "</div>" + caseCost(c) + caseImgs(c.img) +
           (c.mid ? '<button type="button" class="btn ghost" data-open="' + c.mid + '">이번 제안의 ' + esc(MID[c.mid].name.split(" (")[0]) + " 보기 ›</button>" : "") + "</div>";
@@ -930,9 +933,13 @@
         L.pts.forEach(function (p) {
           var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
           if (x < -10 || y < -10 || x > W + 10 || y > H + 10) return;
-          g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); if (z >= 9) g.stroke();
-          hits.push({ x: o.x, y: o.y, rr: Math.max(r, 6), k: k, p: p });
-          if (z >= (L.pts.length > 300 ? 14 : 12) && L.pts.length <= 1000 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: ptName(k, p[2]), x: x, y: y - r - 8, c: L.color, pr: k === "unicafe" ? 0 : L.pts.length });
+          var big = k.indexOf("core_") === 0, rr0 = big ? Math.max(8, r * 2.4) : r;
+          if (big) { g.beginPath(); g.arc(x, y, rr0 + 4, 0, Math.PI * 2); g.fillStyle = L.color + "33"; g.fill(); g.fillStyle = L.color; g.lineWidth = 2.5; }
+          g.beginPath(); g.arc(x, y, rr0, 0, Math.PI * 2); g.fill(); if (z >= 9 || big) g.stroke();
+          if (big) g.lineWidth = z >= 11 ? 1.4 : 0.8;
+          hits.push({ x: o.x, y: o.y, rr: Math.max(rr0, 6), k: k, p: p });
+          if (big && z >= 10 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: p[2].replace(/ 전광판.*$/, ""), x: x, y: y - rr0 - 9, c: L.color, pr: -1 });
+          else if (z >= (L.pts.length > 300 ? 14 : 12) && L.pts.length <= 1000 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: ptName(k, p[2]), x: x, y: y - r - 8, c: L.color, pr: k === "unicafe" ? 0 : L.pts.length });
         });
       });
       // 버블 라벨 — 점 위에 흰 테두리로, 큰 값부터 겹치지 않게 (겹치면 생략 · 클릭 시 확인)
@@ -1005,16 +1012,18 @@
     var grp = {}, order = [];
     var rows = active.map(function (k) {
       var L = LAYERS[k];
-      if (GROUPED && L.kind === "pt") { var c = MID[L.mids[0]].cat; if (!grp[c]) { grp[c] = []; order.push(c); } grp[c].push(k); return grp[c].length === 1 ? "@" + c : ""; }
+      if (GROUPED && L.kind === "pt" && k.indexOf("core_") !== 0) { var c = MID[L.mids[0]].cat; if (!grp[c]) { grp[c] = []; order.push(c); } grp[c].push(k); return grp[c].length === 1 ? "@" + c : ""; }
       return k;
     }).filter(Boolean);
+    var core1 = rows.filter(function (k) { return k.indexOf("core_") === 0; })[0];
     var shown = rows.map(function (k) {
+      var hd = k === core1 ? '<div class="nomap" style="margin:4px 0 2px;color:#0f766e;font-weight:800"><span class="nw">도심 핵심 거점</span> <span class="nw" style="color:#94a3b8;font-weight:600">· 전광판 + 지하철 · 거점별 켜고 끄기</span></div>' : "";
       if (k.charAt(0) === "@") {
         var c = k.slice(1), ks = grp[c], on = ks.some(function (x) { return !hidden[x]; }), n = ks.reduce(function (a, x) { return a + LAYERS[x].pts.length; }, 0);
         return '<label><input type="checkbox" data-g="' + esc(c) + '"' + (on ? " checked" : "") + ' style="margin:0"><span class="sw" style="background:' + CATC[c] + ";border-color:" + CATC[c] + '"></span>' + esc(c) + ' <span style="color:#94a3b8;font-weight:700">· ' + ks.length + '종</span><span class="cnt">' + won(n) + "곳</span></label>";
       }
       var L = LAYERS[k], n = L.kind === "pt" ? L.pts.length : L.kind === "gym" ? GYMN : 2365;
-      return '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : L.kind === "gym" ? " area" : " bub") + '" style="background:' + (L.kind === "gym" ? L.color + "59" : L.color) + ";border-color:" + L.color + '"></span>' + escN(L.name) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
+      return hd + '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : L.kind === "gym" ? " area" : " bub") + '" style="background:' + (L.kind === "gym" ? L.color + "59" : L.color) + ";border-color:" + L.color + '"></span>' + (k.indexOf("core_") === 0 ? '<b style="font-weight:800">' + esc(L.name.split(" — ")[0]) + "</b>" : escN(L.name)) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
     }).join("");
     var mids = cur.tab && PID[cur.tab] ? PID[cur.tab].media : cur.tab === "plan" ? (cur.plan === "S" ? SIM : PLAN[cur.plan].items.map(function (x) { return x.id; })) : D.media.map(function (m) { return m.id; });
     var nomap = mids.filter(function (id) { return !MID[id].layer; }).map(function (id) { return MID[id].name; });
