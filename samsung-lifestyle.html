@@ -96,10 +96,11 @@
     .case .cw { font-size: 12.5px; color: #1f2937; font-weight: 700; margin-top: 4px; line-height: 1.55; }
     .case .cn { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.55; }
     .case .cimg { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
-    .case .cimg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; }
+    .case .cimg img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #0f172a; border-radius: 6px; display: block; }
     .case .btn { margin-top: 8px; }
     .case .cc { font-size: 12px; color: #0b2a5b; margin-top: 6px; line-height: 1.6; background: #f1f5fb; border-radius: 6px; padding: 5px 8px; }
     .case .cc.r { background: #f8fafc; color: #475569; }
+    .case .ctag { font-size: 11px; font-weight: 800; color: #b45309; background: #fef3c7; border-radius: 5px; padding: 2px 7px; margin-bottom: 6px; display: inline-block; }
     .mcard .cbadge { font-size: 11px; font-weight: 800; color: #b45309; background: #fef3c7; border-radius: 5px; padding: 2px 7px; margin-top: 5px; display: inline-block; }
     .kd { font-size: 13px; color: #334155; margin: 9px 0; line-height: 1.6; }
     .kmeta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -168,7 +169,28 @@
     .plans .pc { font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; margin-top: 2px; }
     .plans .ps { font-size: 10.5px; color: #64748b; font-weight: 700; margin-top: 1px; }
     .plans .pd { display: flex; gap: 3px; align-items: center; margin-top: 5px; }
-    .plans .pd span { width: 9px; height: 9px; border-radius: 50%; }
+    .pi { width: 17px; height: 17px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .pw { position: relative; display: flex; }
+    .pw > button[data-plan] { flex: 1; width: 100%; }
+    .pw > button[data-plan] { padding-bottom: 32px; }
+    .pw .pdx { position: absolute; left: 11px; right: 11px; bottom: 8px; text-align: center; border: 1px solid #cbd5e1; background: #fff; color: #0b2a5b; font: inherit; font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 3px 7px; cursor: pointer; }
+    .pw .pdx:hover { border-color: #0b2a5b; background: #eef3fb; }
+    .pv .kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .pv .kpi div { background: #fff; border: 1px solid #e5e9f0; border-radius: 10px; padding: 8px 10px; }
+    .pv .kpi .l { font-size: 10.5px; color: #64748b; font-weight: 700; }
+    .pv .kpi .v { font-size: 16px; font-weight: 800; color: #0b2a5b; letter-spacing: -.3px; margin-top: 2px; }
+    .pv .bx { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+    .pv .bx .h { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .pv .tr { display: grid; grid-template-columns: 150px 1fr; gap: 8px; align-items: start; padding: 6px 0; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    .pv .tr:first-of-type { border-top: 0; }
+    .pv .tr .k { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+    .pv .tr .ms span { display: inline-block; font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; border-radius: 5px; padding: 2px 6px; margin: 0 3px 3px 0; }
+    .pv .bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .pv .bands div { border-radius: 8px; padding: 7px 8px; background: #f1f5f9; color: #94a3b8; font-size: 11px; font-weight: 700; }
+    .pv .bands div.on { background: #eef3fb; color: #0b2a5b; box-shadow: inset 0 0 0 1px #c7d5ea; }
+    .pv .bands b { display: block; font-size: 12.5px; }
+    .pv table.t td, .pv table.t th { font-size: 11.5px; }
+    @media (max-width: 720px) { .pv .kpi, .pv .bands { grid-template-columns: repeat(2, 1fr); } .pv .tr { grid-template-columns: 1fr; } }
     .plans .pd em { font-style: normal; font-size: 10.5px; color: #475569; font-weight: 800; margin-left: 4px; }
     .pinc { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 10px; padding-top: 9px; border-top: 1px solid #eef1f5; font-size: 11.5px; font-weight: 800; }
     .pinc .l { color: #64748b; margin-right: 2px; }
@@ -221,6 +243,11 @@
     #legend label { display: flex; align-items: center; gap: 7px; padding: 3px 0; cursor: pointer; font-weight: 700; color: #334155; }
     #legend label .sw { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
     #legend label .sw.area { border-radius: 3px; box-shadow: none; border: 1.5px solid; }
+    #legend label .sw.ln { width: 15px; height: 0; border-radius: 0; border: 0; border-top: 3.5px solid; box-shadow: none; background: none !important; }
+    #legend label .lic { width: 20px; height: 20px; border-radius: 6px; background: #eef2fb; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    #legend label .lph { width: 20px; height: 20px; border-radius: 50%; border: 2px solid; background-size: cover; background-position: center; flex: none; }
+    #legend label .sw.pin { width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 1.5px solid #fff; }
+    #legend .cmt { font-size: 10.5px; color: #64748b; line-height: 1.45; margin: 2px 0 6px; }
     #legend label .sw.bub { border-radius: 50%; background: transparent !important; border: 2px solid; box-shadow: none; }
     #legend label .cnt { margin-left: auto; color: #94a3b8; font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
     #legend .nomap { margin-top: 5px; padding-top: 6px; border-top: 1px solid #eef1f5; color: #94a3b8; font-size: 11px; line-height: 1.55; font-weight: 600; }
@@ -229,6 +256,25 @@
     .iw .m { font-size: 11px; font-weight: 800; }
     .iw .n { font-size: 13.5px; font-weight: 800; margin-top: 2px; color: #0f172a; }
     .iw .x { color: #64748b; margin-top: 3px; line-height: 1.45; }
+    .iw { position: relative; padding-right: 30px; }
+    .iwx { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border: 0; border-radius: 6px; background: #f1f5f9; color: #475569; font: 800 15px/22px sans-serif; cursor: pointer; padding: 0; text-align: center; }
+    .iwx:hover { background: #e2e8f0; color: #0f172a; }
+    .iw .iph { margin: 7px 0 2px; background: #0f172a; border-radius: 7px; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 120px; }
+    .iw .iph img { max-width: 100%; max-height: 100%; display: block; }
+    .scrl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .scrc { border: 1px solid #e5e9f0; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; text-align: left; padding: 0; font: inherit; display: flex; flex-direction: column; }
+    .scrc:hover { border-color: #0b2a5b; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+    .scrc .p { height: 112px; background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .scrc .p img { max-width: 100%; max-height: 100%; display: block; }
+    .scrc .b { padding: 8px 10px 10px; }
+    .scrc .k { font-size: 10.5px; font-weight: 800; }
+    .scrc .n { font-size: 13px; font-weight: 800; color: #0f172a; margin: 2px 0 3px; line-height: 1.3; }
+    .scrc .s { font-size: 11.5px; color: #475569; line-height: 1.45; }
+    .scrc .go { font-size: 11px; font-weight: 800; color: #0b2a5b; margin-top: 4px; }
+    .finl { display: flex; flex-wrap: wrap; gap: 5px; }
+    .finl span { background: #eef2ff; color: #1e3a8a; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700; }
+    .mixl { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .mixl span { background: #f1f5f9; color: #0f172a; border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 700; }
     #err { display: none; position: absolute; z-index: 30; left: 12px; right: 12px; top: 12px; background: #fff4f4; border: 1px solid #f3c6c6; color: #a3322c; padding: 12px 14px; border-radius: 10px; font-size: 13px; }
     /* 컴팩트 매체 카드 — 사진 잘림 없음(contain + 흐린 배경) */
     .mcard { display: grid; grid-template-columns: 118px 1fr; }
@@ -239,6 +285,8 @@
     .mcard .tp { display: flex; gap: 5px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
     .chip { font-size: 10.5px; font-weight: 800; color: #fff; padding: 2px 8px 2px 6px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
     .chip.rl { background: #eef2f7; color: #475569; padding: 2px 8px; }
+    .chip.po { background: #b45309; color: #fff; border: 0; padding: 2px 8px; }
+    .pkb { display: inline-block; vertical-align: 1px; margin-left: 5px; font-size: 10px; font-weight: 800; color: #fff; background: #b45309; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
     .mcard .nm { font-size: 13.5px; }
     .mcard .sc { font-size: 11.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .mcard .kp { display: flex; gap: 10px; margin-top: 6px; font-size: 11.5px; color: #334155; font-weight: 700; flex-wrap: wrap; }
@@ -273,7 +321,7 @@
     .mdoc .gal .main { position: relative; overflow: hidden; background: #0f172a; border-radius: 10px; aspect-ratio: 16 / 10; }
     .mdoc .gal .main img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
     .mdoc .gal .ths { display: flex; gap: 6px; margin-top: 7px; }
-    .mdoc .gal .ths img { width: 64px; height: 44px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: .55; border: 2px solid transparent; }
+    .mdoc .gal .ths img { width: 64px; height: 44px; object-fit: contain; background: #0f172a; border-radius: 6px; cursor: pointer; opacity: .55; border: 2px solid transparent; }
     .mdoc .gal .ths img.on { opacity: 1; border-color: #0b2a5b; }
     .kt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .kt > div { background: #f8fafc; border-radius: 9px; padding: 9px 10px; }
@@ -310,6 +358,73 @@
     .pdfhead { display: none; }
     .mdoc.pdf { width: 796px; padding: 20px; background: #f6f8fb; }
     .mdoc.pdf .pdfhead { display: block; grid-column: 1 / -1; }
+    /* PDF = PPT 슬라이드(16:9) — 1장 매체 종합 + 상세 */
+    .sld { width: 1280px; height: 720px; background: #fff; display: flex; flex-direction: column; overflow: hidden; color: #0f172a; }
+    .sld .sh { background: #0b2a5b; color: #fff; padding: 20px 44px 18px; display: flex; align-items: center; gap: 16px; }
+    .sld .sh .t { font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+    .sld .sh .tg { margin-left: auto; display: flex; gap: 6px; flex: none; }
+    .sld .sh .tg span { font-size: 14px; font-weight: 800; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; }
+    .sld .ss { margin: 0 44px; padding: 14px 0 10px; border-bottom: 2px solid #0b2a5b; font-size: 20px; font-weight: 800; color: #0b2a5b; letter-spacing: -.5px; line-height: 1.4; }
+    .sld .sb { flex: 1; min-height: 0; padding: 16px 44px 8px; overflow: hidden; position: relative; }
+    .sld .sf { padding: 0 44px 14px; display: flex; gap: 14px; font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .sld .sf .br { color: #0b2a5b; font-weight: 800; } .sld .sf .pg { margin-left: auto; }
+    .sld .g1 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 26px; height: 100%; font-size: var(--fs, 15px); }
+    .sld .stt { font-size: 1.05em; font-weight: 800; color: #0b2a5b; margin: 0 0 .35em; display: flex; align-items: baseline; gap: 8px; }
+    .sld .stt small { font-size: .78em; color: #94a3b8; font-weight: 700; }
+    .sld table.tb { width: 100%; border-collapse: collapse; margin-bottom: .8em; table-layout: fixed; }
+    .sld table.tb th, .sld table.tb td { padding: .42em .55em; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; line-height: 1.45; }
+    .sld table.tb tr:first-child th, .sld table.tb tr:first-child td { border-top: 2px solid #0f172a; }
+    .sld table.tb th { width: 6.4em; color: #475569; font-weight: 800; font-size: .9em; background: #f8fafc; }
+    .sld table.tb td { font-weight: 600; color: #0f172a; }
+    .sld .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .sld .kpi > div { background: #f1f5f9; border-radius: 10px; padding: .55em .7em; }
+    .sld .kpi .l { font-size: .74em; color: #64748b; font-weight: 800; }
+    .sld .kpi .v { font-size: 1.42em; font-weight: 800; color: #0b2a5b; letter-spacing: -.5px; margin-top: 1px; }
+    .sld .kpi .p { font-size: .68em; color: #94a3b8; font-weight: 700; line-height: 1.35; margin-top: 1px; }
+    .sld .ph { display: flex; gap: 8px; height: 300px; margin-bottom: .8em; }
+    .sld .ph div { flex: 1; background: #0f172a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld .ph img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sld.op { flex-direction: row; }
+    .sld.op .opl { width: 62%; height: 100%; background: #0f172a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld.op .opl img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sld.op .opr { flex: 1; min-width: 0; padding: 40px 34px 18px 30px; display: flex; flex-direction: column; font-size: var(--fs, 14px); }
+    .sld.op .ot { font-size: 2.05em; font-weight: 800; letter-spacing: -.8px; line-height: 1.25; color: #111; }
+    .sld.op .oh { margin: .9em 0 1.1em; font-size: .98em; color: #333; font-weight: 600; line-height: 1.6; }
+    .sld.op table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .sld.op th, .sld.op td { border-bottom: 1px solid #111; padding: .5em .45em; text-align: left; vertical-align: top; line-height: 1.45; font-size: .95em; }
+    .sld.op tr:first-child th, .sld.op tr:first-child td { border-top: 1.5px solid #111; }
+    .sld.op th { width: 6.6em; font-weight: 600; color: #222; }
+    .sld.op td { color: #111; font-weight: 500; }
+    .sld.op .okpi { margin-top: auto; padding-top: 1em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sld.op .okpi div { background: #f1f5f9; border-radius: 8px; padding: .5em .65em; }
+    .sld.op .okpi .l { font-size: .72em; color: #64748b; font-weight: 800; } .sld.op .okpi .v { font-size: 1.25em; font-weight: 800; color: #0b2a5b; }
+    .sld.op .ofo { margin-top: .8em; font-size: .7em; color: #94a3b8; font-weight: 700; display: flex; } .sld.op .ofo b { color: #0b2a5b; margin-right: 8px; } .sld.op .ofo span:last-child { margin-left: auto; }
+    .sld .phg { display: grid; gap: 12px; height: 100%; }
+    .sld .phg div { background: #0f172a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld .phg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sld .fitw { transform-origin: 0 0; }
+    .ptb { width: 100%; border-collapse: collapse; margin: 0 0 4px; table-layout: fixed; }
+    .ptb caption { caption-side: top; text-align: left; font-size: 12.5px; font-weight: 800; color: #0b2a5b; padding: 10px 0 5px; }
+    .ptb th { font-size: 11px; color: #64748b; font-weight: 800; text-align: left; padding: 6px 8px; background: #f1f5f9; border-top: 2px solid #0f172a; }
+    .ptb td { font-size: 12.5px; padding: 7px 8px; border-bottom: 1px solid #e5e9f0; vertical-align: top; line-height: 1.45; color: #1e293b; font-weight: 600; }
+    .ptb td.pr { font-weight: 800; color: #0b2a5b; white-space: normal; }
+    .ptb td.nt { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .ptb tr.hl td { background: #fff7ed; }
+    .ptb tr.hl td:first-child { border-left: 3px solid #b45309; }
+    .ptb .pk { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: #0b2a5b; border-radius: 4px; padding: 1px 5px; margin-left: 5px; vertical-align: 1px; }
+    .ptn { font-size: 11px; color: #64748b; margin: 2px 0 4px; line-height: 1.5; }
+    .ptx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .ptx > div { border-radius: 10px; padding: 9px 11px; }
+    .ptx .h { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .ptx ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; font-weight: 600; color: #1e293b; }
+    .ptx .ds { background: #ecfdf5; } .ptx .ds .h { color: #047857; }
+    .ptx .cd { background: #fff7ed; } .ptx .cd .h { color: #b45309; }
+    .sld .ptw .ptb caption { font-size: 15px; } .sld .ptw .ptb td { font-size: 14px; } .sld .ptw .ptb th { font-size: 12.5px; } .sld .ptw .ptb td.nt { font-size: 12.5px; }
+    .sld .ptw .ptx .h { font-size: 14px; } .sld .ptw .ptx ul { font-size: 13.5px; } .sld .ptw .ptn { font-size: 12.5px; }
+    .sld .ptw { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .sld .ptw .ptx { grid-template-columns: 1fr; margin-top: 10px; }
+    .sld .gN { display: grid; gap: 14px; align-items: start; }
+    .sld .gN .msec { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 13px 14px; min-width: 0; }
     .iwmore { margin-top: 7px; border: 0; background: #0b2a5b; color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; border-radius: 6px; padding: 5px 9px; cursor: pointer; }
     @media (max-width: 820px) {
       #mdl { padding: 0; } .mdl { border-radius: 0; height: 100%; }
@@ -342,6 +457,39 @@
       #legend { width: 200px; top: 8px; right: 8px; }
       header h1 { font-size: 15px; }
     }
+    .tgu .tgl { flex-basis: 100%; font-size: 11px; font-weight: 800; color: #334155; margin: 4px 0 0; }
+    .tgu .tgl span { font-weight: 600; color: #94a3b8; }
+    .pl3 { display: grid; gap: 6px; margin-top: 2px; }
+    .pl3 > div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.55; color: #475569; }
+    .pl3 > div > b { color: #0b2a5b; font-weight: 800; }
+    /* 하루 사이클 믹스 */
+    .cyb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+    .cyb > div { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; background: #fff; }
+    .cyb .n { font-weight: 800; font-size: 13px; color: #0b2a5b; } .cyb .t { font-size: 11px; color: #64748b; } .cyb .v { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px; } .cyb .l { font-size: 10.5px; color: #64748b; }
+    .cyreg { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }
+    .cyreg button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; }
+    .cyreg button[aria-pressed="true"] { background: #0b2a5b; color: #fff; border-color: #0b2a5b; }
+    .cyc { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 14px; align-items: start; }
+    .cyc svg { width: 100%; height: auto; display: block; } .cyc .ins div { display: flex; justify-content: space-between; border-bottom: 1px solid #eef1f5; padding: 6px 0; font-size: 12.5px; color: #334155; } .cyc .ins b { color: #0f172a; }
+    .cyc .ins .hl { font-size: 12.5px; font-weight: 800; color: #0b2a5b; border: 0; padding: 0 0 6px; display: block; }
+    #cytip { position: fixed; pointer-events: none; background: #0f172a; color: #fff; font-size: 12px; padding: 5px 8px; border-radius: 6px; display: none; z-index: 50; }
+    .cym { overflow-x: auto; } .cym table { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 760px; }
+    .cym th { font-size: 12px; color: #0b2a5b; font-weight: 800; padding: 4px; text-align: left; } .cym th span { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 600; }
+    .cym td { vertical-align: top; border-radius: 8px; padding: 6px; font-size: 11px; min-width: 110px; width: 17%; }
+    .cym td.pn { min-width: 128px; background: #fff; border-left: 4px solid; padding-left: 8px; } .cym td.pn b { display: block; font-size: 12.5px; } .cym td.pn em { font-style: normal; color: #64748b; font-size: 10.5px; }
+    .cym .mc { display: inline-block; margin: 0 3px 3px 0; padding: 2px 7px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; color: #1e293b; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cym .mc:hover { border-color: #0b2a5b; }
+    .mixg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mix { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .mix .hd { display: flex; align-items: center; gap: 8px; } .mix .no { width: 24px; height: 24px; border-radius: 50%; background: #0b2a5b; color: #fff; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .mix .nm { font-weight: 800; font-size: 15px; color: #0f172a; } .mix .tg { font-size: 11px; font-weight: 800; color: #0b2a5b; background: #eef2f7; border-radius: 6px; padding: 2px 7px; }
+    .mix .mt { font-size: 16.5px; font-weight: 800; color: #0b2a5b; line-height: 1.45; border-left: 4px solid #0b2a5b; padding-left: 10px; }
+    .mix .ds { font-size: 12.5px; color: #475569; line-height: 1.6; }
+    .mix .bd { display: flex; gap: 3px; } .mix .bd span { flex: 1; text-align: center; font-size: 10.5px; font-weight: 700; padding: 3px 0; border-radius: 5px; background: #f1f5f9; color: #94a3b8; } .mix .bd span.on { background: #0b2a5b; color: #fff; }
+    .mix .ms { display: flex; flex-wrap: wrap; gap: 4px; } .mix .ms button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 9px; font: inherit; font-size: 11.5px; font-weight: 700; color: #1e293b; cursor: pointer; } .mix .ms button .po { font-size: 9.5px; font-weight: 800; color: #fff; background: #b45309; border-radius: 4px; padding: 1px 4px; margin-left: 4px; }
+    .mix .kp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f8fafc; border-radius: 10px; padding: 8px 10px; } .mix .kp div { font-size: 10.5px; color: #64748b; } .mix .kp b { display: block; font-size: 15px; color: #0f172a; }
+    .mix ul { margin: 0; padding-left: 16px; font-size: 11.5px; color: #475569; line-height: 1.6; }
+    @media (max-width: 900px) { .cyb { grid-template-columns: repeat(2, 1fr); } .cyc { grid-template-columns: 1fr; } .mixg { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -372,15 +520,21 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261214h")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215i")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
-  var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "골프": "#a16207", "피트니스": "#dc2626", "도심 핵심": "#0f766e" };
+  var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "헬스케어": "#db2777", "뷰티": "#c026d3", "골프": "#a16207", "피트니스": "#dc2626", "도심 핵심": "#0f766e" };
   var ICO = {"sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
   function escN(t) { return esc(t).replace(/\(([^)]*)\)/g, '<span class="nw">($1)</span>'); }
+  ICO.monitor = '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>';
+  ICO.landmark = '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>';
+  var MAPC = "#2f5fc4";
+  var ICC = { "캠퍼스": "#7c5cc4", "오피스": "#2f6fb3", "주거": "#8a94a6", "가족": "#d0802c", "헬스케어": "#c2526e", "뷰티": "#b45fb0", "골프": "#8a7a2e", "피트니스": "#d4583a" }; // 지도 아이콘 종류별 (선 아이콘만 연한 색)
+  function icc(cat) { return CATC[cat] || ICC[cat] || MAPC; } // 지도 아이콘 = 원래 종류별 색 (CATC) // 지도 — 생활권 매체는 한 가지 색 (종류는 확대 시 아이콘 · 범례 아이콘으로 구분)
+  function icURL(n, c) { return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + (ICO[n] || "") + "</svg>"); }
   function ic(n, c, s) { return '<svg class="ico" width="' + (s || 14) + '" height="' + (s || 14) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || "") + "</svg>"; }
-  var CATI = { "캠퍼스": "graduation-cap", "오피스": "building-2", "주거": "house", "가족": "baby", "헬스케어": "stethoscope", "골프": "flag", "피트니스": "dumbbell" };
+  var CATI = { "캠퍼스": "graduation-cap", "오피스": "building-2", "주거": "house", "가족": "baby", "헬스케어": "stethoscope", "뷰티": "sparkles", "골프": "flag", "피트니스": "dumbbell" };
   var PICO = { p1: "sprout", p2: "briefcase", p3: "users", p4: "sparkles", p5: "sunset" };
   var TABI = { home: "layout-dashboard", kinds: "layout-grid", plan: "wallet", calc: "calculator", ops: "calendar-days", cases: "history" };
   var HEADI = [["왜 이 타깃", "search"], ["데이터로", "chart-column"], ["효과", "trending-up"], ["브랜드 현황", "coins"], ["페르소나", "users"], ["타깃을 누르면", "mouse-pointer-click"], ["매체 규모", "layout-grid"],
@@ -398,24 +552,29 @@
   var PAL = ["#2563eb", "#059669", "#c026d3", "#ca8a04", "#7c3aed", "#0891b2", "#be123c", "#475569"], GYMC = "#ea580c";
   var VC = {}, GROUPED = false; // mid -> 현재 화면 지도 색
   function paint(keys) {
-    VC = {}; var i = 0; GROUPED = keys.filter(function (k) { return LAYERS[k] && LAYERS[k].kind !== "gym"; }).length > PAL.length;
-    keys.forEach(function (k) { var L = LAYERS[k]; if (!L) return; L.color = L.kind === "gym" ? GYMC : k.indexOf("core_") === 0 ? (MID[L.mids[0]].color || "#0f766e") : GROUPED ? (CATC[MID[L.mids[0]].cat] || "#334155") : PAL[i++]; L.mids.forEach(function (id) { VC[id] = L.color; }); });
+    VC = {}; var i = 0; GROUPED = keys.filter(function (k) { return LAYERS[k] && LAYERS[k].kind !== "gym" && LAYERS[k].kind !== "line"; }).length > PAL.length;
+    keys.forEach(function (k) { var L = LAYERS[k]; if (!L) return; L.color = L.kind === "line" ? MID[L.region].color : k.indexOf("core_") === 0 ? ((MID[L.mids[0]] || L).color || "#0f766e") : MAPC; if (L.kind !== "line") L.mids.forEach(function (id) { VC[id] = L.color; }); else VC.bus_core = "#0b2a5b"; });
   }
   function colOf(mid) { return VC[mid] || null; }
   function dotHTML(mid, cls) { var c = colOf(mid); return '<span class="' + cls + (c ? "" : " nomap") + '"' + (c ? ' style="background:' + c + '"' : ' title="지도 미표시"') + "></span>"; }
   var GYMN = D.gym.reduce(function (a, p) { return a + p[3]; }, 0); // 헬스장 센터 수 (지역표 합계)
   var LAYERS = {}; // layerKey -> {pts, color, name, mids}
+  function SCRP(id) { var x = (D.screens || []).filter(function (y) { return y.id === id; })[0]; return x && x.photos && x.photos[0]; }
+  function regPh(k) { return (LAYERS[k] && LAYERS[k].ph) || "assets/samsung/" + k + ".jpg"; }
   D.media.forEach(function (m) {
-    if (!m.layer) return;
+    if (!m.layer || m.layer === "bus") return;
     if (m.layer === "gym") { LAYERS.gym = { kind: "gym", color: m.color, name: "헬스장 TV (시·군·구별 센터 수)", mids: ["gym_a"] }; return; }
     LAYERS[m.layer] = { kind: "pt", pts: D.layers[m.layer], color: m.color, name: m.name, mids: [m.id] };
   });
+  var BUSK = Object.keys(D.bus || {}).map(function (rk) { var k = "bus_" + rk.slice(5); LAYERS[k] = { kind: "line", routes: D.bus[rk], region: rk, name: MID[rk].name.split(" — ")[0], mids: ["bus_core"] }; return k; });
+  // 도심 핵심 추가 거점 (매체 카드 없이 지도 · 매체별 상세만) — 테헤란로 · 도산대로 · 서울역 · 성수 · 잠실/이태원
+  Object.keys(D.xcore || {}).forEach(function (k) { var X = D.xcore[k]; if (X.pts.length) LAYERS[k] = { kind: "pt", pts: X.pts, color: X.color, name: X.name, mids: [], ph: (SCRP(X.pts[0][3]) || "") }; });
   LAYERS.htv = { kind: "htv", color: MID.hospitaltv.color, name: "병원 대기실 TV (시·도별 대수)", mids: ["hospitaltv"] };
   MID.hospitaltv.layer = "htv";
 
   // ---------- 탭 ----------
   var TABS = [{ id: "home", label: "전체 · 제안 개요" }, { id: "kinds", label: "매체소개" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
-    .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
+    .concat([{ sep: 1 }, { id: "plan", label: "예산안 · 추천안" }, { id: "cycle", label: "하루 사이클 믹스" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
   var nav = document.getElementById("nav");
   nav.innerHTML = TABS.map(function (t) {
     if (t.sep) return '<span class="sep"></span>';
@@ -438,10 +597,10 @@
   function mediaCard(mid) {
     var m = MID[mid], k = D.pkgs[mid];
     return '<div class="mcard" data-mid="' + mid + '" role="button" tabindex="0" aria-label="' + esc(m.name) + ' 상세 보기"><div class="th" style="--img:url(assets/samsung/' + mid + '.jpg)"><img src="assets/samsung/' + mid + '.jpg" alt="' + esc(m.name) + ' 현장 사진" loading="lazy"></div><div class="bd">' +
-      '<div class="tp"><span class="chip" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 11) + esc(m.cat) + '</span><span class="chip rl">' + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + "</span></div>" +
+      '<div class="tp"><span class="chip" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 11) + esc(m.cat) + '</span><span class="chip rl">' + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + "</span>" + (m.pkgonly ? '<span class="chip po" title="설치처를 골라 살 수 없고 정해진 묶음 단위로만 집행">패키지 집행 only</span>' : "") + "</div>" +
       '<div class="nm">' + dotHTML(mid, "dot") + escN(m.name) + "</div>" +
       '<div class="sc">' + esc(m.scale) + "</div>" + (m.case ? '<div class="cbadge">★ ' + esc(m.case) + "</div>" : "") +
-      '<div class="kp"><span><b>월 노출</b>' + (k.imps ? cnt(k.imps) + "회" : "송출 기록 보고") + "</span>" + (k.imps ? "<span><b>CPM</b>" + won(Math.round(k.cost / k.imps * 1000)) + "원</span>" : "") + "<span><b>기본</b>" + won(k.cost / 1e4) + "만원</span></div>" +
+      '<div class="kp"><span><b>월 노출</b>' + (k.imps ? cnt(k.imps) + "회" : "송출 기록 보고") + "</span>" + (k.imps ? "<span><b>CPM</b>" + won(Math.round(k.cost / k.imps * 1000)) + "원</span>" : "") + "<span><b>기본</b>" + won(k.cost / 1e4) + "만원 · VAT 별도</span></div>" +
       '<div class="pl"><span style="white-space:nowrap">예산안</span> ' + planBadges(mid) + '<span class="more">상세 보기 ›</span></div>' +
       "</div></div>";
   }
@@ -461,15 +620,15 @@
   }
   function hookGo() { panel.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-go")); }); }); }
   function renderHome() {
-    var h = tsel("home") + '<div class="sec"><div class="eyebrow">제안 한 줄</div><div class="h2">연금·ETF는 한 번 보고 결정하지 않습니다.<br>머무는 생활 공간에서, 같은 광고를 반복해서 만납니다.</div>' +
-      '<div class="note" style="margin-top:0">버스·지하철·도심 전광판이 이동 중 <b>\'스쳐 보며 넓게 알리는\' 노출</b>이라면, 생활권 매체는 같은 15초 광고를 병원 대기 18분 · 카페 체류 20분 · 헬스장 월 16회 방문처럼 머무는 동안 여러 번 보는 <b>\'머물며 이해시키는\' 노출</b>입니다. 이미 집행해 온 교통·전광판 캠페인에 반복 접점을 더합니다.</div></div>';
+    var h = tsel("home") + '<div class="sec"><div class="eyebrow">제안 한 줄</div><div class="h2">연금·ETF는 한 번 보고 결정하지 않습니다.<br>생애 단계별 타깃을, 하루 동선 따라 반복해서 만납니다.</div>' +
+      '<div class="pl3"><div><b>생애주기</b><span>2030 첫 연금 → 3040 세액공제·자녀 → 5060 은퇴·월배당 — 연령마다 머무는 공간이 다르므로 타깃별로 매체를 나눕니다.</span></div><div><b>하루 사이클</b><span>출근길 전광판·지하철에서 <b>스쳐 보며 넓게 알리고</b>, 사무실·카페·병원·헬스장·아파트에서 <b>머물며 이해시킵니다</b>.</span></div><div><b>반복 접점</b><span>같은 15초 광고를 병원 대기 18분 · 카페 체류 20분 · 헬스장 월 16회처럼 머무는 동안 여러 번 — 이미 집행해 온 교통·전광판 캠페인에 더합니다.</span></div></div></div>';
     h += '<div class="sec"><div class="h3">5개 타깃 — 연령 × 생활 동선</div><div class="t5">' + D.personas.map(function (p) {
       return '<button type="button" data-go="' + p.id + '" class="t5r"><span class="cd" style="background:' + p.color + '"></span><b>' + esc(p.chip) + '</b><span class="pp">' + esc(p.persona) + '</span><span class="pr">' + esc(p.product) + "</span></button>";
     }).join("") + "</div>" +
       '<div class="note">삼성자산운용 연금 가이드북(THE ACTION BOOK, 2026 1분기)의 연령 구분(20~30대 · 30~40대 · 50~60대)에 직장인·가족·여성 생활 동선을 더해 나눴습니다. 누르면 타깃별 근거·매체로 이동합니다.</div></div>';
     var totPts = 0; Object.keys(D.layers).forEach(function (k) { totPts += D.layers[k].length; });
     h += '<div class="sec"><div class="h3">한눈에 보는 매체 규모</div><div class="stat4">' +
-      '<div><div class="v">' + D.media.length + '종</div><div class="l">제안 매체</div><div class="p">캠퍼스·오피스·주거·가족·헬스케어·골프·피트니스</div></div>' +
+      '<div><div class="v">' + D.media.length + '종</div><div class="l">제안 매체</div><div class="p">캠퍼스·오피스·주거·가족·헬스케어·뷰티·골프·피트니스</div></div>' +
       '<div><div class="v">' + won(totPts) + '곳</div><div class="l">지도 표시 설치처</div><div class="p">주소·지점 기준</div></div>' +
       '<div><div class="v">' + man(PLAN.A.cost).replace("원", "") + "~" + man(PLAN.C.cost).replace("원", "") + '</div><div class="l">예산 3안 (월)</div><div class="p">정가 · VAT 별도</div></div>' +
       '<div><div class="v">' + cnt(PLAN.A.imps) + "~" + cnt(PLAN.C.imps) + '회</div><div class="l">월 보장·예상 노출</div><div class="p">3안 합계</div></div></div>' +
@@ -484,6 +643,7 @@
     "주거": "아파트 · 고급 주거빌딩 엘리베이터. 가족 모두가 하루 여러 번 타는 곳이고, 일부 상품은 구 단위로 집행 지역을 나눌 수 있습니다. 노후 · 자녀 자산 메시지에 맞습니다.",
     "가족": "백화점 · 쇼핑몰 안 키즈 실내놀이터. 부모가 아이를 기다리며 2시간 넘게 머뭅니다. 자녀 명의 ETF · TDF 메시지에 맞습니다.",
     "헬스케어": "병의원 대기실 · 피부과 · 성형외과 클리닉 · 약국. 진료를 기다리는 평균 18분 동안 화면을 정면으로 봅니다. 연금 수령 · 월배당 메시지에 맞습니다.",
+    "뷰티": "청담 · 압구정 · 강남 프리미엄 헤어살롱. 시술 1~3시간 동안 좌석 앞 개인 화면으로 1:1 노출합니다. 구매력 있는 2040 여성에게 첫 연금 · ETF 메시지에 맞습니다.",
     "골프": "스크린골프 · 골프 룸 키오스크 · 프리미엄 골프연습장. 2~3시간 플레이 · 연습하는 3040 직장인과 5060 자산가를 만납니다.",
     "피트니스": "수도권 대형 헬스장. 하루 110분 머물고 월 16회 방문하는 2030 · 여성 회원에게 반복해서 노출합니다."
   };
@@ -508,8 +668,8 @@
   }
   function renderKinds(sel) {
     var cats = Object.keys(CATC), show = sel ? [sel] : cats;
-    var h = '<div class="sec"><div class="eyebrow">매체소개 · 생활권 + 도심 핵심 거점</div><div class="h2">' + "생활권 " + D.media.filter(function (m) { return m.cat !== "도심 핵심"; }).length + "종 + 도심 핵심 " + D.media.filter(function (m) { return m.cat === "도심 핵심"; }).length + "개 거점 — 머무는 곳에서 반복, 도심에서 규모</div>" +
-      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. <b>도심 핵심 거점</b>은 타깃 연령이 많은 7개 상권(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대형 전광판과 지하철 매체로, D안(역제안)에 포함됩니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 모아 보고, 카드의 <b>지도에서 위치 보기</b>를 누르면 설치 위치를 지도에서 확인합니다.</div>' +
+    var h = '<div class="sec"><div class="eyebrow">매체소개 · 생활권 + 도심 핵심 거점</div><div class="h2">' + "생활권 " + D.media.filter(function (m) { return m.cat !== "도심 핵심"; }).length + "종 + 도심 핵심 " + D.media.filter(function (m) { return m.id.indexOf("core_") === 0; }).length + "개 거점 + 거점 경유 버스 — 머무는 곳에서 반복, 도심에서 규모</div>" +
+      '<div class="note" style="margin-top:0"><b>도달형</b>은 엘리베이터 · 키오스크처럼 하루 여러 번 스치며 넓게 알리는 매체, <b>체류형</b>은 병원 · 카페 · 헬스장 · 골프처럼 분 단위로 머물며 보는 매체입니다. <b>도심 핵심 거점</b>은 타깃 연령이 많은 7개 상권(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대형 전광판과 지하철 매체로, D안(역제안)에 포함됩니다. <b>거점 경유 시내버스</b>는 여러 거점을 한 번에 지나는 노선 위주로 골랐습니다. <b>패키지 only</b> 표시는 설치처를 골라 살 수 없고 정해진 묶음(전체 · 권역 패키지) 단위로만 집행하는 상품입니다. 매체마다 <b>소재 규격 · 송출 운영 · 집행 조건 · 베네핏 · 결과 보고 · 노출 산식</b>을 정리했습니다. 분류를 누르면 해당 매체만 모아 보고, 카드의 <b>지도에서 위치 보기</b>를 누르면 설치 위치를 지도에서 확인합니다.</div>' +
       '<div class="kchips"><button type="button" data-k="" aria-pressed="' + !sel + '">전체 <span class="c">' + D.media.length + "</span></button>" + cats.map(function (c) {
         var n = D.media.filter(function (m) { return m.cat === c; }).length;
         return '<button type="button" data-k="' + c + '" aria-pressed="' + (sel === c) + '"><span class="d" style="background:' + CATC[c] + '"></span>' + c + ' <span class="c">' + n + "</span></button>";
@@ -518,7 +678,7 @@
     show.forEach(function (c) {
       var ms = D.media.filter(function (m) { return m.cat === c; }), roles = [], tg = [];
       ms.forEach(function (m) { mids.push(m.id); var r = m.role === "도달" ? "도달형" : "체류형"; if (roles.indexOf(r) < 0) roles.push(r); D.personas.forEach(function (p) { if (p.media.indexOf(m.id) >= 0 && tg.indexOf(p) < 0) tg.push(p); }); });
-      h += '<div class="sec ksec" style="border-top:4px solid ' + CATC[c] + '"><div class="khd"><span class="ki" style="background:' + CATC[c] + '">' + ic(CATI[c], "#fff", 15) + "</span><b>" + c + '</b><span class="kn" style="color:' + CATC[c] + '">' + ms.length + "종</span></div>" +
+      h += '<div class="sec ksec" style="border-top:4px solid ' + CATC[c] + '"><div class="khd"><span class="ki" style="background:' + CATC[c] + '">' + ic(CATI[c], "#fff", 15) + "</span><b>" + (c === "도심 핵심" ? "도심 핵심 (금융권 홍보 매체 중심으로 선별)" : c) + '</b><span class="kn" style="color:' + CATC[c] + '">' + ms.length + "종</span></div>" +
         '<div class="kd">' + esc(KD[c] || "") + "</div>" +
         '<div class="kmeta"><span class="rl">' + roles.join(" · ") + "</span>" + tg.map(function (p) { return '<button type="button" class="tg" data-go="' + p.id + '" style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip) + " ›</button>"; }).join("") + "</div></div>" +
         '<div class="kgrid">' + ms.map(function (m) { return '<div class="kmed">' + mediaCard(m.id) + opsBlock(m.id) + "</div>"; }).join("") + "</div>";
@@ -531,6 +691,64 @@
     decorateHeads("#0b2a5b");
   }
 
+  // ---------- 하루 사이클 믹스 ----------
+  function renderCycle(rk) {
+    var C = D.cycle, B = C.bands, BN = {}; B.forEach(function (b) { BN[b.id] = b; });
+    rk = rk || "all"; var R = rk === "all" ? C.all : C.reg[rk], H = R.h, T = H.reduce(function (a, v) { return a + v; }, 0);
+    var sh = function (hrs) { return (hrs.reduce(function (a, h) { return a + H[h]; }, 0) / T * 100).toFixed(1); };
+    var h = '<div class="sec"><div class="eyebrow">하루 사이클 믹스 · 시간대 × 생애주기</div><div class="h2">같은 예산도 \'언제\' 보이느냐가 다릅니다</div>' +
+      '<div class="note" style="margin-top:0">출근길 · 낮 생활권 · 퇴근길 · 저녁 · 주말 — 타깃이 있는 시간과 장소마다 다른 매체가 이어 받아 <b>하루 18시간 · 주 7일</b> 빈틈을 줄입니다. 버스 유동은 서울 정류장 실측, 매체 시간대는 각 매체 송출 시간 기준입니다.</div>' +
+      '<div class="cyb">' + B.map(function (b) { return '<div><div class="n">' + esc(b.name) + '</div><div class="t">' + esc(b.t) + '</div><div class="v">' + (b.id === "we" ? b.share + "%" : b.share + "%") + '</div><div class="l">' + (b.id === "we" ? "주말 하루 유동 = 평일 대비" : "서울 버스 하루 승하차 중") + "</div></div>"; }).join("") + "</div></div>";
+    // 하루 리듬 차트
+    var regs = [["all", "서울 전체"]].concat(Object.keys(C.reg).map(function (k) { return [k, MID[k].name.split(" — ")[0]]; }));
+    var w = 640, ht = 200, pl = 30, pr = 8, pt = 22, pb = 24, mx = Math.max.apply(null, H.map(function (v) { return v / T * 100; })), ym = Math.ceil(mx / 2) * 2;
+    var X = function (i) { return pl + (w - pl - pr) * i / 23; }, Y = function (v) { return pt + (ht - pt - pb) * (1 - v / ym); };
+    var pts = H.map(function (v, i) { return [X(i), Y(v / T * 100)]; });
+    var svg = '<svg id="cysvg" viewBox="0 0 ' + w + " " + ht + '" role="img" aria-label="시간대별 버스 승하차 비중">';
+    B.forEach(function (b, j) { if (!b.hrs.length) return; var x0 = X(b.hrs[0]) - (w - pl - pr) / 46, x1 = X(b.hrs[b.hrs.length - 1]) + (w - pl - pr) / 46; svg += '<rect x="' + x0.toFixed(1) + '" y="' + pt + '" width="' + (x1 - x0).toFixed(1) + '" height="' + (ht - pt - pb) + '" fill="' + (j % 2 ? "#f1f5f9" : "#e8eef7") + '"/><text x="' + ((x0 + x1) / 2).toFixed(1) + '" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#0b2a5b">' + esc(b.name) + "</text>"; });
+    for (var gy = 0; gy <= ym; gy += 2) svg += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(gy).toFixed(1) + '" y2="' + Y(gy).toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/><text x="' + (pl - 5) + '" y="' + (Y(gy) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#94a3b8">' + gy + "%</text>";
+    svg += '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + "L" + X(23).toFixed(1) + "," + Y(0).toFixed(1) + "L" + X(0).toFixed(1) + "," + Y(0).toFixed(1) + 'Z" fill="#0b2a5b" fill-opacity=".14"/>';
+    svg += '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + '" fill="none" stroke="#0b2a5b" stroke-width="2" stroke-linejoin="round"/>';
+    [0, 6, 9, 12, 17, 20, 23].forEach(function (i) { svg += '<text x="' + X(i).toFixed(1) + '" y="' + (ht - 8) + '" text-anchor="middle" font-size="10" fill="#64748b">' + i + "시</text>"; });
+    svg += '<line id="cyx" x1="0" x2="0" y1="' + pt + '" y2="' + (ht - pb) + '" stroke="#0b2a5b" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><circle id="cyd" r="4.5" fill="#0b2a5b" stroke="#fff" stroke-width="2" style="display:none"/></svg>';
+    var weP = Math.round(R.w[1] / R.w[0] * 100), am = sh([6, 7, 8]), pm = sh([17, 18, 19]), nt = sh([20, 21, 22, 23]);
+    var kind = weP >= 85 ? "주말에도 평일만큼 붐비는 곳 — 저녁 · 주말 노출에 강함" : (+am + +pm) >= 42 ? "출퇴근에 몰리는 업무지구 — 평일 출퇴근 노출에 강함" : +nt >= 17 ? "밤 늦게까지 붐비는 상권 — 저녁 노출에 강함" : "하루 종일 고르게 붐비는 도심";
+    h += '<div class="sec"><div class="h3">하루 리듬 — 시간대별 유동 (버스 정류장 승하차 실측)</div><div class="cyreg">' + regs.map(function (r) { return '<button type="button" data-cy="' + r[0] + '" aria-pressed="' + (r[0] === rk) + '">' + esc(r[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="cyc"><div>' + svg + '</div><div class="ins"><span class="hl">' + esc(kind) + '</span><div><span>출근길 06~09시</span><b>' + am + '%</b></div><div><span>퇴근길 17~20시</span><b>' + pm + '%</b></div><div><span>저녁 · 밤 20~24시</span><b>' + nt + '%</b></div><div><span>주말 하루 유동 (평일 대비)</span><b>' + weP + '%</b></div><div><span>평일 하루 승하차</span><b>' + won(R.w[0]) + "명</b></div></div></div>" +
+      '<div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">출처: ' + esc(C.src) + (rk === "all" ? "" : " · 거점 전광판 반경 400m 정류장 " + C.reg[rk].n + "곳 합계") + "</div></div>";
+    // 생애주기 × 시간대 매트릭스
+    h += '<div class="sec"><div class="h3">생애주기 × 하루 사이클 — 누가, 언제, 어디서 보는가</div><div class="note" style="margin:0 0 8px">타깃별 매체를 송출 시간대에 놓았습니다. 칸이 진할수록 그 시간대에 만나는 매체가 많습니다 — 연령마다 \'광고를 볼 수 있는 시간\'이 다릅니다. 매체를 누르면 상세 정보.</div><div class="cym"><table><thead><tr><th>타깃 (생애주기)</th>' +
+      B.map(function (b) { return "<th>" + esc(b.name) + "<span>" + esc(b.t) + "</span></th>"; }).join("") + "</tr></thead><tbody>" +
+      D.personas.map(function (p) {
+        var cells = B.map(function (b) { return p.media.filter(function (id) { return MID[id].tb.indexOf(b.id) >= 0; }); }), cn = function (c) { return c.filter(function (id) { return id.indexOf("core_") !== 0; }).length + (c.some(function (id) { return id.indexOf("core_") === 0; }) ? 1 : 0); }, mxn = Math.max.apply(null, cells.map(cn)) || 1;
+        return '<tr><td class="pn" style="border-color:' + p.color + '"><b style="color:' + p.color + '">' + esc(p.chip) + "</b><em>" + esc(p.persona) + "</em></td>" + cells.map(function (c) {
+          var a = cn(c) / mxn; return '<td style="background:' + p.color + (a >= 0.99 ? "33" : a >= 0.6 ? "22" : a > 0 ? "12" : "05") + '">' + (c.length ? (function () { var cr = c.filter(function (id) { return id.indexOf("core_") === 0; }), ot = c.filter(function (id) { return id.indexOf("core_") !== 0; });
+            return ot.map(function (id) { return '<span class="mc" data-mid="' + id + '">' + esc(MID[id].short) + "</span>"; }).join("") + (cr.length ? '<span class="mc" data-mid="' + cr[0] + '" title="' + esc(cr.map(function (id) { return MID[id].name; }).join(" / ")) + '" style="border-style:dashed;white-space:normal">도심 ' + esc(cr.map(function (id) { return MID[id].short.replace(/ (전광판|미디어가든)$/, ""); }).join(" · ")) + "</span>" : ""); })() : '<span style="color:#cbd5e1">—</span>') + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + '</tbody></table></div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">시간대 = 매체 송출 시간(매체 자료) 기준 · 오피스 매체는 평일만 송출 · 병원 · 약국은 진료시간(09~19시) 송출</div></div>';
+    // 믹스 구성안
+    h += '<div class="sec"><div class="eyebrow">시간대 기준 구성안 4종</div><div class="h2" style="font-size:19px">출퇴근길 · 생활권 · 와이드 커버리지 · 저녁 · 주말</div><div class="note" style="margin-top:0">예산 3안(타깃 커버 기준)과 별도로, <b>하루 중 언제 만날지</b>를 기준으로 묶은 구성입니다. 목적에 맞는 하나를 고르거나, 두 구성을 이어 붙여 하루 전체를 덮을 수 있습니다.</div><div class="mixg">' +
+      C.mixes.map(function (x, i) {
+        var su = sumOf(x.ids);
+        return '<div class="mix"><div class="hd"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(x.name) + '</span><span class="tg">' + esc(x.tag) + '</span></div><div class="mt">"' + esc(x.ment) + '"</div><div class="ds">' + esc(x.desc) + "</div>" +
+          '<div class="bd">' + B.map(function (b) { return '<span class="' + (x.bands.indexOf(b.id) >= 0 ? "on" : "") + '">' + esc(b.name) + "</span>"; }).join("") + "</div>" +
+          '<div class="ms">' + x.ids.map(function (id) { return '<button type="button" data-mid="' + id + '">' + esc(MID[id].short) + (MID[id].pkgonly ? '<span class="po">패키지 집행 only</span>' : "") + "</button>"; }).join("") + "</div>" +
+          '<div class="kp"><div><b>' + man(su.cost) + '</b>월 광고비 (정가 · VAT 별도)</div><div><b>' + (su.imps ? cnt(su.imps) + "회" : "—") + "</b>월 보장 · 예상 노출" + (su.na ? " (유동 매체 " + su.na + "종 제외)" : "") + "</div><div>" + tdots({ items: x.ids.map(function (id) { return { id: id }; }) }) + "</div></div>" +
+          "<ul>" + x.basis.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:8px">매체 정가 · 1개월 · VAT 별도 · 제작비 별도 · 버스는 예시 10대(7개 거점 경유) 기준 · 4대 거점(강남 · 광화문 · 명동 · 여의도) 동시 집행 시 청계광장 · 을지한국빌딩 50% 적용가</div></div>';
+    panel.innerHTML = h; hookGo(); panel.scrollTop = rk === "all" ? 0 : panel.scrollTop;
+    panel.querySelectorAll("[data-cy]").forEach(function (b) { b.addEventListener("click", function () { var st = panel.scrollTop; renderCycle(b.getAttribute("data-cy")); panel.scrollTop = st; }); });
+    panel.querySelectorAll(".mc[data-mid], .mix .ms button").forEach(function (b) { b.addEventListener("click", function () { openDetail(b.getAttribute("data-mid")); }); });
+    var tip = document.getElementById("cytip"); if (!tip) { tip = document.createElement("div"); tip.id = "cytip"; document.body.appendChild(tip); }
+    var sv = document.getElementById("cysvg"), lx = document.getElementById("cyx"), dt = document.getElementById("cyd");
+    sv.addEventListener("mousemove", function (e) {
+      var r = sv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * w, i = Math.max(0, Math.min(23, Math.round((vx - pl) / (w - pl - pr) * 23)));
+      lx.setAttribute("x1", X(i)); lx.setAttribute("x2", X(i)); lx.style.display = ""; dt.setAttribute("cx", pts[i][0]); dt.setAttribute("cy", pts[i][1]); dt.style.display = "";
+      tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 30) + "px"; tip.textContent = i + "시 · 하루 승하차의 " + (H[i] / T * 100).toFixed(1) + "% (" + won(Math.round(H[i] / 30)) + "명/일)";
+    });
+    sv.addEventListener("mouseleave", function () { lx.style.display = "none"; dt.style.display = "none"; tip.style.display = "none"; });
+    setLayers([]);
+  }
   function renderPersona(p) {
     var h = tsel(p.id) + '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + '</b></div><div class="effect" style="margin-top:8px">' + esc(p.effect) + "</div>" +
       '<div class="pinc"><span class="l">예산안 포함</span>' + ["A", "B", "C", "BP", "CP", "D"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<span class="' + (n ? "y" : "n") + '"' + (n ? ' style="background:' + p.color + '1a;color:' + p.color + '"' : "") + ">" + esc(PLAN[k].name.split(" ")[0]) + " " + (n ? n + "종" : "—") + "</span>"; }).join("") + '<button type="button" data-go="plan">예산안 보기 ›</button></div></div>';
@@ -544,19 +762,21 @@
     }).join("") + '<div class="charts2" style="margin-top:10px;padding-top:10px;border-top:1px solid #eef1f5">' + barChart(p.chart, p.color) + barChart(p.chart2, p.color) + "</div></div>";
     var TG = D.tgeo && D.tgeo[p.id];
     if (TG) h += '<div class="sec"><div class="h3">타깃 권역 — 지도 점선 범위</div><div class="note" style="margin:0 0 8px">' + esc(TG.rule) + '</div><div class="tgu">' +
-      TG.units.map(function (u) { return '<span style="border-color:' + p.color + '40">' + esc(u[0]) + (u[1] != null ? ' <b style="color:' + p.color + '">' + u[1] + "%</b>" : "") + "</span>"; }).join("") +
-      '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">출처: ' + esc(TG.src) + (TG.avg != null ? " · 수도권 평균 " + TG.avg + "%" : "") + ' · 지역 선택이 가능한 매체는 이 범위 안에서 우선 선별</div></div>';
+      (function () { var chip = function (u) { return '<span style="border-color:' + p.color + '40">' + esc(u[0]) + (u[1] != null ? ' <b style="color:' + p.color + '">' + u[1] + "%</b>" : "") + "</span>"; }, nc = TG.n_cap != null ? TG.n_cap : TG.units.length;
+        return nc < TG.units.length ? '<div class="tgl">수도권 ' + nc + '곳</div>' + TG.units.slice(0, nc).map(chip).join("") + '<div class="tgl">지방 ' + (TG.units.length - nc) + '곳 <span>광역권별 평균 이상 · 밀도 상위</span></div>' + TG.units.slice(nc).map(chip).join("") : TG.units.map(chip).join(""); })() +
+      '</div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">출처: ' + esc(TG.src) + (TG.avg != null ? " · 수도권 평균 " + TG.avg + "%" : " · 업무지구는 수도권 기준") + ' · 지역 선택이 가능한 매체는 이 범위 안에서 우선 선별</div></div>';
     panel.innerHTML = h; hookCards(); hookGo();
     panel.querySelectorAll(".fitr").forEach(function (el) { el.addEventListener("click", function () { openDetail(el.getAttribute("data-mid")); }); el.addEventListener("keydown", function (e) { if (e.key === "Enter") openDetail(el.getAttribute("data-mid")); }); });
     setLayers(layersOf(p.media));
   }
-  function layersOf(mids) { var s = []; mids.forEach(function (id) { var l = MID[id].layer; if (l && s.indexOf(l) < 0) s.push(l); }); return s; }
+  function layersOf(mids) { var s = []; function add(l) { if (l && s.indexOf(l) < 0) s.push(l); } mids.forEach(function (id) { var l = MID[id].layer; if (l === "bus") BUSK.forEach(add); else add(l); if (id.indexOf("core_") === 0 && LAYERS["bus_" + id.slice(5)]) add("bus_" + id.slice(5)); }); return s; }
 
   function coverOf(ids) { var c = {}; D.personas.forEach(function (p) { c[p.id] = ids.filter(function (i) { return p.media.indexOf(i) >= 0; }).length; }); return c; }
   function sumOf(ids) { var cost = 0, ci = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) { imps += k.imps; ci += k.cost; } else na++; }); return { cost: cost, ci: ci, imps: imps, na: na }; }
   var SIM = PLAN.B.items.map(function (x) { return x.id; });
   function pcov(x) { return coverOf(x.items.map(function (i) { return i.id; })); }
-  function tdots(x) { var c = pcov(x); return '<div class="pd">' + D.personas.map(function (p) { return '<span title="' + esc(p.chip) + '" style="background:' + (c[p.id] ? p.color : "#e2e8f0") + '"></span>'; }).join("") + '<em>타깃 ' + D.personas.filter(function (p) { return c[p.id]; }).length + "/" + D.personas.length + "</em></div>"; }
+  function pico(p, on, sz) { return '<span class="pi" title="' + esc(p.chip) + (on ? "" : " (미포함)") + '" style="background:' + (on ? p.color : "#e2e8f0") + (sz ? ";width:" + sz + "px;height:" + sz + "px" : "") + '">' + ic(PICO[p.id], on ? "#fff" : "#94a3b8", sz ? Math.round(sz * 0.6) : 10) + "</span>"; }
+  function tdots(x) { var c = pcov(x); return '<div class="pd">' + D.personas.map(function (p) { return pico(p, !!c[p.id]); }).join("") + '<em>타깃 ' + D.personas.filter(function (p) { return c[p.id]; }).length + "/" + D.personas.length + "</em></div>"; }
   function mtd(mid) { return D.personas.filter(function (p) { return p.media.indexOf(mid) >= 0; }).map(function (p) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(p.chip.replace(/ .*/, "") === p.chip ? p.chip : p.chip) + "</span>"; }).join(""); }
   function covLine(P) { var c = pcov(P), out = D.personas.filter(function (p) { return !c[p.id]; }); return '<br><span style="color:#0b2a5b;font-weight:800">커버 타깃 ' + (D.personas.length - out.length) + "/" + D.personas.length + "</span>" + (out.length ? " — " + out.map(function (p) { return esc(p.chip); }).join(" · ") + " 미포함 (해당 타깃 매체가 이 안에 없음)" : " — 5개 타깃 모두 포함"); }
   function tmatrix() {
@@ -565,19 +785,19 @@
       '<div class="note" style="margin:0 0 8px">5개 타깃은 연금 · ETF 상품 수요 공개 통계로 선정했습니다 (타깃별 근거 3개는 각 타깃 탭). 칸의 숫자 = 그 안에 들어간 해당 타깃 매체 수.</div>' +
       '<table class="t tmx"><thead><tr><th>타깃 · 선정 근거</th>' + ks.map(function (k) { return '<th class="c' + (k === cur.plan ? " on" : "") + '">' + esc(PLAN[k].name.split(" ")[0]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       D.personas.map(function (p) {
-        return '<tr data-go="' + p.id + '"><td><b style="color:' + p.color + '">' + esc(p.chip) + '</b><div class="sm">' + esc(p.why[0][0]) + "</div></td>" + ks.map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<td class="c' + (k === cur.plan ? " on" : "") + '">' + (n ? '<b style="color:' + p.color + '">' + n + "종</b>" : '<span style="color:#cbd5e1">—</span>') + "</td>"; }).join("") + "</tr>";
+        return '<tr data-go="' + p.id + '"><td><b style="color:' + p.color + ';display:inline-flex;gap:5px;align-items:center">' + pico(p, true, 16) + esc(p.chip) + '</b><div class="sm">' + esc(p.why[0][0]) + "</div></td>" + ks.map(function (k) { var n = pcov(PLAN[k])[p.id]; return '<td class="c' + (k === cur.plan ? " on" : "") + '">' + (n ? '<b style="color:' + p.color + '">' + n + "종</b>" : '<span style="color:#cbd5e1">—</span>') + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
   }
   function renderPlan() {
     var sim = cur.plan === "S", P = sim ? null : PLAN[cur.plan];
-    var h = '<div class="sec"><div class="h3">예산 3안 — 1개월 기준 · 매체 정가</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["A", "B", "C"].map(function (k) {
-      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
+    var h = '<div class="sec"><div class="h3">예산 3안 — 1개월 기준 · 매체 정가 · VAT 별도</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["A", "B", "C"].map(function (k) {
+      var x = PLAN[k]; return '<div class="pw"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + '<button type="button" data-plan="S" aria-pressed="' + sim + '"><div class="pn">직접 구성</div><div class="pc" style="font-size:14px">시뮬레이션</div><div class="ps">매체를 골라 노출·CPM 계산</div></button></div></div>' +
-      '<div class="sec"><div class="h3">광고플레이 추천안 — 같은 예산대, 더 많은 노출</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
-      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
+      '<div class="sec"><div class="h3">광고플레이 추천안 — 같은 예산대, 더 많은 노출 <span style="font-size:11px;color:#94a3b8;font-weight:700">· VAT 별도</span></div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
+      var x = PLAN[k]; return '<div class="pw"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
-      '<div class="sec"><div class="h3">역제안 — 생활권 + 도심 핵심 매체 믹스</div><div class="plans" style="grid-template-columns:1fr">' + ["D"].map(function (k) {
-      var x = PLAN[k]; return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + "</button>";
+      '<div class="sec"><div class="h3">역제안 — 생활권 + 도심 핵심 매체 믹스 <span style="font-size:11px;color:#94a3b8;font-weight:700">· VAT 별도</span></div><div class="plans" style="grid-template-columns:1fr">' + ["D"].map(function (k) {
+      var x = PLAN[k]; return '<div class="pw"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + '</div><div class="note" style="margin-top:6px">B안에 타깃 연령이 많은 도심 7개 거점(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대표 전광판을 더한 구성입니다. 거점별 지하철 매체는 지도에서 켜고 끄며 추가 검토할 수 있습니다. 전광판 · 지하철은 유동 인구 기반 매체라 월 노출 · CPM 합계에서는 제외했습니다.</div></div>' +
       tmatrix() +
       '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc) + covLine(P)) + "</div></div>";
@@ -592,18 +812,19 @@
     var ids = sim ? SIM : P.items.map(function (x) { return x.id; });
     var S = sumOf(ids), cov = coverOf(ids);
     if (sim) {
-      h += '<div class="sec"><div class="h3">매체 선택 (기본 패키지 기준)</div><table class="t"><tbody>' + D.media.map(function (m) {
+      h += '<div class="sec"><div class="h3">매체 선택 (기본 패키지 기준 · VAT 별도)</div><table class="t"><tbody>' + D.media.map(function (m) {
         var k = D.pkgs[m.id], on = SIM.indexOf(m.id) >= 0;
-        return '<tr><td style="width:22px"><input type="checkbox" data-sim="' + m.id + '"' + (on ? " checked" : "") + '></td><td><b>' + escN(m.name) + '</b><div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + (k.imps ? cnt(k.imps) + "회" : "—") + "</td></tr>";
+        return '<tr><td style="width:22px"><input type="checkbox" data-sim="' + m.id + '"' + (on ? " checked" : "") + '></td><td><b>' + escN(m.name) + '</b>' + (m.pkgonly ? '<span class="pkb">패키지 집행 only</span>' : "") + '<div class="sm">' + esc(k.label) + '</div></td><td class="r">' + won(k.cost / 1e4) + '만</td><td class="r">' + (k.imps ? cnt(k.imps) + "회" : "—") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
     } else {
-      h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th>타깃</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
-        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + escN(MID[x.id].name) + '</b><div class="sm">' + esc(x.label) + '</div></td><td class="tgd">' + mtd(x.id) + '</td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + (x.imps ? cnt(x.imps) + "회" : '<span class="sm">유동 기반</span>') + "</td></tr>"; }).join("") +
+      h += '<div class="sec"><div class="h3">' + esc(P.name) + ' 구성 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 광고비 VAT 별도 · 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th>타깃</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
+        P.items.map(function (x) { return '<tr data-mid="' + x.id + '"><td><b>' + escN(MID[x.id].name) + '</b>' + (MID[x.id].pkgonly ? '<span class="pkb">패키지 집행 only</span>' : "") + '<div class="sm">' + esc(x.label) + '</div></td><td class="tgd">' + mtd(x.id) + '</td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + (x.imps ? cnt(x.imps) + "회" : '<span class="sm">유동 기반</span>') + "</td></tr>"; }).join("") +
         '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td></td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
     }
     h += '<div class="sec" id="simtot">' + totBlock(S, ids, cov) + "</div>";
     panel.innerHTML = h; hookCards(); hookGo();
     panel.querySelectorAll("[data-plan]").forEach(function (b) { b.addEventListener("click", function () { cur.plan = b.getAttribute("data-plan"); renderPlan(); }); });
+    panel.querySelectorAll("[data-pd]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); openPlan(b.getAttribute("data-pd")); }); });
     panel.querySelectorAll("[data-sim]").forEach(function (c) {
       c.addEventListener("change", function () {
         var id = c.getAttribute("data-sim"), i = SIM.indexOf(id);
@@ -641,7 +862,7 @@
     h += '<div class="sec"><div class="h3">매체별 산식 · 체류</div><table class="t"><thead><tr><th>매체 · 산식</th><th>체류</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
       rows.map(function (r) { return "<tr><td><b>" + escN(r.m.name) + '</b><div class="sm">' + esc(r.k.label) + " · " + esc(r.k.calc) + '</div></td><td class="sm" style="color:#475569;white-space:nowrap">' + esc(r.m.dwell) + '</td><td class="r">' + (r.k.imps ? cnt(r.k.imps) + "회" : "—") + '</td><td class="r">' + (r.cpm ? won(Math.round(r.cpm)) + "원" : "—") + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<div class="note">약국은 월 25영업일, 대학 카페는 매체 제시 1일 90~100회 중 최소값 90회를 적용했습니다.</div></div>';
-    h += '<div class="sec"><div class="h3">안별 합계</div><table class="t"><thead><tr><th>안</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
+    h += '<div class="sec"><div class="h3">안별 합계 <span style="font-size:11px;color:#94a3b8;font-weight:700">· 광고비 VAT 별도</span></div><table class="t"><thead><tr><th>안</th><th class="r">광고비</th><th class="r">월 노출</th><th class="r">CPM</th></tr></thead><tbody>' +
       D.plans.map(function (p) { return "<tr><td><b>" + esc(p.name) + '</b></td><td class="r">' + man(p.cost) + '</td><td class="r">' + cnt(p.imps) + '회</td><td class="r">' + won(p.cpm) + "원</td></tr>"; }).join("") + "</tbody></table></div>";
     panel.innerHTML = h;
     setLayers(Object.keys(LAYERS));
@@ -690,20 +911,20 @@
   function caseImgs(a) { return a.length ? '<div class="cimg">' + a.map(function (k) { return '<a href="assets/samsung/case/' + k + '.jpg" target="_blank" rel="noopener"><img src="assets/samsung/case/' + k + '.jpg" alt="집행 현장 사진" loading="lazy"></a>'; }).join("") + "</div>" : ""; }
   function caseCost(c) {
     var h = "";
-    if (c.cost) { var t = c.cost.reduce(function (a, x) { return a + x[1]; }, 0); h += '<div class="cc"><b>' + esc(c.costsrc || "집행비용") + "</b> " + c.cost.map(function (x) { return '<span class="nw">' + esc(x[0]) + " " + man(x[1]) + "</span>"; }).join(" · ") + (c.cost.length > 1 ? ' → <b class="nw">합계 ' + man(t) + "</b>" : "") + "</div>"; }
-    if (c.ref) h += '<div class="cc r">' + esc(c.ref) + "</div>";
+    if (c.cost) { var t = c.cost.reduce(function (a, x) { return a + x[1]; }, 0); h += '<div class="cc"><b>' + esc(c.costsrc || "집행비용") + "</b> " + c.cost.map(function (x) { return '<span class="nw">' + esc(x[0]) + " " + man(x[1]) + "</span>"; }).join(" · ") + (c.cost.length > 1 ? ' → <b class="nw">합계 ' + man(t) + "</b>" : "") + ' <span class="nw" style="color:#94a3b8">· VAT 별도</span></div>'; }
+    if (c.ref) h += '<div class="cc r">' + esc(c.ref) + (/VAT/.test(c.ref) ? "" : " · VAT 별도") + "</div>";
     return h;
   }
   function renderCases() {
     var C = D.cases;
-    var h = '<div class="sec"><div class="eyebrow">집행사례</div><div class="h2">삼성자산운용 2026 옥외광고 집행사례</div>' +
-      '<div class="note" style="margin-top:0">이번 제안 매체 중 <b>아파트 엘리베이터 B는 2026년 4~8월 5개월 연속 집행</b>한 매체입니다. 그 밖에 <b>서울역 앞 대형 전광판 2년 연속(2025~2026)</b>, <b>2026년 연간(12개월) 서울 시내버스 차내 영상 · 영화관 스크린 · 도산대로 전광판</b>, 지하철 · 역사 · 버스 등 출퇴근 동선 매체에서 KODEX ETF · 연금 메시지를 집행했습니다.</div>' +
+    var h = '<div class="sec"><div class="eyebrow">집행사례</div><div class="h2">삼성자산운용 옥외광고 집행사례</div>' +
+      '<div class="note" style="margin-top:0">이번 제안 매체 중 <b>아파트 엘리베이터 B</b>와 <b>서울 시내버스 외부</b>는 삼성자산운용 집행 매체입니다. 그 밖에 <b>서울역 앞 · 도산공원사거리 · 양재역 · 홍대입구역 대형 전광판</b>, <b>서울 시내버스 차내 영상 · 영화관 스크린</b>, 지하철 · 역사 등 출퇴근 동선 매체에서 KODEX ETF · 연금 메시지를 집행했습니다. 금액은 매체별 <b>1개월 기준 정가 (VAT 별도)</b>입니다.</div>' +
       C.own.map(function (c) {
-        return '<div class="case"' + (c.mid ? ' data-mid="' + c.mid + '"' : "") + '><div class="ch"><b>' + esc(c.media) + '</b><span>' + esc(c.when) + '</span></div><div class="cw">' + esc(c.what) + '</div><div class="cn">' + esc(c.note) + "</div>" + caseCost(c) + caseImgs(c.img) +
+        return '<div class="case"' + (c.mid ? ' data-mid="' + c.mid + '"' : "") + '>' + (c.tag ? '<div class="ctag">★ ' + esc(c.tag) + "</div>" : "") + '<div class="ch"><b>' + esc(c.media) + '</b>' + (c.when ? '<span>' + esc(c.when) + '</span>' : '') + '</div>' + (c.what ? '<div class="cw">' + esc(c.what) + '</div>' : '') + (c.note ? '<div class="cn">' + esc(c.note) + "</div>" : "") + caseCost(c) + caseImgs(c.img) +
           (c.mid ? '<button type="button" class="btn ghost" data-open="' + c.mid + '">이번 제안의 ' + esc(MID[c.mid].name.split(" (")[0]) + " 보기 ›</button>" : "") + "</div>";
       }).join("") + "</div>";
     h += '<div class="sec"><div class="h3">삼성 금융 계열 집행사례</div>' + C.group.map(function (c) {
-      return '<div class="case"><div class="ch"><b>' + esc(c.brand) + " · " + esc(c.media) + '</b><span>' + esc(c.when) + '</span></div><div class="cw">' + esc(c.what) + "</div>" + caseImgs(c.img) + "</div>";
+      return '<div class="case"><div class="ch"><b>' + esc(c.brand) + " · " + esc(c.media) + '</b>' + (c.when ? '<span>' + esc(c.when) + '</span>' : '') + '</div>' + (c.what ? '<div class="cw">' + esc(c.what) + "</div>" : '') + (c.note ? '<div class="cn">' + esc(c.note) + "</div>" : "") + caseCost(c) + caseImgs(c.img) + "</div>";
     }).join("") + "</div>";
     h += '<div class="sec"><div class="h3">제안 매체의 금융 브랜드 집행사례</div><div class="note" style="margin:0 0 8px">제안 매체 중 금융 브랜드 집행 이력이 있는 매체입니다. 출처: 각 매체 집행 사례 자료 (2026.12 기준).</div>' +
       '<table class="t cs2"><thead><tr><th>매체</th><th>집행 브랜드</th><th>의미</th></tr></thead><tbody>' +
@@ -716,11 +937,12 @@
 
 
   // ===== 지도 보기 범위 — 모든 탭·안 전환 시 같은 초기 화면 =====
-  var scope = /[?&]shot=1/.test(location.search) ? "all" : "metro";
-  var VIEW = { metro: [[36.93, 126.42], [37.98, 127.62]], all: [[33.15, 125.6], [38.45, 129.6]] };
+  var scope = /[?&]shot=1/.test(location.search) ? "all" : "wide";
+  var VIEW = { wide: [[35.35, 126.15], [38.0, 129.45]], metro: [[36.93, 126.42], [37.98, 127.62]], all: [[33.15, 125.6], [38.45, 129.6]] };
   function applyView() {
     if (!map) return;
     if (/[?&]shot=1/.test(location.search)) { fitActive(); return; }
+    if (scope === "wide") { var mw = document.getElementById("map").clientWidth; map.setCenter(new naver.maps.LatLng(36.6, 127.66)); map.setZoom(mw >= 900 ? 8 : 7); document.querySelectorAll("#scope button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); return; }
     var v = VIEW[scope], wide = window.innerWidth > 820;
     map.fitBounds(new naver.maps.LatLngBounds(new naver.maps.LatLng(v[0][0], v[0][1]), new naver.maps.LatLng(v[1][0], v[1][1])), { top: 20, right: wide ? 250 : 10, bottom: 20, left: 20 });
     document.querySelectorAll("#scope button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-sc") === scope)); });
@@ -731,7 +953,7 @@
   ICO.x = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
   ICO.download = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>';
   ICO.target = '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>';
-  var PH2 = { beauty: 1, cowork: 1, golf_a: 1, golf_b: 1, golfkiosk: 1, golf_range: 1, gym_a: 1, gym_b: 1, kids: 1, living: 1, medical: 1, office_b: 1, pharmacy: 1 };
+  var PH2 = { beauty: 1, cowork: 1, golf_a: 1, golf_b: 1, golfkiosk: 1, golf_range: 1, gym_a: 1, gym_b: 1, kids: 1, living: 1, medical: 1, office_b: 1, pharmacy: 1, salon: 1 };
   var CPMS = D.media.filter(function (m) { return D.pkgs[m.id].imps; }).map(function (m) { var k = D.pkgs[m.id]; return { id: m.id, name: m.name.replace(/\s*\(.*\)$/, ""), cpm: k.cost / k.imps * 1000 }; }).sort(function (a, b) { return a.cpm - b.cpm; });
   var CPMX = (function () { var n = CPMS.length, a = CPMS[n - 1].cpm, b = n > 1 ? CPMS[n - 2].cpm : a; return a > b * 2.5 ? b * 1.15 : a; })(); // 극단값은 막대 끝까지(값은 숫자로 표기)
   var BT = {
@@ -757,6 +979,20 @@
   }
   function mt(icon, title, sub) { return '<div class="mt"><span class="hi">' + ic(icon, "#fff", 12) + "</span>" + esc(title) + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</div>"; }
   var curMid = null;
+  function ptTables(m, gs) {
+    var T = m.pt; if (!T) return "";
+    return (gs || T.g).map(function (g) {
+      return '<table class="ptb"><caption>' + esc(g.t) + '</caption><colgroup><col style="width:40%"><col style="width:30%"><col></colgroup><thead><tr><th>구성 · 조건</th><th>금액 (VAT 별도)</th><th>비고</th></tr></thead><tbody>' +
+        g.rows.map(function (r) { return '<tr' + (r[3] ? ' class="hl"' : "") + "><td>" + esc(r[0]) + (r[3] ? '<span class="pk">이번 제안</span>' : "") + '</td><td class="pr">' + esc(r[1]) + '</td><td class="nt">' + esc(r[2]) + "</td></tr>"; }).join("") +
+        "</tbody></table>" + (g.n ? '<div class="ptn">※ ' + esc(g.n) + "</div>" : "");
+    }).join("");
+  }
+  function ptSide(m) {
+    var T = m.pt; if (!T) return "";
+    var cd = (m.pkgonly ? ["패키지 집행 only — 설치처를 골라 살 수 없고 묶음 단위로만 집행"] : []).concat(T.cond.map(function (x) { return /^패키지 집행 only/.test(x) ? x.replace(/^패키지 집행 only\s*/, "").replace(/^\((.*)\)$/, "$1") : x; }).filter(Boolean));
+    return '<div class="ptx">' + '<div class="ds"><div class="h">할인 · 혜택</div>' + (T.disc.length ? "<ul>" + T.disc.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : '<div style="font-size:12px;color:#64748b">별도 할인 정책 없음 (정가 기준)</div>') + "</div>" +
+      '<div class="cd"><div class="h">집행 조건</div>' + (cd.length ? "<ul>" + cd.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : '<div style="font-size:12px;color:#64748b">—</div>') + "</div></div>";
+  }
   function detailHTML(mid) {
     var m = MID[mid], k = D.pkgs[mid], bt = basisType(k.calc), B = BT[bt];
     var cpm = k.imps ? Math.round(k.cost / k.imps * 1000) : null, rank = CPMS.map(function (x) { return x.id; }).indexOf(mid) + 1;
@@ -766,15 +1002,18 @@
     // 사진 — 잘림 없이
     var imgs = ["assets/samsung/" + mid + ".jpg"].concat(PH2[mid] ? ["assets/samsung/" + mid + "_2.jpg"] : []);
     h += '<div class="msec gal"><div class="main" style="--img:url(' + imgs[0] + ')"><img src="' + imgs[0] + '" alt="' + esc(m.name) + ' 현장 사진"></div>' + (imgs.length > 1 ? '<div class="ths">' + imgs.map(function (u, i) { return '<img src="' + u + '" alt="" data-src="' + u + '"' + (i ? "" : ' class="on"') + ">"; }).join("") + "</div>" : "") + "</div>";
+    if (mid.indexOf("core_") === 0) h += scrList(mid);
     // 핵심 수치
     h += '<div class="msec">' + mt("layout-grid", "한눈에 보기") + '<div class="kt">' +
       '<div><div class="l">규모</div><div class="v" style="font-size:14.5px;line-height:1.3">' + esc(m.scale.split(" · ")[0].split(" (")[0]) + '</div><div class="p">' + esc(m.scale) + "</div></div>" +
       '<div><div class="l">월 노출</div><div class="v">' + (k.imps ? cnt(k.imps) + "회" : "—") + '</div><div class="p">' + esc(B.t) + "</div></div>" +
-      '<div><div class="l">기본 패키지 (월 · 정가)</div><div class="v">' + won(k.cost / 1e4) + '만원</div><div class="p">' + esc(k.label) + "</div></div>" +
+      '<div' + (m.pkgonly ? ' style="box-shadow:inset 0 0 0 1.5px #b45309"' : "") + '><div class="l">' + (m.pkgonly ? '<b style="color:#b45309">패키지 집행 only</b> · 월 · 정가 · VAT 별도' : "기본 패키지 (월 · 정가 · VAT 별도)") + '</div><div class="v">' + won(k.cost / 1e4) + '만원</div><div class="p">' + esc(k.label) + (m.pkgonly ? '<br><b style="color:#b45309">설치처를 골라 살 수 없고, 이 묶음 단위로만 집행</b>' : "") + "</div></div>" +
       '<div><div class="l">CPM (1천 회 노출당)</div><div class="v">' + (cpm ? won(cpm) + "원" : "—") + '</div><div class="p">' + (cpm ? "제안 매체 " + CPMS.length + "종 중 " + rank + "번째로 낮음" : "송출 기록으로 산정") + "</div></div>" +
       '<div><div class="l">매체 역할</div><div class="v" style="font-size:15px">' + (m.role === "도달" ? "도달형" : "체류형") + '</div><div class="p">' + (m.role === "도달" ? "낮은 CPM으로 넓게 · 반복 노출" : "머무는 동안 설명형 메시지") + "</div></div>" +
       '<div><div class="l">체류 · 접촉</div><div class="v" style="font-size:15px">' + esc(m.dwell) + '</div><div class="p">매체 자료 기준</div></div>' +
       "</div></div>";
+    // 가격 · 상품 구성 (원청 최신본 · 패키지별)
+    if (m.pt) h += '<div class="msec full ptsec">' + mt("wallet", "가격 · 상품 구성", "1개월 정가 · VAT 별도 · 이번 제안 구성 강조") + ptTables(m) + ptSide(m) + "</div>";
     // 노출 근거
     h += '<div class="msec full">' + mt("calculator", "노출 근거 — 이 숫자는 어떤 데이터로 계산했나") +
       '<span class="bt-badge" style="background:' + B.bg + ";color:" + B.c + '">' + esc(B.t) + "</span>" +
@@ -804,22 +1043,22 @@
     if (m.layer === "gym") dist = '<div class="lbl" style="margin-top:0">센터 수 상위 10개 시·군·구</div>' + hbars(D.gym.slice().sort(function (a, b) { return b[3] - a[3]; }).slice(0, 10).map(function (r) { return [r[2], r[3]]; }), (colOf(mid) || CATC[m.cat]), "곳");
     else if (m.layer === "htv") dist = '<div class="lbl" style="margin-top:0">시·도별 설치 대수</div>' + hbars(D.htv.slice().sort(function (a, b) { return b[3] - a[3]; }).map(function (r) { return [r[2], r[3]]; }), (colOf(mid) || CATC[m.cat]), "대");
     else { var rp = regionPairs(m.scale); if (rp.length >= 2) dist = '<div class="lbl" style="margin-top:0">지역별 (매체 자료)</div>' + hbars(rp.map(function (r) { return [r[0], r[1]]; }), (colOf(mid) || CATC[m.cat]), rp[0][2] || (/\d기/.test(m.scale) ? "기" : "")); }
-    var ptsN = m.layer === "gym" ? GYMN + "센터 · " + D.gym.length + "개 시·군·구" : m.layer === "htv" ? "17개 시·도 2,365대" : m.layer ? cnt(D.layers[m.layer].length) + "곳 (주소 기준)" : null;
+    var ptsN = m.layer === "bus" ? "7개 거점 · 추천 노선 21개" : m.layer === "gym" ? GYMN + "센터 · " + D.gym.length + "개 시·군·구" : m.layer === "htv" ? "17개 시·도 2,365대" : m.layer ? cnt(D.layers[m.layer].length) + "곳 (주소 기준)" : null;
     h += '<div class="msec">' + mt("map-pin", "설치 분포", ptsN ? "지도 표시 " + ptsN : "지도 미표시") + '<div style="font-size:12.5px;color:#334155;line-height:1.6;margin-bottom:6px">' + esc(m.scale) + "</div>" + dist +
       (ptsN ? "" : '<div class="mnote">매체가 설치처 목록을 공개하지 않는 패키지 상품이라 지도에 표시하지 않았습니다 (전국 매장 송출 · 빌딩 지정 불가).</div>') + "</div>";
     // 운영·비용
     h += '<div class="msec full">' + mt("wallet", "운영 · 비용 · 혜택", "1개월 정가 · VAT 별도") +
       '<div class="mrow"><span class="k">운영</span><span class="v">' + esc(m.spec) + "</span></div>" +
-      '<div class="mrow"><span class="k">비용</span><span class="v">' + m.price.map(esc).join("<br>") + "</span></div>" +
-      '<div class="mrow"><span class="k">혜택</span><span class="v"><b>' + esc(m.benefit) + "</b></span></div>" +
+      (m.pt ? '<div class="mrow"><span class="k">비용</span><span class="v">위 \'가격 · 상품 구성\' 표 참고</span></div>' : '<div class="mrow"><span class="k">비용</span><span class="v">' + m.price.map(esc).join("<br>") + "</span></div>" +
+      '<div class="mrow"><span class="k">혜택</span><span class="v"><b>' + esc(m.benefit) + "</b></span></div>") +
       '<div class="mrow"><span class="k">예산안</span><span class="v">' + (plans.length ? plans.map(esc).join(" · ") : "예산안 미포함 — '직접 구성'에서 추가할 수 있습니다") + "</span></div></div>";
     h += '<div class="mfoot full">매체 수치는 매체 제공 자료, 타깃 근거는 공개 통계 기준이며 금액은 1개월 정가(VAT 별도)입니다 · © 2026 광고플레이(주) · 무단 복제·배포·2차 활용 금지</div>';
     return h + "</div>";
   }
   var mdl = document.getElementById("mdl");
   function openDetail(mid) {
-    var m = MID[mid]; if (!m) return; curMid = mid;
-    document.getElementById("mdlhd").innerHTML = '<div style="display:flex;gap:5px"><span class="chip" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 11) + esc(m.cat) + '</span><span class="chip rl">' + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + '</span></div><div class="nm" id="mdlnm"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:' + m.color + '"></span>' + esc(m.name) + '</div><div class="wy">' + esc(m.why) + "</div>";
+    var m = MID[mid]; if (!m) return; curMid = mid; curScr = null; curPlan = null; document.getElementById("mdlpdf").style.display = "";
+    document.getElementById("mdlhd").innerHTML = '<div style="display:flex;gap:5px"><span class="chip" style="background:' + (CATC[m.cat] || "#334155") + '">' + ic(CATI[m.cat], "#fff", 11) + esc(m.cat) + '</span><span class="chip rl">' + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + "</span>" + (m.pkgonly ? '<span class="chip po">패키지 집행 only</span>' : "") + '</div><div class="nm" id="mdlnm"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:' + m.color + '"></span>' + esc(m.name) + '</div><div class="wy">' + esc(m.why) + "</div>";
     document.getElementById("mdlbd").innerHTML = detailHTML(mid);
     var mb = document.getElementById("mdlmap"); mb.innerHTML = ic("map-pin", "#0b2a5b", 13) + (m.layer ? "지도에서 위치 보기" : "지도 미표시"); mb.disabled = !m.layer;
     document.getElementById("mdlpdf").innerHTML = ic("download", "#fff", 13) + "PDF 다운로드";
@@ -828,52 +1067,221 @@
     document.querySelectorAll("#mdlbd .ths img").forEach(function (im) { im.onerror = function () { im.remove(); }; });
     mdl.classList.add("open"); mdl.setAttribute("aria-hidden", "false"); document.getElementById("mdlbd").scrollTop = 0; document.getElementById("mdlx").focus();
   }
-  function closeDetail() { mdl.classList.remove("open"); mdl.setAttribute("aria-hidden", "true"); }
+  function closeDetail() { mdl.classList.remove("open"); mdl.setAttribute("aria-hidden", "true"); curPlan = null; document.getElementById("mdlpdf").style.display = ""; }
+  var curPlan = null;
+  function planHTML(k) {
+    var P = PLAN[k], ids = P.items.map(function (x) { return x.id; }), S = sumOf(ids), c = coverOf(ids), vat = Math.round(S.cost / 10), B = D.cycle.bands;
+    var h = '<div class="pv"><div class="kpi"><div><div class="l">월 광고비 (VAT 별도)</div><div class="v">' + man(S.cost) + '</div></div><div><div class="l">집행 총액 (VAT 포함)</div><div class="v">' + man(S.cost + vat) + '</div></div><div><div class="l">월 보장 · 예상 노출</div><div class="v">' + (S.imps ? cnt(S.imps) + "회" : "—") + '</div></div><div><div class="l">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.ci / S.imps * 1000)) + "원" : "—") + '</div></div><div><div class="l">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return c[p.id]; }).length + ' / 5</div></div></div>';
+    h += '<div class="bx"><div class="h">이런 구성입니다</div><div style="font-size:12.5px;line-height:1.6;color:#334155">' + esc(P.desc) + (S.na ? '<div class="sm" style="margin-top:4px;color:#94a3b8">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") + "</div></div>";
+    h += '<div class="bx"><div class="h">타깃별 — 누구를, 어떤 매체로</div>' + D.personas.map(function (p) {
+      var ms = ids.filter(function (i) { return p.media.indexOf(i) >= 0; });
+      return '<div class="tr"><div class="k">' + pico(p, ms.length > 0, 18) + '<span style="color:' + (ms.length ? p.color : "#94a3b8") + '">' + esc(p.chip) + '</span></div><div class="ms">' + (ms.length ? ms.map(function (i) { return "<span>" + esc(MID[i].short) + "</span>"; }).join("") : '<span style="background:none;color:#94a3b8;padding:2px 0">이 안에는 해당 타깃 매체 없음</span>') + "</div></div>";
+    }).join("") + "</div>";
+    h += '<div class="bx"><div class="h">하루 사이클 — 언제 만나는가</div><div class="bands">' + B.map(function (b) {
+      var n = ids.filter(function (i) { return (MID[i].tb || []).indexOf(b.id) >= 0; }).length;
+      return '<div class="' + (n ? "on" : "") + '"><b>' + esc(b.name) + "</b>" + esc(b.t) + '<div style="margin-top:3px;font-weight:800">' + (n ? "매체 " + n + "종" : "없음") + "</div></div>";
+    }).join("") + '</div><div class="sm" style="margin-top:6px;color:#94a3b8">시간대 = 매체 송출 시간(매체 자료) 기준</div></div>';
+    if (P.alt) { var B0 = PLAN[P.base]; h += '<div class="bx"><div class="h">' + esc(B0.name.replace(" (추천)", "")) + ' 대비 바꾸는 매체</div><div class="ms" style="font-size:12px">' + P.out.map(function (i) { return '<div style="padding:2px 0"><b style="color:#dc2626">−</b> ' + esc(MID[i].name) + "</div>"; }).join("") + P.add.map(function (i) { return '<div style="padding:2px 0"><b style="color:#16a34a">+</b> ' + esc(MID[i].name) + "</div>"; }).join("") + '<div style="margin-top:4px;font-weight:800;color:#0b2a5b">월 노출 +' + P.dimps + "%</div></div></div>"; }
+    h += '<div class="bx"><div class="h">매체 구성 (' + P.items.length + '개) <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t"><thead><tr><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
+      P.items.map(function (x) { return '<tr data-pm="' + x.id + '" style="cursor:pointer"><td><b>' + escN(MID[x.id].name) + '</b>' + (MID[x.id].pkgonly ? '<span class="pkb">패키지 집행 only</span>' : "") + '<div class="sm">' + esc(x.label) + '</div></td><td class="r">' + won(x.cost / 1e4) + '만</td><td class="r">' + (x.imps ? cnt(x.imps) + "회" : '<span class="sm">유동 기반</span>') + "</td></tr>"; }).join("") +
+      '<tr class="sum"><td>합계</td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
+    return h + '<div class="mfoot full">매체 정가 · 1개월 기준 · VAT 별도 · 제작비 별도 · 집행 시기 · 기간 · 수량에 따라 조정</div></div>';
+  }
+  function openPlan(k) {
+    var P = PLAN[k]; if (!P) return; curPlan = k; curMid = null; curScr = null;
+    document.getElementById("mdlhd").innerHTML = '<div style="display:flex;gap:5px"><span class="chip" style="background:#0b2a5b">예산안 상세</span></div><div class="nm" id="mdlnm">' + esc(P.name) + " · " + man(P.cost) + '</div><div class="wy">' + esc(P.tag) + "</div>";
+    document.getElementById("mdlbd").innerHTML = planHTML(k);
+    var mb = document.getElementById("mdlmap"); mb.innerHTML = ic("map-pin", "#0b2a5b", 13) + "이 안을 지도에서 보기"; mb.disabled = false;
+    document.getElementById("mdlpdf").style.display = "none";
+    document.getElementById("mdlx").innerHTML = ic("x", "#64748b", 18);
+    document.querySelectorAll("#mdlbd [data-pm]").forEach(function (r) { r.addEventListener("click", function () { var id = r.getAttribute("data-pm"); document.getElementById("mdlpdf").style.display = ""; openDetail(id); }); });
+    mdl.classList.add("open"); mdl.setAttribute("aria-hidden", "false"); document.getElementById("mdlbd").scrollTop = 0; document.getElementById("mdlx").focus();
+  }
   document.getElementById("mdlx").addEventListener("click", closeDetail);
   mdl.addEventListener("click", function (e) { if (e.target === mdl) closeDetail(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mdl.classList.contains("open")) closeDetail(); });
-  document.getElementById("mdlmap").addEventListener("click", function () { var id = curMid; closeDetail(); focusMedia(id); });
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".iwmore"); if (b) { if (iw) iw.close(); openDetail(b.getAttribute("data-mid")); } });
+  document.getElementById("mdlmap").addEventListener("click", function () { var id = curMid, sid = curScr, pk = curPlan; closeDetail(); if (pk) { cur.plan = pk; if (cur.tab === "plan") renderPlan(); else setTab("plan"); return; } if (sid) focusScreen(sid); else focusMedia(id); });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".iwmore"); if (b) { if (iw) iw.close(); if (b.getAttribute("data-sid")) openScreen(b.getAttribute("data-sid")); else openDetail(b.getAttribute("data-mid")); } });
 
-  // ===== PDF 다운로드 (A4 · 섹션 경계에서 페이지 나눔, 실패 시 인쇄 대화상자) =====
+  // ===== 도심 핵심 — 매체(화면) 단위 상세 =====
+  var SCR = {}, curScr = null; (D.screens || []).forEach(function (x) { SCR[x.id] = x; });
+  function scrOf(region) { return (D.screens || []).filter(function (x) { return x.region === region; }); }
+  function scrSum(x) { return [x.flow ? "일평균 유동 " + won(x.flow.v) + "명" : "", x.subway ? x.subway.label + " 월 " + cnt(x.subway.v) + "명" : "", x.base ? "월 " + won(x.base.cost / 1e4) + "만원~" : ""].filter(Boolean).join(" · "); }
+  function scrCard(x) {
+    var c = (MID[x.region] || {}).color || "#0f766e";
+    return '<button type="button" class="scrc" data-sid="' + x.id + '"><div class="p">' + (x.photos && x.photos[0] ? '<img src="' + x.photos[0] + '" alt="' + esc(x.name) + ' 현장 사진" loading="lazy">' : "") + '</div><div class="b"><div class="k" style="color:' + c + '">' + esc(x.kind) + (x.fin && x.fin.length ? " · 금융권 집행 " + x.fin.length + "건" : "") + '</div><div class="n">' + esc(x.name) + '</div><div class="s">' + esc(scrSum(x)) + '</div><div class="go">매체 상세 보기 ›</div></div></button>';
+  }
+  function scrList(mid) {
+    var xs = scrOf(mid); if (!xs.length) return "";
+    return '<div class="msec full scrsec">' + mt("monitor", "거점 매체 구성 — 매체별 상세", xs.length + "개 매체 · 클릭하면 매체별 유동 · 승하차 · 광고비") + '<div class="scrl">' + xs.map(scrCard).join("") + "</div></div>";
+  }
+  function scrTimeBars(x, c) { return x.time && x.time.length ? '<div class="lbl">시간대별 유동 비중 (%)</div>' + hbars(x.time.map(function (t) { return [/시$/.test(t[0]) ? t[0] : t[0] + "시", t[1]]; }), c, "%") : ""; }
+  function screenHTML(sid) {
+    var x = SCR[sid], R = MID[x.region] || {}, c = R.color || "#0f766e";
+    var ph = x.photos || [], h = '<div class="mdoc">';
+    h += '<div class="pdfhead"><div style="font-size:11px;color:#64748b;font-weight:800">삼성자산운용 · 생활 동선 DOOH 제안 — 도심 핵심 매체 상세</div><div style="font-size:21px;font-weight:800;color:#0f172a;margin:3px 0 2px">' + esc(x.name) + "</div></div>";
+    if (ph.length) h += '<div class="msec gal"><div class="main" style="--img:url(' + ph[0] + ')"><img src="' + ph[0] + '" alt="' + esc(x.name) + ' 현장 사진"></div>' + (ph.length > 1 ? '<div class="ths">' + ph.map(function (u, i) { return '<img src="' + u + '" alt="" data-src="' + u + '"' + (i ? "" : ' class="on"') + ">"; }).join("") + "</div>" : "") + "</div>";
+    var kt = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : "", x.flow ? x.flow.basis + (x.flow.yoy ? " · " + x.flow.yoy : "") : ""],
+      ["지하철 월 승하차", x.subway ? cnt(x.subway.v) + "명" : "", x.subway ? x.subway.label + " · " + x.subway.basis : ""],
+      ["버스 정류장 승하차", x.bus ? won(x.bus.v) + "명/일" : "", x.bus ? x.bus.label + " · " + x.bus.basis : ""],
+      ["차량 교통량", x.traffic ? won(x.traffic.v) + "대/일" : "", x.traffic ? x.traffic.label + " · " + x.traffic.basis : ""],
+      ["광고비 (월 · VAT 별도)", x.base ? won(x.base.cost / 1e4) + "만원" : "", x.base ? x.base.label : ""],
+      ["매체 규격", x.size || "", [x.orient, x.res ? x.res + " px" : ""].filter(Boolean).join(" · ")]].filter(function (k) { return k[1]; });
+    h += '<div class="msec">' + mt("layout-grid", "한눈에 보기", "매체 자료 · 공공 통계") + '<div class="kt">' + kt.map(function (k) { return '<div><div class="l">' + esc(k[0]) + '</div><div class="v"' + (k[1].length > 9 ? ' style="font-size:15px"' : "") + ">" + esc(k[1]) + '</div><div class="p">' + esc(k[2]) + "</div></div>"; }).join("") + "</div></div>";
+    h += '<div class="msec">' + mt("wallet", "매체 정보 · 광고비", "1개월 정가 · VAT 별도") +
+      [["위치", x.addr], ["규격", [x.size, x.orient, x.res ? x.res + " px" : ""].filter(Boolean).join(" · ")], ["운영시간", x.hours], ["광고비", (x.price || []).map(esc).join("<br>")], ["거점", R.name ? R.name.split(" — ")[0] : ""]].filter(function (r) { return r[1]; }).map(function (r) { return '<div class="mrow"><span class="k">' + r[0] + '</span><span class="v">' + (r[0] === "광고비" ? r[1] : esc(r[1])) + "</span></div>"; }).join("") +
+      (x.hash && x.hash.length ? '<div class="mnote" style="margin-top:8px">' + x.hash.map(esc).join(" ") + "</div>" : "") + "</div>";
+    if (x.mix && x.mix.length || x.time) h += '<div class="msec">' + mt("users", "누가 지나가나 — 유입 데이터", x.flow ? x.flow.basis : "공공 통계") + (x.mix && x.mix.length ? '<div class="mixl">' + x.mix.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "") + scrTimeBars(x, c) + "</div>";
+    if (x.fin && x.fin.length || x.why) h += '<div class="msec">' + mt("landmark", "금융권 집행 사례 · 이 매체를 고른 이유", x.fin && x.fin.length ? x.fin.length + "건" : "") + (x.why ? '<div style="font-size:13px;color:#0f172a;font-weight:700;line-height:1.55;margin-bottom:8px">' + esc(x.why) + "</div>" : "") + (x.fin && x.fin.length ? '<div class="finl">' + x.fin.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    if (x.near && x.near.length) h += '<div class="msec">' + mt("building-2", "반경 내 주요 시설") + '<ul class="al">' + x.near.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+    var sib = scrOf(x.region).filter(function (y) { return y.id !== sid; });
+    if (sib.length) h += '<div class="msec full scrsec">' + mt("monitor", "같은 거점의 다른 매체", R.name ? R.name.split(" — ")[0] : "") + '<div class="scrl">' + sib.map(scrCard).join("") + "</div></div>";
+    h += '<div class="mfoot full">유동인구 · 승하차 · 교통량은 공공 통계(소상공인365 · 국토교통부 철도통계 · 서울시 교통 데이터), 매체 정보는 매체 제공 자료이며 금액은 1개월 정가(VAT 별도)입니다 · © 2026 광고플레이(주) · 무단 복제·배포·2차 활용 금지</div>';
+    return h + "</div>";
+  }
+  function openScreen(sid) {
+    var x = SCR[sid]; if (!x) return; curScr = sid; curMid = x.region;
+    var R = MID[x.region] || {}, c = R.color || "#0f766e";
+    document.getElementById("mdlhd").innerHTML = '<div style="display:flex;gap:5px"><span class="chip" style="background:' + c + '">' + ic("monitor", "#fff", 11) + "도심 핵심</span><span class=\"chip rl\">" + esc(x.kind) + (R.name ? " · " + esc(R.name.split(" — ")[0]) : "") + '</span></div><div class="nm" id="mdlnm">' + esc(x.name) + "</div>";
+    document.getElementById("mdlbd").innerHTML = screenHTML(sid);
+    var mb = document.getElementById("mdlmap"); mb.innerHTML = ic("map-pin", "#0b2a5b", 13) + "지도에서 위치 보기"; mb.disabled = !(x.lat && x.lng);
+    document.getElementById("mdlpdf").innerHTML = ic("download", "#fff", 13) + "PDF 다운로드";
+    document.getElementById("mdlx").innerHTML = ic("x", "#64748b", 18);
+    document.querySelectorAll("#mdlbd .ths img").forEach(function (t) { t.addEventListener("click", function () { var mn = document.querySelector("#mdlbd .gal .main"); mn.style.setProperty("--img", "url(" + t.dataset.src + ")"); mn.querySelector("img").src = t.dataset.src; document.querySelectorAll("#mdlbd .ths img").forEach(function (o) { o.classList.toggle("on", o === t); }); }); });
+    mdl.classList.add("open"); mdl.setAttribute("aria-hidden", "false"); document.getElementById("mdlbd").scrollTop = 0; document.getElementById("mdlx").focus();
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".scrc"); if (b) { if (iw) iw.close(); openScreen(b.getAttribute("data-sid")); } });
+  function focusScreen(sid) {
+    var x = SCR[sid]; if (!x || !map) return; focusMedia(x.region);
+    setTimeout(function () { map.setCenter(new naver.maps.LatLng(x.lat, x.lng)); map.setZoom(16); }, 60);
+  }
+  function screenSlides(sid) {
+    var x = SCR[sid], R = MID[x.region] || {}, ph = x.photos || [];
+    var N = ph.length > 1 ? 3 : 2, pg = 1, h = "";
+    var tr = function (a, b) { return b ? "<tr><th>" + esc(a) + "</th><td>" + b + "</td></tr>" : ""; };
+    var tags = '<div class="tg"><span>도심 핵심</span><span>' + esc(x.kind) + "</span>" + (R.name ? "<span>" + esc(R.name.split(" — ")[0]) + "</span>" : "") + "</div>";
+    var head = function (t, sub) { return '<div class="sh"><div class="t">' + esc(t) + "</div>" + tags + '</div><div class="ss">' + esc(sub) + "</div>"; };
+    var foot = function (n) { return '<div class="sf"><span class="br">광고플레이</span><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>유동 · 승하차는 공공 통계 · 금액은 1개월 정가 (VAT 별도)</span><span class="pg">' + n + " / " + N + "</span></div>"; };
+    var kp = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : ""], ["지하철 월 승하차", x.subway ? cnt(x.subway.v) + "명" : ""], [x.bus ? "버스 정류장 일 승하차" : "차량 교통량 (일)", x.bus ? won(x.bus.v) + "명" : x.traffic ? won(x.traffic.v) + "대" : ""]].filter(function (k) { return k[1]; });
+    h += '<div class="sld op"><div class="opl">' + (ph[0] ? '<img src="' + ph[0] + '" alt="">' : "") + '</div><div class="opr"><div class="ot">' + esc(x.name) + '</div><div class="oh">' + (x.hash || []).map(esc).join(" ") + "</div><table>" +
+      tr("위치", esc(x.addr || "")) + tr("매체 규격", esc([x.size, x.orient].filter(Boolean).join(" · "))) + tr("해상도 (px)", esc(x.res || "")) + tr("광고비 (VAT 별도)", (x.price || []).map(esc).join("<br>")) + tr("운영시간", esc(x.hours || "")) +
+      tr("비고", [x.flow ? "유동 " + x.flow.basis + " " + won(x.flow.v) + "명" + (x.flow.yoy ? " (" + x.flow.yoy + ")" : "") : "", (x.mix || []).join(" · "), x.fin && x.fin.length ? "금융권 집행 — " + x.fin.join(" · ") : ""].filter(Boolean).map(esc).join("<br>")) + "</table>" +
+      (kp.length ? '<div class="okpi">' + kp.map(function (k) { return '<div><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + "</div></div>"; }).join("") + "</div>" : "") +
+      '<div class="ofo"><b>광고플레이</b><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>' + (pg++) + " / " + N + "</span></div></div></div>";
+    if (ph.length > 1) h += '<div class="sld">' + head(x.name + " 현장 사진", x.addr || "") + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + Math.min(ph.length, 3) + ',1fr)">' + ph.slice(0, 3).map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++) + "</div>";
+    h += '<div class="sld" data-ssec="1">' + head("유입 데이터 · 타깃 관련성", x.name + " — 누가 지나가나, 주변 지하철 · 버스 승하차와 금융권 집행 사례") + '<div class="sb"><div class="fitw"><div class="mdoc gN" style="grid-template-columns:1fr 1fr 1fr"></div></div></div>' + foot(pg++) + "</div>";
+    return h;
+  }
+  function buildScreenSlides(sid) {
+    var host = document.createElement("div"); host.style.cssText = "position:fixed;left:-20000px;top:0;width:1280px;";
+    host.innerHTML = screenSlides(sid);
+    var tmp = document.createElement("div"); tmp.innerHTML = screenHTML(sid);
+    var secs = Array.prototype.slice.call(tmp.firstChild.querySelectorAll(":scope > .msec:not(.gal):not(.scrsec)"));
+    var sl = host.querySelector(".sld[data-ssec]"), g = sl && sl.querySelector(".gN");
+    if (g) { var cols = [[], [], []]; secs.forEach(function (s, i) { cols[i % 3].push(s); }); cols.forEach(function (cs) { var box = document.createElement("div"); box.style.cssText = "display:flex;flex-direction:column;gap:14px;min-width:0"; cs.forEach(function (s) { s.classList.remove("full"); box.appendChild(s); }); g.appendChild(box); }); }
+    document.body.appendChild(host);
+    return host;
+  }
+
+  // ===== PDF 다운로드 = PPT 슬라이드(16:9)를 PDF로 — 1장: 매체 종합(한장제안서) · 2장~: 노출 근거 · CPM · 이용자 · 타깃 · 설치 분포 =====
   function loadJs(u) { return new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+  function ptBig(m) { return !!m.pt && (m.pt.g.length > 1 || m.pt.g[0].rows.length > 4); }
+  function pt1(m) {
+    if (!m.pt) return m.price.map(esc).join("<br>");
+    var rows = []; m.pt.g.forEach(function (g) { g.rows.forEach(function (r) { rows.push(r); }); });
+    var hl = rows.filter(function (r) { return r[3]; }), rest = rows.filter(function (r) { return !r[3]; }), show = hl.concat(rest).slice(0, 4);
+    return '<div style="display:grid;grid-template-columns:1fr auto;gap:.15em .8em">' + show.map(function (r) { return '<span' + (r[3] ? ' style="font-weight:800"' : "") + ">" + esc(r[0]) + '</span><span style="font-weight:800;text-align:right">' + esc(r[1]) + "</span>"; }).join("") + "</div>" +
+      (rows.length > show.length ? '<div style="font-size:.85em;color:#b45309;font-weight:800;margin-top:.2em">외 ' + (rows.length - show.length) + "개 구성 · 할인 · 집행 조건 → 2p 가격표</div>" : ptBig(m) ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">할인 · 집행 조건 → 2p 가격표</div>' : (m.pt.g[0].n ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">' + esc(m.pt.g[0].n) + "</div>" : ""));
+  }
+  function slidesHTML(mid) {
+    var m = MID[mid], k = D.pkgs[mid], o = m.ops || {}, B = BT[basisType(k.calc)];
+    var cpm = k.imps ? Math.round(k.cost / k.imps * 1000) : null, rank = CPMS.map(function (x) { return x.id; }).indexOf(mid) + 1;
+    var plans = D.plans.filter(function (pl) { return pl.items.some(function (x) { return x.id === mid; }); }).map(function (pl) { return pl.name.replace(" (추천)", ""); });
+    var tags = '<div class="tg"><span>' + esc(m.cat) + "</span><span>" + (m.role === "도달" ? "도달형" : "체류형") + " · " + esc(m.dwell) + "</span>" + (m.pkgonly ? '<span style="background:#b45309;color:#fff">패키지 집행 only</span>' : "") + "</div>";
+    var head = function (t, sub) { return '<div class="sh"><div class="t">' + esc(t) + "</div>" + tags + '</div><div class="ss">' + esc(sub) + "</div>"; };
+    var foot = function (n, N) { return '<div class="sf"><span class="br">광고플레이</span><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>매체 수치는 매체 제공 자료 · 금액은 1개월 정가 (VAT 별도)</span><span class="pg">' + n + " / " + N + "</span></div>"; };
+    var tr = function (a, b) { return b ? "<tr><th>" + esc(a) + "</th><td>" + b + "</td></tr>" : ""; };
+    var imgs = ["assets/samsung/" + mid + ".jpg"].concat(PH2[mid] ? ["assets/samsung/" + mid + "_2.jpg"] : []);
+    var ps = D.personas.filter(function (p) { return p.media.indexOf(mid) >= 0; });
+    var N = (imgs.length > 1 ? 3 : 2) + (ptBig(m) ? 1 : 0), h = "", pg = 1;
+    var hash = ["#" + m.cat, "#" + (m.role === "도달" ? "도달형" : "체류형"), "#" + m.dwell.replace(/\s/g, "")].concat(ps.map(function (p) { return "#" + p.chip.replace(/\s/g, ""); })).concat(m.pkgonly ? ["#패키지집행only"] : []);
+    // 1장 — 한장제안서 (왼쪽 현장 사진 · 오른쪽 매체명 · 해시태그 · 정보표)
+    h += '<div class="sld op"><div class="opl"><img src="' + imgs[0] + '" alt=""></div><div class="opr">' +
+      (m.pkgonly ? '<div style="margin-bottom:.5em"><span style="display:inline-block;background:#b45309;color:#fff;font-weight:800;font-size:.8em;border-radius:5px;padding:.2em .6em">패키지 집행 only · 설치처 개별 선택 불가</span></div>' : "") +
+      '<div class="ot">' + esc(m.name) + '</div><div class="oh">' + hash.map(esc).join(" ") + "</div>" +
+      "<table>" + tr("위치 · 규모", esc(m.scale)) + tr("매체 규격", esc(o.cr || m.spec)) + tr("광고비 (VAT 별도)", pt1(m)) + tr("운영", esc(o.run || m.spec)) + tr("집행 조건", esc(o.buy)) + tr("비고", esc(m.why) + "<br>" + esc(m.benefit)) + "</table>" +
+      '<div class="okpi"><div><div class="l">' + (m.pkgonly ? "패키지 집행 only (월)" : "기본 패키지 (월)") + '</div><div class="v">' + won(k.cost / 1e4) + '만원</div></div><div><div class="l">월 노출</div><div class="v">' + (k.imps ? cnt(k.imps) + "회" : "—") + '</div></div><div><div class="l">CPM</div><div class="v">' + (cpm ? won(cpm) + "원" : "—") + "</div></div></div>" +
+      '<div class="ofo"><b>광고플레이</b><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>' + (pg++) + " / " + N + "</span></div></div></div>";
+    // 2장 — 가격 · 상품 구성 (원청 최신본 패키지별 · 할인 · 집행 조건)
+    if (ptBig(m)) {
+      // 표를 두 칸에 나눠 담아 한 장에 크게 — 행 수 기준으로 균형, 할인 · 집행 조건은 가벼운 칸에
+      var cA = [], cB = [], wA = 0, wB = 0, wt = function (g) { return g.rows.length + 2.2 + (g.n ? 1 : 0); }, sideW = 2 + m.pt.disc.length + m.pt.cond.length;
+      m.pt.g.forEach(function (g) { if (wA <= wB) { cA.push(g); wA += wt(g); } else { cB.push(g); wB += wt(g); } });
+      var one = m.pt.g.length === 1 && m.pt.g[0].rows.length <= 6;
+      h += '<div class="sld">' + head("가격 · 상품 구성", m.name + " — 1개월 정가 · VAT 별도 · 이번 제안 구성 강조") + '<div class="sb"><div class="fitw"><div class="ptw"' + (one ? ' style="grid-template-columns:1.6fr 1fr"' : "") + ">" +
+        (one ? "<div>" + ptTables(m) + "</div><div>" + ptSide(m) + "</div>" : "<div>" + ptTables(m, cA) + (wA + sideW <= wB + sideW && wA < wB ? ptSide(m) : "") + "</div><div>" + ptTables(m, cB) + (wA < wB ? "" : ptSide(m)) + "</div>") +
+        "</div></div></div>" + foot(pg++, N) + "</div>";
+    }
+    // 현장 사진 (사진이 2장 이상일 때)
+    if (imgs.length > 1) h += '<div class="sld">' + head(m.name + " 현장 사진", m.scale) + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' + imgs.map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++, N) + "</div>";
+    h += '<div class="sld" data-sec="5+3+6,2,4">' + head("타깃 관련성 · 노출 근거", m.name + " — 누가 보는가, 월 노출과 CPM은 어떻게 계산했나") + '<div class="sb"><div class="fitw"><div class="mdoc gN" style="grid-template-columns:1fr 1.1fr 1fr"></div></div></div>' + foot(pg++, N) + "</div>";
+    return h;
+  }
+  function buildSlides(mid) {
+    var host = document.createElement("div"); host.style.cssText = "position:fixed;left:-20000px;top:0;width:1280px;";
+    host.innerHTML = slidesHTML(mid);
+    var tmp = document.createElement("div"); tmp.innerHTML = detailHTML(mid);
+    var secs = Array.prototype.slice.call(tmp.firstChild.querySelectorAll(":scope > .msec:not(.scrsec):not(.ptsec)")); // 0 사진 · 1 한눈에 · 2 노출 근거 · 3 이용자 · 4 CPM · 5 타깃 · 6 설치 분포 · 7 운영 · 비용
+    host.querySelectorAll(".sld[data-sec]").forEach(function (sl) {
+      var g = sl.querySelector(".gN"); sl.getAttribute("data-sec").split(",").forEach(function (col) { var box = document.createElement("div"); box.style.cssText = "display:flex;flex-direction:column;gap:14px;min-width:0"; col.split("+").forEach(function (i) { var s = secs[+i]; if (s) { s.classList.remove("full"); box.appendChild(s); } }); g.appendChild(box); });
+    });
+    document.body.appendChild(host);
+    return host;
+  }
+  function fitSlides(host) {
+    // 사진은 잘리지 않게 — html2canvas는 object-fit을 지원하지 않으므로 비율 유지 크기를 직접 계산
+    host.querySelectorAll(".sld img").forEach(function (im) {
+      var box = im.parentNode, bw = box.clientWidth, bh = box.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
+      if (!nw || !nh || !bw || !bh) return; var sc = Math.min(bw / nw, bh / nh);
+      im.style.cssText = "width:" + Math.floor(nw * sc) + "px;height:" + Math.floor(nh * sc) + "px;object-fit:fill;flex:none;display:block";
+    });
+    // 1장: 글자 크기를 줄여 한 장에 맞춤 · 2장~: 영역에 맞게 확대/축소
+    host.querySelectorAll(".opr").forEach(function (g) { var fs = 14.5; g.style.setProperty("--fs", fs + "px"); while (g.scrollHeight > g.clientHeight + 1 && fs > 9) { fs -= 0.5; g.style.setProperty("--fs", fs + "px"); } });
+    host.querySelectorAll(".g1").forEach(function (g) { var fs = 15.5, sb = g.parentNode; g.style.setProperty("--fs", fs + "px"); while ((g.scrollHeight > sb.clientHeight - 24 || Array.prototype.some.call(g.children, function (c) { return c.scrollHeight > sb.clientHeight - 24; })) && fs > 10) { fs -= 0.5; g.style.setProperty("--fs", fs + "px"); } });
+    host.querySelectorAll(".fitw").forEach(function (w) {
+      var sb = w.parentNode, aw = sb.clientWidth - 88, ah = sb.clientHeight - 24, g = w.firstChild;
+      var s = 1.3; w.style.width = aw / s + "px"; w.style.transform = "scale(" + s + ")";
+      for (var i = 0; i < 40 && g.offsetHeight * s > ah && s > 0.6; i++) { s -= 0.025; w.style.width = aw / s + "px"; w.style.transform = "scale(" + s + ")"; }
+    });
+  }
   document.getElementById("mdlpdf").addEventListener("click", function () {
-    var btn = this, m = MID[curMid], old = btn.innerHTML; btn.disabled = true; btn.textContent = "PDF 만드는 중…";
+    var btn = this, sid = curScr, m = sid ? SCR[sid] : MID[curMid], old = btn.innerHTML; btn.disabled = true; btn.textContent = "PDF 만드는 중…";
     var libs = (window.html2canvas ? Promise.resolve() : loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"))
       .then(function () { return window.jspdf ? null : loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"); });
     libs.then(function () {
-      var host = document.createElement("div"); host.style.cssText = "position:fixed;left:-10000px;top:0;width:796px;";
-      host.innerHTML = detailHTML(curMid); var doc = host.firstChild; doc.classList.add("pdf"); document.body.appendChild(host);
-      var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
+      var host = sid ? buildScreenSlides(sid) : buildSlides(curMid);
+      var imgs = Array.prototype.slice.call(host.querySelectorAll("img"));
       return Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); })).then(function () {
-        var bounds = Array.prototype.slice.call(doc.children).map(function (c) { return c.offsetTop + c.offsetHeight + 6; });
-        return window.html2canvas(doc, { scale: 2, backgroundColor: "#f6f8fb", useCORS: true }).then(function (cv) {
-          document.body.removeChild(host);
-          var J = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 190, pageH = Math.floor(cv.width * 277 / 190), sc = cv.width / doc.offsetWidth, y = 0, first = true;
-          while (y < cv.height - 4) {
-            var end = Math.min(y + pageH, cv.height);
-            if (end < cv.height) { var cand = bounds.map(function (b) { return Math.round(b * sc); }).filter(function (b) { return b > y + pageH * 0.35 && b <= end; }); if (cand.length) end = Math.max.apply(null, cand); }
-            var c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = end - y; c2.getContext("2d").drawImage(cv, 0, y, cv.width, end - y, 0, 0, cv.width, end - y);
-            if (!first) J.addPage(); first = false;
-            J.addImage(c2.toDataURL("image/jpeg", 0.92), "JPEG", 10, 10, W, (end - y) * W / cv.width);
-            y = end;
-          }
-          J.save(m.name.replace(/[\\/:*?"<>|]/g, "") + "_매체상세_광고플레이.pdf");
-        });
+        fitSlides(host);
+        var sl = Array.prototype.slice.call(host.querySelectorAll(".sld"));
+        var J = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: [338.67, 190.5] });
+        return sl.reduce(function (p, el, i) {
+          return p.then(function () { return window.html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true, width: 1280, height: 720 }).then(function (cv) { if (i) J.addPage([338.67, 190.5], "landscape"); J.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 338.67, 190.5); }); });
+        }, Promise.resolve()).then(function () { document.body.removeChild(host); J.save(m.name.replace(/[\\/:*?"<>|]/g, "") + "_매체제안서_광고플레이.pdf"); });
       });
     }).catch(function () { document.body.classList.add("printing"); window.print(); document.body.classList.remove("printing"); })
       .then(function () { btn.disabled = false; btn.innerHTML = old; });
   });
 
   function setTab(id) {
-    cur.tab = id; cur.focus = null;
+    cur.tab = id; cur.focus = null; scope = "wide";
     nav.querySelectorAll("button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === id)); });
     var btn = nav.querySelector('[data-tab="' + id + '"]'); if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
     panel.scrollTop = 0;
-    var noMap = id === "kinds" || id === "calc" || id === "ops" || id === "cases", wasNo = document.getElementById("wrap").classList.contains("nomap");
+    var noMap = id === "kinds" || id === "cycle" || id === "calc" || id === "ops" || id === "cases", wasNo = document.getElementById("wrap").classList.contains("nomap");
     document.getElementById("wrap").classList.toggle("nomap", noMap);
     if (wasNo && !noMap && map) setTimeout(function () { try { if (map.autoResize) map.autoResize(); else naver.maps.Event.trigger(map, "resize"); } catch (e) {} if (ov) ov.draw(); }, 0);
-    if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps();
+    if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "cycle") renderCycle(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps();
     decorateHeads(PID[id] ? PID[id].color : "#0b2a5b");
     if (iw) iw.close();
     applyView();
@@ -883,10 +1291,18 @@
   // ---------- 지도 ----------
   var map, iw, ov, active = [], hidden = {};
   try {
-    map = new naver.maps.Map("map", { center: new naver.maps.LatLng(36.6, 127.6), zoom: 7, minZoom: 6, scaleControl: false, logoControlOptions: { position: naver.maps.Position.BOTTOM_LEFT }, mapDataControl: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.LEFT_BOTTOM, style: naver.maps.ZoomControlStyle.SMALL } });
+    map = new naver.maps.Map("map", { center: new naver.maps.LatLng(36.6, 127.6), zoom: 7, minZoom: 6, scaleControl: false, logoControlOptions: { position: naver.maps.Position.BOTTOM_LEFT }, mapDataControl: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.LEFT_BOTTOM, style: naver.maps.ZoomControlStyle.SMALL } }); if (/[?&]dbg=1/.test(location.search)) window.__smap = map;
     iw = new naver.maps.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new naver.maps.Point(0, -8) });
   } catch (e) { document.getElementById("err").style.display = "block"; }
 
+  var PIC = {};
+  function PIMG(u) { if (!PIC[u]) { var im = new Image(); im.onload = function () { if (ov) ov.draw(); }; im.src = u; PIC[u] = im; } return PIC[u]; }
+  function openIW(html, pos) {
+    iw.setContent(html.replace('<div class="iw">', '<div class="iw"><button type="button" class="iwx" aria-label="닫기">×</button>')); iw.open(map, pos);
+    var el = iw.getContentElement && iw.getContentElement(), xb = el && el.querySelector(".iwx");
+    if (xb) ["mousedown", "touchstart", "click"].forEach(function (ev) { xb.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); iw.close(); } }); });
+    return el;
+  }
   function ptName(k, n) {
     n = String(n || "");
     if (k === "unicafe") { var mm = n.match(/^[가-힣A-Za-z]+?(여자대학교|대학교|여대|대학|대)/); return mm ? mm[0] : n.replace(/\s*교내 카페/, ""); }
@@ -912,7 +1328,7 @@
         g.beginPath();
         D.tgeo[TP.id].rings.forEach(function (r) { r.forEach(function (c, i) { var o = proj.fromCoordToOffset(new LL(c[0], c[1])); if (i) g.lineTo(o.x - ox, o.y - oy); else g.moveTo(o.x - ox, o.y - oy); }); g.closePath(); });
         g.globalAlpha = 0.07; g.fillStyle = TP.color; g.fill("evenodd"); g.globalAlpha = 1;
-        g.setLineDash([7, 5]); g.lineWidth = 2.2; g.strokeStyle = TP.color; g.stroke(); g.setLineDash([]);
+        g.setLineDash([3, 3]); g.lineWidth = 1.2; g.strokeStyle = TP.color; g.globalAlpha = 0.7; g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
       }
       // 헬스장 — 시·군·구 경계 색칠 (매체 자료가 시·군·구별 센터 수만 제공)
       active.forEach(function (k) {
@@ -931,38 +1347,186 @@
       });
       // 버블 (병원 대기실 TV — 시·도별)
       active.forEach(function (k) {
-        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "htv") return;
+        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "htv" || z <= 9) return;
         var arr = D.htv;
         arr.forEach(function (p) {
           var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
           var v = L.kind === "gym" ? p[3] : p[3], rad = Math.max(8, Math.sqrt(v) * (z <= 7 ? 0.9 : 1.15));
-          g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fillStyle = L.color + "33"; g.fill(); g.lineWidth = 2; g.strokeStyle = L.color; g.stroke();
-          labels.push({ t: won(p[3]) + "대", x: x, y: y, v: v });
-          hits.push({ x: o.x, y: o.y, rr: rad, k: k, p: p });
+          var hi = PIMG(icURL("stethoscope", "#fff"));
+          g.fillStyle = MAPC; g.beginPath(); if (g.roundRect) g.roundRect(x - 9, y - 9, 18, 18, 5); else g.rect(x - 9, y - 9, 18, 18); g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke();
+          if (hi.complete && hi.naturalWidth) g.drawImage(hi, x - 6, y - 6, 12, 12);
+          if (z >= 10) labels.push({ t: "병원TV " + won(p[3]) + "대", x: x, y: y + 18, v: v, pill: 1 });
+          hits.push({ x: o.x, y: o.y, rr: 16, k: k, p: p });
         });
       });
-      // 점 — 많은 레이어부터 깔고 적은 레이어를 위에 (드문 매체가 묻히지 않게)
-      active.slice().sort(function (a, b) { var A = LAYERS[a], B = LAYERS[b]; return (B && B.pts ? B.pts.length : 0) - (A && A.pts ? A.pts.length : 0); }).forEach(function (k) {
-        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "pt") return;
-        g.fillStyle = L.color; g.strokeStyle = "#fff"; g.lineWidth = z >= 11 ? 1.4 : 0.8;
-        L.pts.forEach(function (p) {
-          var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
-          if (x < -10 || y < -10 || x > W + 10 || y > H + 10) return;
-          var big = k.indexOf("core_") === 0, rr0 = big ? Math.max(8, r * 2.4) : r;
-          if (big) { g.beginPath(); g.arc(x, y, rr0 + 4, 0, Math.PI * 2); g.fillStyle = L.color + "33"; g.fill(); g.fillStyle = L.color; g.lineWidth = 2.5; }
-          g.beginPath(); g.arc(x, y, rr0, 0, Math.PI * 2); g.fill(); if (z >= 9 || big) g.stroke();
-          if (big) g.lineWidth = z >= 11 ? 1.4 : 0.8;
-          hits.push({ x: o.x, y: o.y, rr: Math.max(rr0, 6), k: k, p: p });
-          if (big && z >= 10 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: p[2].replace(/ 전광판.*$/, ""), x: x, y: y - rr0 - 9, c: L.color, pr: -1 });
-          else if (z >= (L.pts.length > 300 ? 14 : 12) && L.pts.length <= 1000 && x > 0 && y > 0 && x < W && y < H) plabels.push({ t: ptName(k, p[2]), x: x, y: y - r - 8, c: L.color, pr: k === "unicafe" ? 0 : L.pts.length });
+      // 버스 노선 — 거점 색 · 노선마다 선 모양 다르게 (실선 · 긴 점선 · 짧은 점선), 번호는 거점에서 조금 떨어진 곳에
+      var blabels = [];
+      active.forEach(function (k) {
+        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "line") return;
+        var c0 = MID[L.region], cp = proj.fromCoordToOffset(new LL(D.layers[L.region][0][0], D.layers[L.region][0][1]));
+        L.routes.forEach(function (rt, j) {
+          var pp = rt.path.map(function (c) { var o = proj.fromCoordToOffset(new LL(c[0], c[1])); return [o.x, o.y]; });
+          g.lineJoin = "round"; g.lineCap = "round";
+          g.beginPath(); pp.forEach(function (q, i) { if (i) g.lineTo(q[0] - ox, q[1] - oy); else g.moveTo(q[0] - ox, q[1] - oy); });
+          g.setLineDash([]); g.lineWidth = z >= 12 ? 6.5 : 5; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke();
+          g.setLineDash(j === 0 ? [] : j === 1 ? [11, 6] : [2, 6]); g.lineWidth = z >= 12 ? 4 : 3; g.strokeStyle = L.color; g.globalAlpha = 0.9; g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
+          hits.push({ line: pp, k: k, r: rt });
+          var i0 = 0, bd = 1e9; pp.forEach(function (q, i) { var dd = Math.hypot(q[0] - cp.x, q[1] - cp.y); if (dd < bd) { bd = dd; i0 = i; } });
+          var R = 60 + j * 34, at = null;
+          for (var i = i0; i < pp.length; i++) if (Math.hypot(pp[i][0] - cp.x, pp[i][1] - cp.y) > R) { at = pp[i]; break; }
+          if (!at) for (var i2 = i0; i2 >= 0; i2--) if (Math.hypot(pp[i2][0] - cp.x, pp[i2][1] - cp.y) > R) { at = pp[i2]; break; }
+          if (at && z >= 10) blabels.push({ t: rt.no + (rt.via.length > 1 ? " · " + rt.via.length + "거점" : ""), x: at[0] - ox, y: at[1] - oy, c: L.color });
         });
+      });
+      // 생활권 매체 — 한 가지 색. 멀리서는 묶음 원(개수), 가까이서는 점, 아주 가까이(15+)는 종류 아이콘. 이름 라벨 없음(누르면 팝업)
+      var CBX = [], AG = !D.dist ? null : z <= 9 ? "s" : z <= 11 ? "d" : null, DS = !!AG, ICN = [], CL = false, cell = z <= 8 ? 120 : 150, cells = {}, dcnt = {}, pins = [], HX = false, hr = z === 11 ? 13 : z === 12 ? 15 : 17, hexes = {}, S3 = Math.sqrt(3);
+      active.forEach(function (k) {
+        var L = LAYERS[k]; if (!L || hidden[k] || L.kind !== "pt") return;
+        var core = k.indexOf("core_") === 0, cat = core ? "" : (MID[L.mids[0]] || {}).cat;
+        var LD = D.ldist && D.ldist[k];
+        L.pts.forEach(function (p, pi) {
+          if (DS && !core && LD) { var di = AG === "s" ? D.dist[LD[pi]][3] : LD[pi]; if (AG === "s" && z <= 8) { if (di <= 2) di = "cap"; else if (D.sido[di][0] === "세종" || D.sido[di][0] === "대전") di = "dj"; } (dcnt[di] = dcnt[di] || { n: 0, one: null }).n++; dcnt[di].one = { k: k, p: p }; return; }
+          var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy;
+          if (x < -80 || y < -80 || x > W + 80 || y > H + 80) return;
+          if (core) { pins.push({ k: k, p: p, o: o, x: x, y: y, c: L.color }); return; }
+          if (HX) { // 육각 밀도 — 좌표를 육각 칸에 모음
+            var fq = (S3 / 3 * o.x - o.y / 3) / hr, fr = (2 / 3 * o.y) / hr, fs = -fq - fr, rq = Math.round(fq), rr2 = Math.round(fr), rs = Math.round(fs);
+            var dq = Math.abs(rq - fq), dr = Math.abs(rr2 - fr), ds = Math.abs(rs - fs); if (dq > dr && dq > ds) rq = -rr2 - rs; else if (dr > ds) rr2 = -rq - rs;
+            var hk = rq + ":" + rr2; (hexes[hk] = hexes[hk] || { q: rq, r: rr2, n: 0, one: null }).n++; hexes[hk].one = { k: k, p: p }; return;
+          }
+          if (CL) { var ck = Math.floor(o.x / cell) + ":" + Math.floor(o.y / cell), C = cells[ck] || (cells[ck] = { n: 0, sx: 0, sy: 0, one: null }); C.n++; C.sx += o.x; C.sy += o.y; C.one = { k: k, p: p }; return; }
+          if (z >= 12 && CATI[cat]) { ICN.push({ x: x, y: y, o: o, k: k, p: p, cat: cat, h: ((p[0] * 1e5) ^ (p[1] * 1e5)) & 1023 }); return; }
+          if (false) {
+            var im = PIMG(icURL(CATI[cat], MAPC));
+            g.beginPath(); g.arc(x, y, 10.5, 0, Math.PI * 2); g.fillStyle = "#fff"; g.shadowColor = "rgba(15,23,42,.18)"; g.shadowBlur = 3; g.fill(); g.shadowBlur = 0; g.lineWidth = 1; g.strokeStyle = "rgba(47,95,196,.35)"; g.stroke();
+            if (im.complete && im.naturalWidth) { g.globalAlpha = 0.85; g.drawImage(im, x - 6.5, y - 6.5, 13, 13); g.globalAlpha = 1; }
+            hits.push({ x: o.x, y: o.y, rr: 12, k: k, p: p }); return;
+          }
+          g.beginPath(); g.arc(x, y, z >= 14 ? 3.8 : z >= 13 ? 3.2 : 2.6, 0, Math.PI * 2); g.globalAlpha = z >= 13 ? 0.8 : 0.65; g.fillStyle = MAPC; g.fill(); g.globalAlpha = 1; g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
+          hits.push({ x: o.x, y: o.y, rr: 7, k: k, p: p });
+        });
+      });
+      Object.keys(hexes).forEach(function (hk) {
+        var X = hexes[hk], hx = hr * S3 * (X.q + X.r / 2), hy = hr * 1.5 * X.r, x = hx - ox, y = hy - oy, a = Math.min(0.55, 0.08 + Math.log(X.n + 1) / Math.LN10 * 0.3);
+        g.beginPath(); for (var i = 0; i < 6; i++) { var an = Math.PI / 180 * (60 * i - 30), vx = x + (hr - 0.6) * Math.cos(an), vy = y + (hr - 0.6) * Math.sin(an); if (i) g.lineTo(vx, vy); else g.moveTo(vx, vy); } g.closePath();
+        g.globalAlpha = a; g.fillStyle = MAPC; g.fill(); g.globalAlpha = 1;
+        hits.push(X.n === 1 ? { x: hx, y: hy, rr: hr * 0.9, k: X.one.k, p: X.one.p } : { x: hx, y: hy, rr: hr * 0.9, cl: X.n });
+      });
+      // 종류 아이콘 (12레벨~) — 겹치지 않게 배치, 빽빽한 곳은 확대할수록 더 보임
+      if (ICN.length) {
+        var sp = z >= 16 ? 22 : z >= 14 ? 26 : z >= 13 ? 30 : 34, occ = {}, ir = z >= 14 ? 10.5 : 9.5, cc2 = {};
+        ICN.forEach(function (q) { cc2[q.cat] = (cc2[q.cat] || 0) + 1; });
+        ICN.sort(function (a, b) { return (cc2[a.cat] - cc2[b.cat]) || (a.h - b.h); }).forEach(function (q) { // 드문 종류 먼저 → 종류가 고루 보이게
+          var cx = Math.floor(q.x / sp), cy = Math.floor(q.y / sp), hit = false;
+          for (var dx = -1; dx <= 1 && !hit; dx++) for (var dy = -1; dy <= 1 && !hit; dy++) { var o2 = occ[(cx + dx) + ":" + (cy + dy)]; if (o2 && Math.hypot(o2[0] - q.x, o2[1] - q.y) < sp) hit = true; }
+          if (hit) return; occ[cx + ":" + cy] = [q.x, q.y];
+          var qc = icc(q.cat), im = PIMG(icURL(CATI[q.cat], qc));
+          g.beginPath(); g.arc(q.x, q.y, ir, 0, Math.PI * 2); g.fillStyle = "#fff"; g.shadowColor = "rgba(15,23,42,.18)"; g.shadowBlur = 3; g.fill(); g.shadowBlur = 0; g.lineWidth = 1.2; g.strokeStyle = qc; g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1;
+          if (im.complete && im.naturalWidth) { g.globalAlpha = 0.9; g.drawImage(im, q.x - ir * 0.62, q.y - ir * 0.62, ir * 1.24, ir * 1.24); g.globalAlpha = 1; }
+          hits.push({ x: q.o.x, y: q.o.y, rr: ir + 2, k: q.k, p: q.p });
+        });
+      }
+      // 시·군·구 묶음 (서울·광역시 = 구, 그 외 = 시·군) — 원 + 개수 + 지역 이름
+      Object.keys(dcnt).forEach(function (di) {
+        var U = di === "cap" ? ["수도권", 37.5, 127.0] : di === "dj" ? ["대전·세종", 36.45, 127.33] : (AG === "s" ? D.sido : D.dist)[di], C = dcnt[di], o = proj.fromCoordToOffset(new LL(U[1], U[2])), x = o.x - ox, y = o.y - oy;
+        if (x < -60 || y < -60 || x > W + 60 || y > H + 60) return;
+        var t = Math.min(1, Math.log(C.n) / Math.LN10 / (AG === "s" ? 3.8 : 3.2)), R = (AG === "s" ? 14 : 13) + t * (AG === "s" ? 12 : 9), mix = function (u, v) { return Math.round(u + (v - u) * t); }, cc = "rgb(" + mix(150, 36) + "," + mix(168, 58) + "," + mix(222, 150) + ")";
+        g.beginPath(); g.arc(x, y, R + 3.5, 0, Math.PI * 2); g.fillStyle = cc; g.globalAlpha = 0.16; g.fill(); g.globalAlpha = 1;
+        g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.fillStyle = cc; g.shadowColor = "rgba(15,23,42,.22)"; g.shadowBlur = 3; g.fill(); g.shadowBlur = 0;
+        g.fillStyle = "#fff"; g.font = "800 " + (C.n >= 1000 ? 10.5 : 11.5) + "px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(C.n >= 1000 ? (C.n / 1000).toFixed(1) + "천" : String(C.n), x, y + 0.5);
+        g.font = "700 11px Pretendard, sans-serif"; g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,.95)"; g.strokeText(U[0], x, y + R + 11); g.fillStyle = "#24409a"; g.fillText(U[0], x, y + R + 11);
+        hits.push(C.n === 1 ? { x: o.x, y: o.y, rr: R + 2, k: C.one.k, p: C.one.p } : { x: o.x, y: o.y, rr: R + 2, cl: C.n });
+        CBX.push({ l: x - R - 4, r: x + R + 4, t: y - R - 4, b: y + R + 18 });
+      });
+      // 겹치는 묶음 원은 합쳐서 한 개로 (원끼리 겹치지 않게)
+      var CLS = Object.keys(cells).map(function (ck) { return cells[ck]; }), Rof = function (n) { return n === 1 ? 4 : 11 + Math.min(1, Math.log(n) / Math.LN10 / 3.5) * 13; };
+      for (var mg = true, guard = 0; mg && guard < 6; guard++) {
+        mg = false; CLS.sort(function (a, b) { return b.n - a.n; });
+        for (var i = 0; i < CLS.length; i++) { var A = CLS[i]; if (!A) continue;
+          for (var j = i + 1; j < CLS.length; j++) { var B = CLS[j]; if (!B) continue;
+            if (Math.hypot(A.sx / A.n - B.sx / B.n, A.sy / A.n - B.sy / B.n) < Rof(A.n) + Rof(B.n) + 10) { A.n += B.n; A.sx += B.sx; A.sy += B.sy; CLS[j] = null; mg = true; } } }
+        CLS = CLS.filter(Boolean);
+      }
+      CLS.forEach(function (C) {
+        var cx = C.sx / C.n, cy = C.sy / C.n, x = cx - ox, y = cy - oy;
+        if (C.n === 1) { g.beginPath(); g.arc(x, y, 3.8, 0, Math.PI * 2); g.fillStyle = MAPC; g.fill(); g.lineWidth = 1.3; g.strokeStyle = "#fff"; g.stroke(); hits.push({ x: cx, y: cy, rr: 7, k: C.one.k, p: C.one.p }); return; }
+        var t = Math.min(1, Math.log(C.n) / Math.LN10 / 3.5), R = 11 + t * 13, mix = function (u, v) { return Math.round(u + (v - u) * t); }, cc = "rgb(" + mix(150, 36) + "," + mix(168, 58) + "," + mix(222, 150) + ")";
+        g.beginPath(); g.arc(x, y, R + 4, 0, Math.PI * 2); g.fillStyle = cc; g.globalAlpha = 0.16; g.fill(); g.globalAlpha = 1;
+        g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.fillStyle = cc; g.shadowColor = "rgba(15,23,42,.25)"; g.shadowBlur = 4; g.fill(); g.shadowBlur = 0;
+        g.fillStyle = "#fff"; g.font = "800 " + (R > 19 ? 12 : 11) + "px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(C.n >= 10000 ? Math.round(C.n / 1000) + "천" : C.n >= 1000 ? (C.n / 1000).toFixed(1) + "천" : String(C.n), x, y + 0.5);
+        hits.push({ x: cx, y: cy, rr: R + 4, cl: C.n });
+      });
+      // 도심 핵심 — 사진 핀(동그란 사진 + 아래 꼬리). 겹치는 핀은 1개로 묶고 개수 배지, 누르면 확대. 18레벨은 겹쳐도 옆으로 펼침
+      var photoOf = function (q) { var sx = q.p[3] && SCR[q.p[3]]; return sx && sx.photos && sx.photos[0] ? sx.photos[0] : regPh(q.k); };
+      var pill = function (t, x, y) {
+        g.font = "800 11.5px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        var w = g.measureText(t).width + 14; g.fillStyle = "rgba(255,255,255,.96)"; g.shadowColor = "rgba(15,23,42,.22)"; g.shadowBlur = 3; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - 10, w, 20, 10); else g.rect(x - w / 2, y - 10, w, 20); g.fill(); g.shadowBlur = 0;
+        g.fillStyle = "#0f172a"; g.fillText(t, x, y + 0.5);
+      };
+      var badge = function (n, x, y) { g.beginPath(); g.arc(x, y, 10, 0, Math.PI * 2); g.fillStyle = "#24409a"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke(); g.fillStyle = "#fff"; g.font = "800 10.5px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), x, y + 0.5); };
+      var regName = function (k) { return LAYERS[k].name.split(" — ")[0].replace(/\s*\(.*\)$/, "").split(" · ")[0]; };
+      // 권역 점선 원 (13레벨 이상)
+      if (z >= 13) {
+        var rg = {}; pins.forEach(function (q) { (rg[q.k] = rg[q.k] || []).push(q); });
+        Object.keys(rg).forEach(function (k) {
+          var qs = rg[k], la = 0, ln = 0; qs.forEach(function (q) { la += q.p[0]; ln += q.p[1]; }); la /= qs.length; ln /= qs.length;
+          var mx = 0; qs.forEach(function (q) { mx = Math.max(mx, Math.hypot((q.p[1] - ln) * 88200, (q.p[0] - la) * 111000)); });
+          var rm = Math.max(500, Math.ceil((mx + 180) / 100) * 100), c0 = proj.fromCoordToOffset(new LL(la, ln)), c1 = proj.fromCoordToOffset(new LL(la + rm / 111000, ln)), rp = Math.abs(c0.y - c1.y);
+          g.beginPath(); g.arc(c0.x - ox, c0.y - oy, rp, 0, Math.PI * 2); g.globalAlpha = 0.05; g.fillStyle = "#c2410c"; g.fill(); g.globalAlpha = 0.45; g.setLineDash([5, 5]); g.lineWidth = 1.2; g.strokeStyle = "#c2410c"; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+        });
+      }
+      // 사진 카드 — 둥근 사각 사진 + 거점 색 테두리 + 아래 이름. 실제 위치는 작은 점. 카드끼리 안 겹치게 위·오른쪽·왼쪽·아래 순으로 자리 찾기
+      var card = function (x, y, w, h, url, col) {
+        var im = PIMG(url), r = 9;
+        g.shadowColor = "rgba(15,23,42,.22)"; g.shadowBlur = 5; g.shadowOffsetY = 1; g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2 - 2, y - h / 2 - 2, w + 4, h + 4, r + 1); else g.rect(x - w / 2 - 2, y - h / 2 - 2, w + 4, h + 4); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0; g.lineWidth = 1; g.strokeStyle = "rgba(15,23,42,.12)"; g.stroke();
+        g.save(); g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, r - 2); else g.rect(x - w / 2, y - h / 2, w, h); g.clip(); g.fillStyle = "#e2e8f0"; g.fillRect(x - w / 2, y - h / 2, w, h);
+        if (im.complete && im.naturalWidth) { var sc = Math.max(w / im.naturalWidth, h / im.naturalHeight), w2 = im.naturalWidth * sc, h2 = im.naturalHeight * sc; g.drawImage(im, x - w2 / 2, y - h2 / 2, w2, h2); }
+        g.restore();
+      };
+      var cw = z <= 9 ? 50 : z <= 12 ? 58 : z >= 15 ? 78 : 66, chh = Math.round(cw * 0.72), groups = [];
+      // 멀리서(≤12)는 겹치는 핀을 묶음(개수 배지), 가까이서는 매체별 카드
+      pins.forEach(function (q) { var G = z >= 17 ? null : groups.filter(function (G) { return Math.hypot(G.x - q.x, G.y - q.y) < (z >= 14 ? cw * 1.25 : cw + 30); })[0]; if (G) G.qs.push(q); else groups.push({ x: q.x, y: q.y, qs: [q] }); });
+      var boxes = CBX.slice();
+      if (active.indexOf("htv") >= 0 && !hidden.htv) D.htv.forEach(function (p) { var o = proj.fromCoordToOffset(new LL(p[0], p[1])), x = o.x - ox, y = o.y - oy; boxes.push({ l: x - 44, r: x + 44, t: y - 12, b: y + (z >= 10 ? 30 : 12) }); });
+      var free = function (bx) { return !boxes.some(function (o) { return bx.l < o.r && bx.r > o.l && bx.t < o.b && bx.b > o.t; }); };
+      groups.sort(function (a, b) { return a.y - b.y; }).forEach(function (G) {
+        var q0 = G.qs[0], one = G.qs.length === 1, col = one ? q0.c : "#24409a";
+        var regs = []; G.qs.forEach(function (q) { var n = regName(q.k); if (regs.indexOf(n) < 0) regs.push(n); });
+        var sx = q0.p[3] && SCR[q0.p[3]], nm0 = ((sx ? sx.name : q0.p[2]) || "").replace(/ 전광판$/, ""), t = z >= 14 ? (one ? nm0 : (nm0.length > 12 ? nm0.slice(0, 11) + "…" : nm0) + " 외 " + (G.qs.length - 1)) : regs.length > 3 ? "도심 핵심 " + regs.length + "개 거점" : regs.join(" · ");
+        t = t.length > 18 ? t.slice(0, 17) + "…" : t;
+        g.font = "800 11.5px Pretendard, sans-serif"; var tw = Math.max(cw + 6, g.measureText(t).width + 14), H = chh + 6 + 24, gap = 12;
+        var cand = [[0, -(H / 2 + gap)], [tw / 2 + gap, -H / 2 + 6], [-(tw / 2 + gap), -H / 2 + 6], [0, H / 2 + gap], [tw / 2 + gap, -H], [-(tw / 2 + gap), -H], [0, -(H * 1.5 + gap)], [tw + gap, 0], [-(tw + gap), 0]];
+        var pick = null;
+        for (var i = 0; i < cand.length; i++) { var cx2 = G.x + cand[i][0], cy2 = G.y + cand[i][1], bx = { l: cx2 - tw / 2, r: cx2 + tw / 2, t: cy2 - H / 2, b: cy2 + H / 2 }; if (free(bx)) { pick = [cx2, cy2, bx]; break; } }
+        if (!pick) { var cx3 = G.x, cy3 = G.y - (H / 2 + gap); pick = [cx3, cy3, { l: cx3 - tw / 2, r: cx3 + tw / 2, t: cy3 - H / 2, b: cy3 + H / 2 }]; }
+        boxes.push(pick[2]);
+        var ccx = pick[0], ccy = pick[1] - H / 2 + 3 + chh / 2;
+        // 위치 점 + 카드까지 짧은 선
+        var ex = Math.max(ccx - cw / 2, Math.min(ccx + cw / 2, G.x)), ey = Math.max(ccy - chh / 2, Math.min(ccy + chh / 2, G.y));
+        if (one) { g.beginPath(); g.moveTo(G.x, G.y); g.lineTo(ex, ey); g.lineWidth = 1.2; g.strokeStyle = "rgba(51,65,85,.45)"; g.stroke(); }
+        if (one) { g.beginPath(); g.arc(G.x, G.y, 4, 0, Math.PI * 2); g.fillStyle = "#334155"; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); }
+        card(ccx, ccy, cw, chh, z >= 14 ? photoOf(q0) : regPh(q0.k), col);
+        if (!one) badge(G.qs.length, ccx + cw / 2 + 1, ccy - chh / 2 - 1);
+        pill(t, ccx, ccy + chh / 2 + 15);
+        hits.push(one ? { x: ccx + ox, y: ccy + oy, rr: cw / 2 + 4, k: q0.k, p: q0.p } : { x: ccx + ox, y: ccy + oy, rr: cw / 2 + 4, reg: q0.k, many: 1 });
+        hits.push(one ? { x: G.x + ox, y: G.y + oy, rr: 8, k: q0.k, p: q0.p } : { x: G.x + ox, y: G.y + oy, rr: 8, reg: q0.k, many: 1 });
       });
       // 버블 라벨 — 점 위에 흰 테두리로, 큰 값부터 겹치지 않게 (겹치면 생략 · 클릭 시 확인)
       var boxes = [];
+      g.font = "800 11px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      blabels.forEach(function (l) {
+        var w = g.measureText(l.t).width + 12, bx = { l: l.x - w / 2, r: l.x + w / 2, t: l.y - 9, b: l.y + 9 };
+        if (boxes.some(function (o) { return !(bx.r < o.l || bx.l > o.r || bx.b < o.t || bx.t > o.b); })) return;
+        boxes.push(bx); g.fillStyle = l.c; g.beginPath(); if (g.roundRect) g.roundRect(bx.l, bx.t, w, 18, 9); else g.rect(bx.l, bx.t, w, 18); g.fill();
+        g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); g.fillStyle = "#fff"; g.fillText(l.t, l.x, l.y + 0.5);
+      });
       g.font = "800 11px Pretendard, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
       labels.sort(function (a, b) { return b.v - a.v; }).forEach(function (l) {
         var w = g.measureText(l.t).width + 6, bx = { l: l.x - w / 2, r: l.x + w / 2, t: l.y - 8, b: l.y + 8 };
         if (boxes.some(function (o) { return !(bx.r < o.l || bx.l > o.r || bx.b < o.t || bx.t > o.b); })) return;
+        if (l.pill) { boxes.push(bx); g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(bx.l - 3, bx.t - 1, w + 6, 18, 9); else g.rect(bx.l - 3, bx.t - 1, w + 6, 18); g.fill(); g.lineWidth = 1.2; g.strokeStyle = MAPC; g.stroke(); g.fillStyle = MAPC; g.fillText(l.t, l.x, l.y); return; }
         boxes.push(bx); g.lineWidth = 3.5; g.strokeStyle = "rgba(255,255,255,.95)"; g.strokeText(l.t, l.x, l.y); g.fillStyle = "#0f172a"; g.fillText(l.t, l.x, l.y);
       });
       // 설치처 이름 (확대 시) — 대학 카페는 대학명, 겹치면 생략
@@ -981,18 +1545,33 @@
       naver.maps.Event.addListener(map, "zoom_changed", function () { ov.draw(); });
       naver.maps.Event.addListener(map, "click", function (e) {
         var o = ov.getProjection().fromCoordToOffset(e.coord), best = null, bd = 1e9;
-        ov.hits.forEach(function (h) { if (h.poly) return; var d = Math.hypot(h.x - o.x, h.y - o.y); if (d <= h.rr + 2 && d < bd) { bd = d; best = h; } });
+        ov.hits.forEach(function (h) { if (h.poly || h.line) return; var d = Math.hypot(h.x - o.x, h.y - o.y); if (d <= h.rr + 2 && d < bd) { bd = d; best = h; } });
+        if (best && (best.cl || best.reg)) { iw.close(); map.setCenter(ov.getProjection().fromOffsetToCoord(new naver.maps.Point(best.x, best.y))); map.setZoom(Math.min(18, map.getZoom() + (best.reg && map.getZoom() <= 11 ? 3 : 2))); return; }
+        if (!best) { var lbd = 7; ov.hits.forEach(function (h) { if (!h.line) return; for (var i = 1; i < h.line.length; i++) { var a = h.line[i - 1], b = h.line[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((o.x - a[0]) * dx + (o.y - a[1]) * dy) / (dx * dx + dy * dy || 1))), dd = Math.hypot(a[0] + t * dx - o.x, a[1] + t * dy - o.y); if (dd < lbd) { lbd = dd; best = h; } } }); }
+        if (best && best.line) {
+          var LB = LAYERS[best.k], r = best.r, rn = function (k) { return MID[k].name.split(" — ")[0]; };
+          var bh = '<div class="iw"><div class="m" style="color:' + LB.color + '">' + esc(LB.name) + ' 경유 · 시내버스 외부</div><div class="n">' + esc(r.no) + '번 <span style="font-size:11.5px;color:#64748b;font-weight:700">' + (r.g === "경기" ? "성남 시내버스" : esc(r.g) + "등급 · " + esc(r.type)) + "</span></div>" +
+            '<div class="x">' + esc(r.start) + " ↔ " + esc(r.end) + (r.first ? " · " + esc(r.first) + "~" + esc(r.last) : "") + (r.term ? " · 배차 " + esc(r.term) + "분" : "") + "</div>" +
+            '<div class="x">' + esc(LB.name) + " 정류장 " + esc(r.stop) + " (" + r.dist + "m)" + (r.u ? " · 하루 승하차 " + won(r.u) + "명" : "") + "</div>" +
+            (r.via.length > 1 ? '<div class="x"><b style="color:' + LB.color + '">' + r.via.length + '개 거점 경유</b> — ' + r.via.map(rn).map(esc).join(" · ") + "</div>" : "") +
+            '<div class="x"><b>대당 월 ' + won(r.price / 1e4) + "만원</b> (VAT 별도)" + (r.qty ? " · 노선 차량 " + r.qty + "대" : "") + (r.ride ? " · 노선 하루 승차 " + won(r.ride) + "명" : "") + '</div><button type="button" class="iwmore" data-mid="bus_core">매체 상세 보기</button></div>';
+          var bel = openIW(bh, e.coord);
+          var bb = bel && bel.querySelector(".iwmore");
+          if (bb) ["mousedown", "touchstart", "click"].forEach(function (ev) { bb.addEventListener(ev, function (x) { x.stopPropagation(); if (ev === "click") { x.preventDefault(); iw.close(); openDetail("bus_core"); } }); });
+          return;
+        }
         if (!best) ov.hits.forEach(function (h) { if (!best && h.poly && h.poly.some(function (r) { return pip(o.x, o.y, r); })) best = h; });
         if (!best) { iw.close(); return; }
         var L = LAYERS[best.k], p = best.p, html;
         if (L.kind === "gym") html = '<div class="iw"><div class="m" style="color:' + L.color + '">헬스장 TV</div><div class="n">' + esc(p[2]) + '</div><div class="x">센터 ' + p[3] + "곳 · 패널 " + p[4] + '대</div><div class="x" style="color:#94a3b8;font-size:10.5px">시·군·구 단위 센터 수 기준 · 지점 목록 별도 제공</div></div>';
         else if (L.kind === "htv") html = '<div class="iw"><div class="m" style="color:' + L.color + '">병원 대기실 TV</div><div class="n">' + esc(p[2]) + '</div><div class="x">설치 ' + won(p[3]) + "대</div></div>";
         else html = '<div class="iw"><div class="m" style="color:' + L.color + '">' + esc(L.name) + '</div><div class="n">' + esc(p[2] || "설치처") + "</div></div>";
-        var lmid = (D.media.filter(function (mm) { return mm.layer === best.k; })[0] || {}).id;
-        if (lmid) html = html.replace(/<\/div>$/, '<button type="button" class="iwmore" data-mid="' + lmid + '">매체 상세 보기</button></div>');
-        iw.setContent(html); iw.open(map, new naver.maps.LatLng(p[0], p[1]));
-        var ib = iw.getContentElement && iw.getContentElement().querySelector(".iwmore");
-        if (ib) ["mousedown", "touchstart", "click"].forEach(function (ev) { ib.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); iw.close(); openDetail(ib.getAttribute("data-mid")); } }); });
+        var lmid = (D.media.filter(function (mm) { return mm.layer === best.k; })[0] || {}).id, sx = p[3] && SCR[p[3]];
+        if (sx) html = '<div class="iw"><div class="m" style="color:' + L.color + '">' + esc(L.name.split(" — ")[0]) + " · " + esc(sx.kind) + '</div><div class="n">' + esc(sx.name) + "</div>" + (sx.photos && sx.photos[0] ? '<div class="iph"><img src="' + sx.photos[0] + '" alt=""></div>' : "") + '<div class="x">' + esc(scrSum(sx)) + "</div>" + (sx.fin && sx.fin.length ? '<div class="x" style="color:#1e3a8a;font-weight:700">금융권 집행 ' + sx.fin.length + "건 — " + esc(sx.fin.slice(0, 3).join(" · ")) + (sx.fin.length > 3 ? " 외" : "") + "</div>" : "") + '<button type="button" class="iwmore" data-sid="' + sx.id + '">매체 상세 보기</button></div>';
+        else if (lmid) html = html.replace(/<\/div>$/, (MID[lmid] && MID[lmid].pkgonly ? '<div class="x"><span class="pkb" style="margin:0 4px 0 0">패키지 집행 only</span>설치처 개별 선택 불가</div>' : "") + '<button type="button" class="iwmore" data-mid="' + lmid + '">매체 상세 보기</button></div>');
+        var iel = openIW(html, new naver.maps.LatLng(p[0], p[1]));
+        var ib = iel && iel.querySelector(".iwmore");
+        if (ib) ["mousedown", "touchstart", "click"].forEach(function (ev) { ib.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); iw.close(); var sd = ib.getAttribute("data-sid"); if (sd) openScreen(sd); else openDetail(ib.getAttribute("data-mid")); } }); });
       });
     }
   }
@@ -1000,14 +1579,14 @@
   var GYMB = [4, 9, 14, 24, 999], GYMAL = [0.05, 0.1, 0.16, 0.24, 0.34]; // 센터 수 구간별 농도
   function GYMA(v) { for (var i = 0; i < GYMB.length; i++) if (v <= GYMB[i]) return GYMAL[i]; return GYMAL[GYMAL.length - 1]; }
   function setLayers(keys) {
-    paint(keys); active = keys; hidden = {}; renderLegend(); if (ov) ov.draw();
+    paint(keys); active = keys; hidden = {}; keys.forEach(function (k) { if (LAYERS[k] && LAYERS[k].kind === "line") hidden[k] = true; }); renderLegend(); if (ov) ov.draw();
     panel.querySelectorAll(".mcard[data-mid] .nm > span:first-child").forEach(function (d) { var c = colOf(d.closest(".mcard").getAttribute("data-mid")); d.classList.toggle("nomap", !c); d.style.background = c || ""; });
   }
   function fitActive() {
     if (!map) return;
     var b = null;
     active.forEach(function (k) {
-      if (hidden[k]) return; var L = LAYERS[k];
+      if (hidden[k]) return; var L = LAYERS[k]; if (L.kind === "line") return;
       var arr = L.kind === "pt" ? L.pts : L.kind === "gym" ? D.gym : D.htv;
       arr.forEach(function (p) { var ll = new naver.maps.LatLng(p[0], p[1]); if (!b) b = new naver.maps.LatLngBounds(ll, ll); else b.extend(ll); });
     });
@@ -1018,35 +1597,42 @@
     var m = MID[mid];
     panel.querySelectorAll(".mcard").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-mid") === mid); });
     if (!m.layer) return;
-    hidden = {}; active.forEach(function (k) { if (k !== m.layer) hidden[k] = true; });
-    if (active.indexOf(m.layer) < 0) active.push(m.layer);
+    var want = m.layer === "bus" ? BUSK.concat(BUSK.map(function (k) { return "core_" + k.slice(4); })) : [m.layer].concat(LAYERS["bus_" + mid.slice(5)] && mid.indexOf("core_") === 0 ? ["bus_" + mid.slice(5)] : []);
+    want.forEach(function (k) { if (active.indexOf(k) < 0) active.push(k); });
+    paint(active); hidden = {}; active.forEach(function (k) { if (want.indexOf(k) < 0) hidden[k] = true; });
     renderLegend(); if (ov) ov.draw(); fitActive();
   }
   function renderLegend() {
     var body = document.getElementById("lgbody");
     var grp = {}, order = [];
     var rows = active.map(function (k) {
-      var L = LAYERS[k];
-      if (GROUPED && L.kind === "pt" && k.indexOf("core_") !== 0) { var c = MID[L.mids[0]].cat; if (!grp[c]) { grp[c] = []; order.push(c); } grp[c].push(k); return grp[c].length === 1 ? "@" + c : ""; }
+      var L = LAYERS[k]; if (L.kind === "line") return "";
+      if (GROUPED && (L.kind === "pt" || L.kind === "htv") && k.indexOf("core_") !== 0) { var c = MID[L.mids[0]].cat; if (!grp[c]) { grp[c] = []; order.push(c); } grp[c].push(k); return grp[c].length === 1 ? "@" + c : ""; }
       return k;
     }).filter(Boolean);
+    rows = rows.filter(function (k) { return k.indexOf("core_") !== 0; }).concat(rows.filter(function (k) { return k.indexOf("core_") === 0; })); // 생활권 먼저, 도심 핵심 뒤
     var core1 = rows.filter(function (k) { return k.indexOf("core_") === 0; })[0];
+    var cmt = '<div class="cmt nomap"><b>숫자</b> = 설치처 수 (시·도 → 확대하면 구·시) · 더 확대하면 <b>종류 아이콘</b> · <b>사진</b> = 도심 핵심</div>';
     var shown = rows.map(function (k) {
-      var hd = k === core1 ? '<div class="nomap" style="margin:4px 0 2px;color:#0f766e;font-weight:800"><span class="nw">도심 핵심 거점</span> <span class="nw" style="color:#94a3b8;font-weight:600">· 전광판 + 지하철 · 거점별 켜고 끄기</span></div>' : "";
+      var hd = k === core1 ? '<div class="nomap" style="margin:4px 0 2px;color:#0f766e;font-weight:800"><span class="nw">도심 핵심 (금융권 홍보 매체 중심)</span> <span class="nw" style="color:#94a3b8;font-weight:600">· 사진 = 거점 · 확대하면 매체별 사진</span></div>' : "";
       if (k.charAt(0) === "@") {
-        var c = k.slice(1), ks = grp[c], on = ks.some(function (x) { return !hidden[x]; }), n = ks.reduce(function (a, x) { return a + LAYERS[x].pts.length; }, 0);
-        return '<label><input type="checkbox" data-g="' + esc(c) + '"' + (on ? " checked" : "") + ' style="margin:0"><span class="sw" style="background:' + CATC[c] + ";border-color:" + CATC[c] + '"></span>' + esc(c) + ' <span style="color:#94a3b8;font-weight:700">· ' + ks.length + '종</span><span class="cnt">' + won(n) + "곳</span></label>";
+        var c = k.slice(1), ks = grp[c], on = ks.some(function (x) { return !hidden[x]; }), n = ks.reduce(function (a, x) { return a + (LAYERS[x].kind === "pt" ? LAYERS[x].pts.length : 0); }, 0), tv = ks.indexOf("htv") >= 0;
+        return '<label><input type="checkbox" data-g="' + esc(c) + '"' + (on ? " checked" : "") + ' style="margin:0"><span class="lic" style="background:' + icc(c) + '14">' + ic(CATI[c], icc(c), 13) + "</span>" + esc(c) + ' <span style="color:#94a3b8;font-weight:700">· ' + ks.length + '종</span><span class="cnt">' + won(n) + "곳" + (tv ? " · TV " + won(D.htv.reduce(function (a, p) { return a + p[3]; }, 0)) + "대" : "") + "</span></label>";
       }
       var L = LAYERS[k], n = L.kind === "pt" ? L.pts.length : L.kind === "gym" ? GYMN : 2365;
-      return hd + '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw' + (L.kind === "pt" ? "" : L.kind === "gym" ? " area" : " bub") + '" style="background:' + (L.kind === "gym" ? L.color + "59" : L.color) + ";border-color:" + L.color + '"></span>' + (k.indexOf("core_") === 0 ? '<b style="font-weight:800">' + esc(L.name.split(" — ")[0]) + "</b>" : escN(L.name)) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
+      return hd + '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0">' + (k.indexOf("core_") === 0 ? '<span class="lph" style="border-color:' + L.color + ";background-image:url(" + regPh(k) + ')"></span>' : (function () { var lc = icc(L.kind === "pt" ? (MID[L.mids[0]] || {}).cat : L.kind === "gym" ? "피트니스" : "헬스케어"); return '<span class="lic" style="background:' + lc + '14">' + ic(L.kind === "pt" ? CATI[(MID[L.mids[0]] || {}).cat] || "map-pin" : L.kind === "gym" ? "dumbbell" : "stethoscope", lc, 13) + "</span>"; })()) + '' + (k.indexOf("core_") === 0 ? '<b style="font-weight:800">' + esc(L.name.split(" — ")[0]) + "</b>" : escN(L.name)) + '<span class="cnt">' + won(n) + (L.kind === "htv" ? "대" : "곳") + "</span></label>";
+    }).join("");
+    var bk = active.filter(function (k) { return LAYERS[k] && LAYERS[k].kind === "line"; });
+    if (bk.length) shown += '<div class="nomap" style="margin:6px 0 2px;color:#0b2a5b;font-weight:800;border:0;padding:0"><span class="nw">거점 경유 시내버스 외부</span> <span class="nw" style="color:#94a3b8;font-weight:600">· 거점별 3노선 · 위첨자 = 지나는 거점 수</span></div>' + bk.map(function (k) {
+      var L = LAYERS[k]; return '<label><input type="checkbox" data-k="' + k + '"' + (hidden[k] ? "" : " checked") + ' style="margin:0"><span class="sw ln" style="border-color:' + L.color + '"></span><b style="font-weight:800">' + esc(L.name) + '</b>&nbsp;<span style="white-space:nowrap;font-size:11px">' + L.routes.map(function (r) { return esc(r.no) + (r.via.length > 1 ? '<sup style="color:' + L.color + ';font-weight:800">' + r.via.length + '</sup>' : ''); }).join(" · ") + '번</span><span class="cnt">3노선</span></label>';
     }).join("");
     var mids = cur.tab && PID[cur.tab] ? PID[cur.tab].media : cur.tab === "plan" ? (cur.plan === "S" ? SIM : PLAN[cur.plan].items.map(function (x) { return x.id; })) : D.media.map(function (m) { return m.id; });
     var nomap = mids.filter(function (id) { return !MID[id].layer; }).map(function (id) { return MID[id].name; });
     var TPl = PID[cur.tab];
+    if (GROUPED) shown = '<div class="nomap" style="border:0;margin:0 0 4px;padding:0"><span class="nw">생활권 매체 · 아이콘 = 종류</span></div>' + shown;
     if (TPl && D.tgeo && D.tgeo[TPl.id]) shown = '<label><input type="checkbox" data-t="1"' + (hidden._t ? "" : " checked") + ' style="margin:0"><span class="sw rng" style="border-color:' + TPl.color + ";background:" + TPl.color + '12"></span>타깃 권역 · ' + esc(D.tgeo[TPl.id].metric) + '<span class="cnt">' + D.tgeo[TPl.id].units.length + "곳</span></label>" + shown;
-    if (GROUPED) shown = '<div class="nomap" style="border:0;margin:0 0 4px;padding:0"><span class="nw">전체 매체 · 카테고리별 색</span> <span class="nw">(타깃 탭은 매체별 색)</span></div>' + shown;
     if (active.indexOf("gym") >= 0 && !hidden.gym) shown += '<div class="nomap" style="margin-top:2px">헬스장: 시·군·구 색이 진할수록 센터 많음 (1~4 · 5~9 · 10~14 · 15~24 · 25곳+)</div>';
-    body.innerHTML = (shown || '<div class="nomap" style="border:0;margin:0;padding:0">표시할 위치 정보가 없습니다</div>') + (nomap.length ? '<div class="nomap">지도 미표시: ' + nomap.map(escN).join(" · ") + "</div>" : "");
+    body.innerHTML = cmt + (shown || '<div class="nomap" style="border:0;margin:0;padding:0">표시할 위치 정보가 없습니다</div>') + (nomap.length ? '<div class="nomap">지도 미표시: ' + nomap.map(escN).join(" · ") + "</div>" : "");
     body.querySelectorAll("input[data-t]").forEach(function (c) { c.addEventListener("change", function () { if (c.checked) delete hidden._t; else hidden._t = true; if (ov) ov.draw(); }); });
     body.querySelectorAll("input[data-g]").forEach(function (c) { c.addEventListener("change", function () { grp[c.getAttribute("data-g")].forEach(function (k) { if (c.checked) delete hidden[k]; else hidden[k] = true; }); if (ov) ov.draw(); }); });
     body.querySelectorAll("input[data-k]").forEach(function (c) { c.addEventListener("change", function () { var k = c.getAttribute("data-k"); if (c.checked) delete hidden[k]; else hidden[k] = true; if (ov) ov.draw(); }); });
