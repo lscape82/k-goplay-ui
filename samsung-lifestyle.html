@@ -96,7 +96,7 @@
     .case .cw { font-size: 12.5px; color: #1f2937; font-weight: 700; margin-top: 4px; line-height: 1.55; }
     .case .cn { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.55; }
     .case .cimg { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
-    .case .cimg img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #0f172a; border-radius: 6px; display: block; }
+    .case .cimg img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #eef0f3; border-radius: 6px; display: block; }
     .case .btn { margin-top: 8px; }
     .case .cc { font-size: 12px; color: #0b2a5b; margin-top: 6px; line-height: 1.6; background: #f1f5fb; border-radius: 6px; padding: 5px 8px; }
     .case .cc.r { background: #f8fafc; color: #475569; }
@@ -165,9 +165,11 @@
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .plans button { border: 2px solid #e2e8f0; background: #fff; border-radius: 10px; padding: 8px 9px; font: inherit; cursor: pointer; text-align: left; }
     .plans button[aria-pressed="true"] { border-color: #0b2a5b; background: #eef3fb; }
-    .plans .pn { font-size: 12px; font-weight: 800; color: #0b2a5b; }
-    .plans .pc { font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; margin-top: 2px; }
-    .plans .ps { font-size: 10.5px; color: #64748b; font-weight: 700; margin-top: 1px; }
+    .plans .pn { font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px; }
+    .plans .pn .rk { font-size: 10px; font-weight: 600; color: #fff; background: #b45309; border-radius: 4px; padding: 1px 6px; }
+    .plans .pc { font-size: 16px; font-weight: 600; letter-spacing: -.3px; margin-top: 2px; color: #8a94a6; }
+    .plans .pc.rec { color: #b45309; font-weight: 700; }
+    .plans .ps { font-size: 10.5px; color: #64748b; font-weight: 500; margin-top: 1px; }
     .plans .pd { display: flex; gap: 3px; align-items: center; margin-top: 5px; }
     .pi { width: 17px; height: 17px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
     .pw { position: relative; display: flex; }
@@ -186,35 +188,35 @@
     .pv .tr .k { display: flex; gap: 6px; align-items: center; font-weight: 800; }
     .pv .tr .ms span { display: inline-block; font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; border-radius: 5px; padding: 2px 6px; margin: 0 3px 3px 0; }
     .pv .bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .pv .bands div { border-radius: 8px; padding: 7px 8px; background: #f1f5f9; color: #94a3b8; font-size: 11px; font-weight: 700; }
-    .pv .bands div.on { background: #eef3fb; color: #0b2a5b; box-shadow: inset 0 0 0 1px #c7d5ea; }
-    .pv .bands b { display: block; font-size: 12.5px; }
+    .pv .bands div { border-radius: 8px; padding: 7px 8px; background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 500; border: 1px solid #e2e8f0; } .pv .bands .bm span { border-color: #dbe3ee; }
+    .pv .bands div.on { background: #f4f7fb; color: #334155; } .pv .bands .bm { display: flex; } .pv .bands .bm span { display: inline-block; }
+    .pv .bands b { display: block; font-size: 12.5px; font-weight: 700; color: #0b2a5b; }
     .pv table.t td, .pv table.t th { font-size: 11.5px; }
     .pv table.ptm td { vertical-align: middle; } .pv table.ptm td.thm { padding: 6px 10px 6px 0; width: 84px; }
     .pv table.ptm td.thm img { width: 76px; height: 54px; object-fit: cover; border-radius: 8px; display: block; background: #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,.15); }
     .pv table.ptm tr[data-pm]:hover td { background: #f8fafc; }
     .sld .plk { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
-    .sld .plk div { background: #f1f5f9; border-radius: 12px; padding: 12px 16px; } .sld .plk .l { font-size: 13px; color: #64748b; font-weight: 800; } .sld .plk .v { font-size: 30px; font-weight: 800; color: #0b2a5b; letter-spacing: -1px; margin-top: 2px; }
-    .sld .pld { font-size: 17px; line-height: 1.6; color: #334155; font-weight: 600; border-left: 4px solid #0b2a5b; padding: 2px 0 2px 14px; margin-bottom: 20px; }
+    .sld .plk div { background: #f4f6f9; border-radius: 10px; padding: 11px 15px; } .sld .plk .l { font-size: 12.5px; color: #64748b; font-weight: 600; } .sld .plk .v { white-space: nowrap; font-size: 21px; font-weight: 700; color: #0b2a5b; letter-spacing: -.4px; margin-top: 2px; }
+    .sld .pld { font-size: 15px; line-height: 1.6; color: #334155; font-weight: 400; border-left: 4px solid #0b2a5b; padding: 2px 0 2px 14px; margin-bottom: 20px; }
     .sld .plc { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; }
-    .sld .plh { font-size: 16px; font-weight: 800; color: #0b2a5b; margin-bottom: 8px; }
-    .sld .plt { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
-    .sld .plt .k { font-weight: 800; } .sld .plt .ms span { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 3px 9px; margin: 2px 4px 2px 0; font-size: 13.5px; font-weight: 700; color: #334155; }
-    .sld .plb { display: grid; grid-template-columns: 1fr; gap: 8px; } .sld .plb div { display: flex; align-items: center; gap: 12px; border-radius: 10px; padding: 10px 14px; background: #f1f5f9; color: #94a3b8; font-size: 14px; font-weight: 700; }
-    .sld .plb div.on { background: #eef3fb; color: #0b2a5b; box-shadow: inset 0 0 0 1px #c7d5ea; } .sld .plb b { width: 92px; font-size: 15px; } .sld .plb .n { margin-left: auto; font-weight: 800; }
-    .sld table.plm { width: 100%; border-collapse: collapse; } .sld table.plm th { font-size: 13px; color: #64748b; font-weight: 800; text-align: left; padding: 6px 10px; border-bottom: 2px solid #0f172a; }
+    .sld .plh { font-size: 15px; font-weight: 700; color: #0b2a5b; margin-bottom: 8px; }
+    .sld .plt { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .sld .plt .k { font-weight: 700; } .sld .plt .ms span { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 3px 9px; margin: 2px 4px 2px 0; font-size: 13.5px; font-weight: 500; color: #334155; }
+    .sld .plb { display: grid; grid-template-columns: 1fr; gap: 8px; } .sld .plb div { display: flex; align-items: center; gap: 10px; border-radius: 10px; padding: 8px 12px; background: #f1f5f9; color: #94a3b8; font-size: 14px; font-weight: 500; }
+    .sld .plb div.on { background: #eef3fb; color: #0b2a5b; box-shadow: inset 0 0 0 1px #c7d5ea; } .sld .plb b { width: 74px; flex: none; font-size: 14px; } .sld .plb div > span:nth-of-type(1) { width: 62px; flex: none; font-size: 12.5px; } .sld .plb .n { flex: 1; text-align: left; font-size: 12.5px; font-weight: 500; color: #334155; line-height: 1.4; } .sld .plb div:not(.on) .n { color: #94a3b8; }
+    .sld table.plm { width: 100%; border-collapse: collapse; } .sld table.plm th { font-size: 13px; color: #64748b; font-weight: 600; text-align: left; padding: 6px 10px; border-bottom: 2px solid #0f172a; }
     .sld table.plm td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-size: 15px; } .sld table.plm .r { text-align: right; white-space: nowrap; }
-    .sld table.plm td.tb { width: 112px; padding: 6px 10px 6px 0; } .sld table.plm td.tb > div { width: 104px; height: 64px; background: #0f172a; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld table.plm td.tb { width: 112px; padding: 6px 10px 6px 0; } .sld table.plm td.tb > div { width: 104px; height: 64px; background: #eef0f3; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .sld table.plm td.tb img { max-width: 100%; max-height: 100%; display: block; }
-    .sld table.plm b { font-size: 16px; } .sld table.plm .sm { font-size: 12.5px; color: #64748b; margin-top: 2px; } .sld table.plm tr.sum td { font-weight: 800; font-size: 17px; border-top: 2px solid #0f172a; border-bottom: none; color: #0b2a5b; }
+    .sld table.plm b { font-size: 16px; } .sld table.plm .sm { font-size: 12.5px; color: #64748b; margin-top: 2px; } .sld table.plm tr.sum td { font-weight: 700; font-size: 17px; border-top: 2px solid #0f172a; border-bottom: none; color: #0b2a5b; }
     @media (max-width: 720px) { .pv .kpi, .pv .bands { grid-template-columns: repeat(2, 1fr); } .pv .tr { grid-template-columns: 1fr; } }
-    .plans .pd em { font-style: normal; font-size: 10.5px; color: #475569; font-weight: 800; margin-left: 4px; }
+    .plans .pd em { font-style: normal; font-size: 10.5px; color: #475569; font-weight: 600; margin-left: 4px; }
     .rpg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .rpc { border: 1px solid #e5e9f0; border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
     .rpc .ri { display: block; background: #f1f5f9; aspect-ratio: 16 / 8.6; border-bottom: 1px solid #eef1f5; }
     .rpc .ri img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .rpc .rph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: #fff; padding: 3px; border-bottom: 1px solid #eef1f5; }
-    .rpc .rph a { display: block; aspect-ratio: 4 / 3; background: #0f172a; border-radius: 6px; overflow: hidden; }
+    .rpc .rph a { display: block; aspect-ratio: 4 / 3; background: #eef0f3; border-radius: 6px; overflow: hidden; }
     .rpc .rph img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .rpc .rb { padding: 11px 13px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .rpc .rk { display: flex; gap: 5px; flex-wrap: wrap; } .rpc .rk span { font-size: 10.5px; font-weight: 700; color: #475569; background: #f1f5f9; border-radius: 5px; padding: 1px 7px; }
@@ -228,6 +230,7 @@
     .stp { display: inline-flex; width: 19px; height: 19px; border-radius: 50%; background: #0b2a5b; color: #fff; font-size: 11px; font-weight: 800; align-items: center; justify-content: center; margin-right: 7px; vertical-align: 1px; }
     .cksep { display: flex; align-items: center; gap: 6px; margin: 6px 2px 10px; font-size: 12px; font-weight: 700; color: #64748b; } .cksep span { background: #0b2a5b; color: #fff; border-radius: 6px; padding: 3px 9px; font-weight: 800; }
     .cksep::after { content: ""; flex: 1; height: 1px; background: #cbd5e1; }
+    .pinc .pwhy { font-size: 11px; color: #64748b; margin-top: 6px; line-height: 1.5; } .pinc .pwhy b { color: #0f172a; }
     .pinc { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eef1f5; font-size: 11.5px; }
     .pinc .l { color: #334155; font-weight: 800; margin-bottom: 6px; } .pinc .l span { color: #94a3b8; font-weight: 600; }
     .pinc .pcs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
@@ -239,7 +242,7 @@
     .hpb { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #334155; border: 1.5px solid; }
     .hpb b { font-weight: 800; } .hpb button { margin-left: auto; border: 1px solid #cbd5e1; background: #fff; border-radius: 7px; font: inherit; font-size: 11px; font-weight: 700; color: #475569; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
     .pw.dim > button[data-plan] { opacity: .45; }
-    .plans .hpc { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; border-radius: 5px; padding: 1px 6px; }
+    .plans .hpc { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 600; border-radius: 5px; padding: 1px 6px; }
     .tmx tr.hp td { background: var(--hp); } tr.hpr td { background: var(--hp); } tr.hpr td:first-child { box-shadow: inset 3px 0 0 var(--hc); }
     .tmx th.c, .tmx td.c { text-align: center; white-space: nowrap; width: 44px; }
     .tmx .on { background: #eef3fb; }
@@ -304,12 +307,12 @@
     .iw { position: relative; padding-right: 30px; }
     .iwx { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border: 0; border-radius: 6px; background: #f1f5f9; color: #475569; font: 800 15px/22px sans-serif; cursor: pointer; padding: 0; text-align: center; }
     .iwx:hover { background: #e2e8f0; color: #0f172a; }
-    .iw .iph { margin: 7px 0 2px; background: #0f172a; border-radius: 7px; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 120px; }
+    .iw .iph { margin: 7px 0 2px; background: #eef0f3; border-radius: 7px; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 120px; }
     .iw .iph img { max-width: 100%; max-height: 100%; display: block; }
     .scrl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
     .scrc { border: 1px solid #e5e9f0; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; text-align: left; padding: 0; font: inherit; display: flex; flex-direction: column; }
     .scrc:hover { border-color: #0b2a5b; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
-    .scrc .p { height: 112px; background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .scrc .p { height: 112px; background: #eef0f3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .scrc .p img { max-width: 100%; max-height: 100%; display: block; }
     .scrc .b { padding: 8px 10px 10px; }
     .scrc .k { font-size: 10.5px; font-weight: 800; }
@@ -323,7 +326,7 @@
     #err { display: none; position: absolute; z-index: 30; left: 12px; right: 12px; top: 12px; background: #fff4f4; border: 1px solid #f3c6c6; color: #a3322c; padding: 12px 14px; border-radius: 10px; font-size: 13px; }
     /* 컴팩트 매체 카드 — 사진 잘림 없음(contain + 흐린 배경) */
     .mcard { display: grid; grid-template-columns: 118px 1fr; }
-    .mcard .th { position: relative; overflow: hidden; background: #0f172a; min-height: 112px; }
+    .mcard .th { position: relative; overflow: hidden; background: #eef0f3; min-height: 112px; }
     .mcard .th::before, .mdl .gal .main::before, .mdoc .gal .main::before { content: ""; position: absolute; inset: -12px; background: var(--img) center/cover no-repeat; filter: blur(12px) brightness(.8); }
     .mcard .th img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
     .mcard .bd { padding: 10px 12px 10px; min-width: 0; }
@@ -354,10 +357,10 @@
     .mdl { background: #f6f8fb; width: min(980px, 100%); max-height: 100%; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
     .mdl .mh { background: #fff; padding: 14px 18px 12px; border-bottom: 1px solid #e5e9f0; display: flex; gap: 12px; align-items: flex-start; }
     .mdl .mh .tt { flex: 1; min-width: 0; }
-    .mdl .mh .nm { font-size: 19px; font-weight: 800; letter-spacing: -.4px; color: #0f172a; margin-top: 5px; }
-    .mdl .mh .wy { font-size: 13px; color: #0b2a5b; font-weight: 700; margin-top: 3px; line-height: 1.45; }
+    .mdl .mh .nm { font-size: 18px; font-weight: 700; letter-spacing: -.4px; color: #0f172a; margin-top: 5px; }
+    .mdl .mh .wy { font-size: 13px; color: #0b2a5b; font-weight: 500; margin-top: 3px; line-height: 1.45; }
     .mdl .acts { display: flex; gap: 6px; flex: none; }
-    .mdl .acts button { border: 1px solid #0b2a5b; background: #fff; color: #0b2a5b; font: inherit; font-size: 12px; font-weight: 800; border-radius: 8px; padding: 7px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .mdl .acts button { border: 1px solid #0b2a5b; background: #fff; color: #0b2a5b; font: inherit; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 7px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .mdl .acts button:disabled { opacity: .45; cursor: default; }
     .mdl .acts button.pri { background: #0b2a5b; color: #fff; }
     .mdl .acts button.x { border: 0; padding: 7px; color: #64748b; }
@@ -365,109 +368,114 @@
     .mdoc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .mdoc .full { grid-column: 1 / -1; }
     .mdoc .msec { background: #fff; border: 1px solid #e5e9f0; border-radius: 12px; padding: 13px 14px; min-width: 0; }
-    .mdoc .mt { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
+    .mdoc .mt { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
     .mdoc .mt .hi { width: 22px; height: 22px; border-radius: 50%; background: #0b2a5b; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-    .mdoc .mt .sub { margin-left: auto; font-size: 11px; color: #94a3b8; font-weight: 700; text-align: right; }
-    .mdoc .gal .main { position: relative; overflow: hidden; background: #0f172a; border-radius: 10px; aspect-ratio: 16 / 10; }
+    .mdoc .mt .sub { margin-left: auto; font-size: 11px; color: #94a3b8; font-weight: 500; text-align: right; }
+    .mdoc .gal .main { position: relative; overflow: hidden; background: #eef0f3; border-radius: 10px; aspect-ratio: 16 / 10; }
     .mdoc .gal .main img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
     .mdoc .gal .ths { display: flex; gap: 6px; margin-top: 7px; }
-    .mdoc .gal .ths img { width: 64px; height: 44px; object-fit: contain; background: #0f172a; border-radius: 6px; cursor: pointer; opacity: .55; border: 2px solid transparent; }
+    .mdoc .gal .ths img { width: 64px; height: 44px; object-fit: contain; background: #eef0f3; border-radius: 6px; cursor: pointer; opacity: .55; border: 2px solid transparent; }
     .mdoc .gal .ths img.on { opacity: 1; border-color: #0b2a5b; }
     .kt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .kt > div { background: #f8fafc; border-radius: 9px; padding: 9px 10px; }
-    .kt .l { font-size: 11px; color: #64748b; font-weight: 800; }
-    .kt .v { font-size: 18px; font-weight: 800; color: #0b2a5b; letter-spacing: -.4px; margin-top: 2px; }
-    .kt .p { font-size: 10.5px; color: #94a3b8; font-weight: 600; margin-top: 2px; line-height: 1.4; }
-    .bt-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
-    .fx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 9px 0; font-size: 12.5px; font-weight: 700; color: #334155; }
+    .kt .l { font-size: 11px; color: #64748b; font-weight: 600; }
+    .kt .v { font-size: 16.5px; font-weight: 700; color: #0b2a5b; letter-spacing: -.4px; margin-top: 2px; }
+    .kt .p { font-size: 10.5px; color: #94a3b8; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+    .bt-badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
+    .fx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 9px 0; font-size: 12.5px; font-weight: 500; color: #334155; }
     .fx .b { background: #f1f5f9; border-radius: 7px; padding: 5px 9px; }
-    .fx .eq { font-weight: 800; color: #94a3b8; }
-    .fx .r { background: #0b2a5b; color: #fff; border-radius: 7px; padding: 5px 10px; font-weight: 800; }
+    .fx .eq { font-weight: 600; color: #94a3b8; }
+    .fx .r { background: #0b2a5b; color: #fff; border-radius: 7px; padding: 5px 10px; font-weight: 700; }
     .steps { list-style: none; margin: 9px 0 0; padding: 0; font-size: 12px; color: #334155; line-height: 1.55; }
     .steps li { display: grid; grid-template-columns: 24px 1fr; gap: 4px; padding: 6px 0; border-top: 1px solid #f1f5f9; }
-    .steps .n { width: 18px; height: 18px; border-radius: 50%; background: #0b2a5b; color: #fff; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .steps .n { width: 18px; height: 18px; border-radius: 50%; background: #0b2a5b; color: #fff; font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
     .steps b { color: #0b2a5b; }
     .mnote { font-size: 11px; color: #94a3b8; line-height: 1.55; margin-top: 8px; }
-    .mdoc ul.al { margin: 0; padding-left: 17px; font-size: 12.5px; color: #1f2937; line-height: 1.65; font-weight: 600; }
-    .mdoc .lbl { font-size: 11.5px; font-weight: 800; color: #475569; margin: 10px 0 3px; }
+    .mdoc ul.al { margin: 0; padding-left: 17px; font-size: 12.5px; color: #1f2937; line-height: 1.65; font-weight: 400; }
+    .mdoc .lbl { font-size: 11.5px; font-weight: 600; color: #475569; margin: 10px 0 3px; }
     .cpmb { display: grid; grid-template-columns: 118px 1fr 58px; align-items: center; gap: 6px; font-size: 11px; margin: 3px 0; }
-    .cpmb .bl { text-align: right; color: #64748b; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cpmb .bl { text-align: right; color: #64748b; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cpmb .bt { height: 9px; background: #f1f5f9; border-radius: 3px; overflow: hidden; }
     .cpmb .bf { display: block; height: 100%; background: #cbd5e1; border-radius: 0 3px 3px 0; }
-    .cpmb .bv { color: #64748b; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .cpmb.on .bl, .cpmb.on .bv { color: #0f172a; font-weight: 800; }
+    .cpmb .bv { color: #64748b; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .cpmb.on .bl, .cpmb.on .bv { color: #0f172a; font-weight: 600; }
     .tgl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 12.5px; }
     .tgl:first-of-type { border-top: 0; padding-top: 0; }
-    .tgl .c { font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .tgl .c { font-weight: 700; color: #0f172a; line-height: 1.4; }
     .tgl .s { font-size: 10.5px; color: #94a3b8; margin-top: 1px; }
     .mrow { display: grid; grid-template-columns: 44px 1fr; gap: 8px; font-size: 12.5px; padding: 6px 0; border-top: 1px solid #f1f5f9; line-height: 1.5; }
     .mrow:first-of-type { border-top: 0; padding-top: 0; }
-    .mrow .k { color: #94a3b8; font-weight: 800; }
-    .mrow .v { color: #1f2937; font-weight: 600; }
+    .mrow .k { color: #94a3b8; font-weight: 600; }
+    .mrow .v { color: #1f2937; font-weight: 500; }
     .mfoot { font-size: 10.5px; color: #94a3b8; text-align: center; padding-top: 2px; }
     .pdfhead { display: none; }
     .mdoc.pdf { width: 796px; padding: 20px; background: #f6f8fb; }
     .mdoc.pdf .pdfhead { display: block; grid-column: 1 / -1; }
     /* PDF = PPT 슬라이드(16:9) — 1장 매체 종합 + 상세 */
     .sld { width: 1280px; height: 720px; background: #fff; display: flex; flex-direction: column; overflow: hidden; color: #0f172a; }
-    .sld .sh { background: #0b2a5b; color: #fff; padding: 20px 44px 18px; display: flex; align-items: center; gap: 16px; }
-    .sld .sh .t { font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; }
+    .sld .sh { background: #0b2a5b; color: #fff; padding: 15px 44px 13px; display: flex; align-items: center; gap: 16px; }
+    .sld .sh .t { font-size: 23px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; }
     .sld .sh .tg { margin-left: auto; display: flex; gap: 6px; flex: none; }
-    .sld .sh .tg span { font-size: 14px; font-weight: 800; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; }
-    .sld .ss { margin: 0 44px; padding: 14px 0 10px; border-bottom: 2px solid #0b2a5b; font-size: 20px; font-weight: 800; color: #0b2a5b; letter-spacing: -.5px; line-height: 1.4; }
+    .sld .sh .tg span { font-size: 12.5px; font-weight: 600; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; }
+    .sld .ss { margin: 0 44px; padding: 14px 0 10px; border-bottom: 1px solid #cbd5e1; font-size: 16px; font-weight: 600; color: #0b2a5b; letter-spacing: -.5px; line-height: 1.4; }
     .sld .sb { flex: 1; min-height: 0; padding: 16px 44px 8px; overflow: hidden; position: relative; }
-    .sld .sf { padding: 0 44px 14px; display: flex; gap: 14px; font-size: 12px; color: #94a3b8; font-weight: 700; }
-    .sld .sf .br { color: #0b2a5b; font-weight: 800; } .sld .sf .pg { margin-left: auto; }
+    .sld .sf { padding: 0 44px 14px; display: flex; gap: 14px; font-size: 12px; color: #94a3b8; font-weight: 500; }
+    .sld .sf .br { color: #0b2a5b; font-weight: 700; } .sld .sf .pg { margin-left: auto; }
     .sld .g1 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 26px; height: 100%; font-size: var(--fs, 15px); }
-    .sld .stt { font-size: 1.05em; font-weight: 800; color: #0b2a5b; margin: 0 0 .35em; display: flex; align-items: baseline; gap: 8px; }
-    .sld .stt small { font-size: .78em; color: #94a3b8; font-weight: 700; }
+    .sld .stt { font-size: 1.05em; font-weight: 700; color: #0b2a5b; margin: 0 0 .35em; display: flex; align-items: baseline; gap: 8px; }
+    .sld .stt small { font-size: .78em; color: #94a3b8; font-weight: 500; }
     .sld table.tb { width: 100%; border-collapse: collapse; margin-bottom: .8em; table-layout: fixed; }
     .sld table.tb th, .sld table.tb td { padding: .42em .55em; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; line-height: 1.45; }
     .sld table.tb tr:first-child th, .sld table.tb tr:first-child td { border-top: 2px solid #0f172a; }
-    .sld table.tb th { width: 6.4em; color: #475569; font-weight: 800; font-size: .9em; background: #f8fafc; }
-    .sld table.tb td { font-weight: 600; color: #0f172a; }
+    .sld table.tb th { width: 6.4em; color: #475569; font-weight: 600; font-size: .9em; background: #f8fafc; }
+    .sld table.tb td { font-weight: 400; color: #0f172a; }
     .sld .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .sld .kpi > div { background: #f1f5f9; border-radius: 10px; padding: .55em .7em; }
-    .sld .kpi .l { font-size: .74em; color: #64748b; font-weight: 800; }
-    .sld .kpi .v { font-size: 1.42em; font-weight: 800; color: #0b2a5b; letter-spacing: -.5px; margin-top: 1px; }
-    .sld .kpi .p { font-size: .68em; color: #94a3b8; font-weight: 700; line-height: 1.35; margin-top: 1px; }
+    .sld .kpi .l { font-size: .74em; color: #64748b; font-weight: 600; }
+    .sld .kpi .v { font-size: 1.25em; font-weight: 700; color: #0b2a5b; letter-spacing: -.5px; margin-top: 1px; }
+    .sld .kpi .p { font-size: .68em; color: #94a3b8; font-weight: 500; line-height: 1.35; margin-top: 1px; }
     .sld .ph { display: flex; gap: 8px; height: 300px; margin-bottom: .8em; }
-    .sld .ph div { flex: 1; background: #0f172a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld .ph div { flex: 1; background: #eef0f3; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .sld .ph img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .sld.op { flex-direction: row; }
-    .sld.op .opl { width: 52%; height: 100%; background: #0f172a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld.op .opl { width: 52%; height: 100%; background: #eef0f3; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .sld.op .opl img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sld.op .opl.m { display: grid; gap: 6px; padding: 6px; background: #fff; }
+    .sld.op .opl.m > div { background: #eef0f3; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; }
+    .sld.op .opl.n2 { grid-template-rows: 1fr 1fr; }
+    .sld.op .opl.n3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr; } .sld.op .opl.n3 > div:first-child { grid-column: 1 / -1; }
+    .sld.op .opl.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
     .sld.op .opr { flex: 1; min-width: 0; padding: 40px 42px 18px 38px; display: flex; flex-direction: column; font-size: var(--fs, 14px); }
-    .sld.op .ot { font-size: 1.95em; font-weight: 800; letter-spacing: -.8px; line-height: 1.25; color: #111; }
-    .sld.op .oh { margin: .45em 0 .9em; font-size: .82em; color: #64748b; font-weight: 700; line-height: 1.5; }
-    .sld.op .olead { font-size: 1.08em; font-weight: 800; color: #0b2a5b; line-height: 1.45; border-left: 4px solid #0b2a5b; padding: .1em 0 .1em .7em; margin-bottom: 1em; }
+    .sld.op .ot { font-size: 1.62em; font-weight: 700; letter-spacing: -.8px; line-height: 1.25; color: #111; }
+    .sld.op .oh { margin: .45em 0 .9em; font-size: .82em; color: #64748b; font-weight: 500; line-height: 1.5; }
+    .sld.op .olead { font-size: .98em; font-weight: 600; color: #0b2a5b; line-height: 1.45; border-left: 3px solid #0b2a5b; padding: .1em 0 .1em .7em; margin-bottom: 1em; }
     .sld.op table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .sld.op th, .sld.op td { border-bottom: 1px solid #e2e8f0; padding: .62em .4em; text-align: left; vertical-align: top; line-height: 1.5; font-size: 1em; }
-    .sld.op tr:first-child th, .sld.op tr:first-child td { border-top: 2px solid #0f172a; }
-    .sld.op th { width: 5.4em; font-weight: 700; color: #64748b; font-size: .86em; padding-top: .78em; }
-    .sld.op td { color: #0f172a; font-weight: 600; }
+    .sld.op tr:first-child th, .sld.op tr:first-child td { border-top: 1.5px solid #334155; }
+    .sld.op th { width: 5.4em; font-weight: 500; color: #64748b; font-size: .86em; padding-top: .78em; }
+    .sld.op td { color: #0f172a; font-weight: 400; }
     .sld.op .okpi { margin: 0 0 1em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .sld.op .okpi div { background: #f1f5f9; border-radius: 10px; padding: .6em .8em; }
-    .sld.op .okpi .l { font-size: .74em; color: #64748b; font-weight: 800; } .sld.op .okpi .v { font-size: 1.5em; font-weight: 800; color: #0b2a5b; letter-spacing: -.5px; }
-    .sld.op .ofo { margin-top: auto; padding-top: .8em; font-size: .7em; color: #94a3b8; font-weight: 700; display: flex; } .sld.op .ofo b { color: #0b2a5b; margin-right: 8px; } .sld.op .ofo span:last-child { margin-left: auto; }
+    .sld.op .okpi .l { font-size: .74em; color: #64748b; font-weight: 600; } .sld.op .okpi .v { font-size: 1.28em; font-weight: 700; color: #0b2a5b; letter-spacing: -.5px; }
+    .sld.op .ofo { margin-top: auto; padding-top: .8em; font-size: .7em; color: #94a3b8; font-weight: 500; display: flex; } .sld.op .ofo b { color: #0b2a5b; margin-right: 8px; } .sld.op .ofo span:last-child { margin-left: auto; }
     .sld .phg { display: grid; gap: 12px; height: 100%; }
-    .sld .phg div { background: #0f172a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .sld .phg div { background: #eef0f3; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .sld .phg img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .sld .fitw { transform-origin: 0 0; }
     .ptb { width: 100%; border-collapse: collapse; margin: 0 0 4px; table-layout: fixed; }
-    .ptb caption { caption-side: top; text-align: left; font-size: 12.5px; font-weight: 800; color: #0b2a5b; padding: 10px 0 5px; }
-    .ptb th { font-size: 11px; color: #64748b; font-weight: 800; text-align: left; padding: 6px 8px; background: #f1f5f9; border-top: 2px solid #0f172a; }
-    .ptb td { font-size: 12.5px; padding: 7px 8px; border-bottom: 1px solid #e5e9f0; vertical-align: top; line-height: 1.45; color: #1e293b; font-weight: 600; }
-    .ptb td.pr { font-weight: 800; color: #0b2a5b; white-space: normal; }
-    .ptb td.nt { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .ptb caption { caption-side: top; text-align: left; font-size: 12.5px; font-weight: 700; color: #0b2a5b; padding: 10px 0 5px; }
+    .ptb th { font-size: 11px; color: #64748b; font-weight: 600; text-align: left; padding: 6px 8px; background: #f1f5f9; border-top: 2px solid #0f172a; }
+    .ptb td { font-size: 12.5px; padding: 7px 8px; border-bottom: 1px solid #e5e9f0; vertical-align: top; line-height: 1.45; color: #1e293b; font-weight: 400; }
+    .ptb td.pr { font-weight: 700; color: #0b2a5b; white-space: normal; }
+    .ptb td.nt { font-size: 11.5px; color: #64748b; font-weight: 400; }
     .ptb tr.hl td { background: #fff7ed; }
     .ptb tr.hl td:first-child { border-left: 3px solid #b45309; }
-    .ptb .pk { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: #0b2a5b; border-radius: 4px; padding: 1px 5px; margin-left: 5px; vertical-align: 1px; }
+    .ptb .pk { display: inline-block; font-size: 10px; font-weight: 700; color: #fff; background: #0b2a5b; border-radius: 4px; padding: 1px 5px; margin-left: 5px; vertical-align: 1px; }
     .ptn { font-size: 11px; color: #64748b; margin: 2px 0 4px; line-height: 1.5; }
     .ptx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .ptx > div { border-radius: 10px; padding: 9px 11px; }
-    .ptx .h { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
-    .ptx ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; font-weight: 600; color: #1e293b; }
+    .ptx .h { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .ptx ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; font-weight: 400; color: #1e293b; }
     .ptx .ds { background: #ecfdf5; } .ptx .ds .h { color: #047857; }
     .ptx .cd { background: #fff7ed; } .ptx .cd .h { color: #b45309; }
     .sld .ptw .ptb caption { font-size: 15px; } .sld .ptw .ptb td { font-size: 14px; } .sld .ptw .ptb th { font-size: 12.5px; } .sld .ptw .ptb td.nt { font-size: 12.5px; }
@@ -514,6 +522,16 @@
     .pl3 > div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 12px; line-height: 1.55; color: #475569; }
     .pl3 > div > b { color: #0b2a5b; font-weight: 800; }
     /* 하루 사이클 믹스 */
+    .lcy { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .lcy .lc { border: 1px solid #e2e8f0; border-top: 3px solid; border-radius: 10px; padding: 10px 11px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+    .lcy .st { display: flex; align-items: center; gap: 6px; } .lcy .st span { width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 10.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; } .lcy .st b { font-size: 13.5px; font-weight: 700; }
+    .lcy .ag { font-size: 11.5px; color: #64748b; } .lcy .hd { font-size: 12.5px; color: #1e293b; line-height: 1.5; }
+    .lcy em { display: block; font-style: normal; font-size: 10.5px; color: #94a3b8; margin-bottom: 2px; } .lcy .pr { font-size: 12px; color: #334155; line-height: 1.5; }
+    .lcy .ms .mc { display: inline-block; margin: 0 3px 3px 0; padding: 2px 7px; border-radius: 999px; border: 1px solid #e2e8f0; font-size: 11px; color: #1e293b; cursor: pointer; }
+    .lcy .ms .mc:hover { border-color: #0b2a5b; }
+    @media (max-width: 900px) { .lcy { grid-template-columns: 1fr 1fr; } }
+    .bm { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 3px; } .bm em { width: 100%; font-style: normal; font-size: 10.5px; color: #94a3b8; }
+    .bm span { font-size: 10.5px; font-weight: 500; color: #1e293b; background: #fff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 1px 5px; line-height: 1.4; } .bm span.no { color: #94a3b8; border: 0; background: none; padding: 0; }
     .cyb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
     .cyb > div { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; background: #fff; }
     .cyb .n { font-weight: 800; font-size: 13px; color: #0b2a5b; } .cyb .t { font-size: 11px; color: #64748b; } .cyb .v { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px; } .cyb .l { font-size: 10.5px; color: #64748b; }
@@ -571,12 +589,12 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215l")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215p")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
   var CATC = { "캠퍼스": "#7c3aed", "오피스": "#0369a1", "주거": "#16a34a", "가족": "#d97706", "병원·약국": "#db2777", "뷰티": "#c026d3", "골프": "#a16207", "피트니스": "#dc2626", "도심 핵심": "#0f766e" };
-  var ICO = {"sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
+  var ICO = {"clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "sunset": "<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 0 0-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "baby": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "stethoscope": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "coins": "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" /> <path d=\"m5.1 8-2.9-.8\" /> <path d=\"m6 12-1.9 2\" /> <path d=\"M7.2 2.2 8 5.1\" /> <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "file-chart-column": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 18v-1\" /> <path d=\"M12 18v-6\" /> <path d=\"M16 18v-3\" />", "sigma": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />"};
   function escN(t) { return esc(t).replace(/\(([^)]*)\)/g, '<span class="nw">($1)</span>'); }
   ICO.monitor = '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>';
   ICO.landmark = '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>';
@@ -587,7 +605,7 @@
   function ic(n, c, s) { return '<svg class="ico" width="' + (s || 14) + '" height="' + (s || 14) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || "") + "</svg>"; }
   var CATI = { "캠퍼스": "graduation-cap", "오피스": "building-2", "주거": "house", "가족": "baby", "병원·약국": "stethoscope", "뷰티": "sparkles", "골프": "flag", "피트니스": "dumbbell" };
   var PICO = { p1: "sprout", p2: "briefcase", p3: "users", p4: "sparkles", p5: "sunset" };
-  var TABI = { home: "layout-dashboard", kinds: "layout-grid", plan: "wallet", calc: "calculator", ops: "calendar-days", cases: "history" };
+  var TABI = { cycle: "clock", home: "layout-dashboard", kinds: "layout-grid", plan: "wallet", calc: "calculator", ops: "calendar-days", cases: "history" };
   var HEADI = [["왜 이 타깃", "search"], ["데이터로", "chart-column"], ["효과", "trending-up"], ["브랜드 현황", "coins"], ["페르소나", "users"], ["타깃을 누르면", "mouse-pointer-click"], ["매체 규모", "layout-grid"],
     ["예산 3안", "wallet"], ["추천안", "sparkles"], ["바꾸는 매체", "arrow-left-right"], ["매체 선택", "list-checks"], ["구성", "layers"], ["합계", "sigma"], ["산출 원칙", "calculator"], ["매체 역할", "chart-column"], ["산식", "ruler"],
     ["일정", "calendar-days"], ["KPI", "chart-line"], ["결과 보고", "file-chart-column"], ["송출 기록", "chart-column"]];
@@ -625,7 +643,7 @@
 
   // ---------- 탭 ----------
   var TABS = [{ id: "home", label: "전체 · 제안 개요" }].concat(D.personas.map(function (p) { return { id: p.id, label: p.chip, color: p.color }; }))
-    .concat([{ sep: 1 }, { id: "kinds", label: "매체소개" }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
+    .concat([{ sep: 1 }, { id: "cycle", label: "생애주기 · 하루 사이클" }, { id: "kinds", label: "매체소개" }, { id: "plan", label: "예산안 · 추천안" }, { id: "calc", label: "노출 산출근거" }, { id: "ops", label: "일정 · 결과 보고" }, { id: "cases", label: "집행사례" }]);
   var nav = document.getElementById("nav");
   nav.innerHTML = TABS.map(function (t) {
     if (t.sep) return '<span class="sep"></span>';
@@ -749,14 +767,26 @@
   }
 
   // ---------- 하루 사이클 믹스 ----------
-  function renderCycle(rk) {
-    var panel = document.getElementById("mdlbd");
+  function bandMids(ids, bid) { return ids.filter(function (i) { return MID[i] && (MID[i].tb || []).indexOf(bid) >= 0; }); }
+  function bandNames(ids) {  // 도심 핵심 거점은 한 줄로 묶음
+    var cr = ids.filter(function (i) { return i.indexOf("core_") === 0; }), ot = ids.filter(function (i) { return i.indexOf("core_") !== 0; });
+    return ot.map(function (i) { return MID[i].short; }).concat(cr.length ? ["도심 핵심 " + cr.length + "곳"] : []);
+  }
+  function renderCycle(rk, host) {
+    var panel = host || document.getElementById("mdlbd"), inTab = !!host;
     var C = D.cycle, B = C.bands, BN = {}; B.forEach(function (b) { BN[b.id] = b; });
     rk = rk || "all"; var R = rk === "all" ? C.all : C.reg[rk], H = R.h, T = H.reduce(function (a, v) { return a + v; }, 0);
     var sh = function (hrs) { return (hrs.reduce(function (a, h) { return a + H[h]; }, 0) / T * 100).toFixed(1); };
-    var h = '<div class="sec"><div class="eyebrow">하루 사이클 · 시간대 × 생애주기</div><div class="h2">같은 예산도 \'언제\' 보이느냐가 다릅니다</div>' +
+    var h = inTab ? '<div class="sec"><div class="eyebrow">생애주기</div><div class="h2">연령마다 필요한 상품도, 머무는 공간도 다릅니다</div>' +
+      '<div class="note" style="margin-top:0">사회초년생의 첫 연금부터 은퇴 후 월배당까지 — 생애 단계별로 타깃을 나누고, 그 연령이 실제로 머무는 공간의 매체로 만납니다.</div><div class="lcy">' +
+      D.personas.map(function (p, i) {
+        return '<div class="lc" style="border-top-color:' + p.color + '"><div class="st"><span style="background:' + p.color + '">' + (i + 1) + '</span><b style="color:' + p.color + '">' + esc(p.chip) + "</b></div>" +
+          '<div class="ag">' + esc(p.persona) + '</div><div class="hd">' + esc(p.head) + '</div><div class="pr"><em>연결 상품</em>' + esc(p.product) + '</div><div class="ms"><em>만나는 매체 ' + p.media.length + "종</em>" +
+          p.media.map(function (id) { return '<span class="mc" data-mid="' + id + '">' + esc(MID[id].short) + "</span>"; }).join("") + "</div></div>";
+      }).join("") + "</div></div>" : "";
+    h += '<div class="sec"><div class="eyebrow">하루 사이클 · 시간대 × 생애주기</div><div class="h2">같은 예산도 \'언제\' 보이느냐가 다릅니다</div>' +
       '<div class="note" style="margin-top:0">출근길 · 낮 생활권 · 퇴근길 · 저녁 · 주말 — 타깃이 있는 시간과 장소마다 다른 매체가 이어 받아 <b>하루 18시간 · 주 7일</b> 빈틈을 줄입니다. 버스 유동은 서울 정류장 실측, 매체 시간대는 각 매체 송출 시간 기준입니다.</div>' +
-      '<div class="cyb">' + B.map(function (b) { return '<div><div class="n">' + esc(b.name) + '</div><div class="t">' + esc(b.t) + '</div><div class="v">' + (b.id === "we" ? b.share + "%" : b.share + "%") + '</div><div class="l">' + (b.id === "we" ? "주말 하루 유동 = 평일 대비" : "서울 버스 하루 승하차 중") + "</div></div>"; }).join("") + "</div></div>";
+      '<div class="cyb">' + B.map(function (b) { var ms = bandNames(bandMids(D.media.map(function (m) { return m.id; }), b.id)); return '<div><div class="n">' + esc(b.name) + '</div><div class="t">' + esc(b.t) + '</div><div class="v">' + b.share + '%</div><div class="l">' + (b.id === "we" ? "주말 하루 유동 = 평일 대비" : "서울 버스 하루 승하차 중") + '</div><div class="bm"><em>만나는 매체 ' + ms.length + "</em>" + ms.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div></div>"; }).join("") + "</div></div>";
     // 하루 리듬 차트
     var regs = [["all", "서울 전체"]].concat(Object.keys(C.reg).map(function (k) { return [k, MID[k].name.split(" — ")[0]]; }));
     var w = 640, ht = 200, pl = 30, pr = 8, pt = 22, pb = 24, mx = Math.max.apply(null, H.map(function (v) { return v / T * 100; })), ym = Math.ceil(mx / 2) * 2;
@@ -785,7 +815,7 @@
         }).join("") + "</tr>";
       }).join("") + '</tbody></table></div><div class="cs" style="font-size:10.5px;color:#94a3b8;margin-top:6px">시간대 = 매체 송출 시간(매체 자료) 기준 · 오피스 매체는 평일만 송출 · 병원 · 약국은 진료시간(09~19시) 송출</div></div>';
     panel.innerHTML = h; panel.scrollTop = rk === "all" ? 0 : panel.scrollTop;
-    panel.querySelectorAll("[data-cy]").forEach(function (b) { b.addEventListener("click", function () { var st = panel.scrollTop; renderCycle(b.getAttribute("data-cy")); panel.scrollTop = st; }); });
+    panel.querySelectorAll("[data-cy]").forEach(function (b) { b.addEventListener("click", function () { var st = panel.scrollTop; renderCycle(b.getAttribute("data-cy"), host); panel.scrollTop = st; }); });
     panel.querySelectorAll(".mc[data-mid]").forEach(function (b) { b.addEventListener("click", function () { openDetail(b.getAttribute("data-mid")); }); });
     var tip = document.getElementById("cytip"); if (!tip) { tip = document.createElement("div"); tip.id = "cytip"; document.body.appendChild(tip); }
     var sv = document.getElementById("cysvg"), lx = document.getElementById("cyx"), dt = document.getElementById("cyd");
@@ -806,7 +836,10 @@
   }
   function renderPersona(p) {
     var h = tsel(p.id) + '<div class="sec" style="border-top:4px solid ' + p.color + '"><div class="eyebrow" style="color:' + p.color + '">' + esc(p.persona) + '</div><div class="h2">' + esc(p.head) + '</div><div class="kw">' + p.keywords.map(function (k) { return '<span style="background:' + p.color + '1a;color:' + p.color + '">' + esc(k) + "</span>"; }).join("") + '</div><div class="prod">연결 상품 · <b>' + esc(p.product) + '</b></div><div class="effect" style="margin-top:8px">' + esc(p.effect) + "</div>" +
-      '<div class="pinc"><div class="l">이 타깃이 들어간 예산안 <span>· 누르면 그 안으로 이동</span></div><div class="pcs">' + ["A", "B", "C", "BP", "CP", "D"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return n ? '<button type="button" class="y" data-go="plan" data-hp="' + p.id + '" data-pl="' + k + '" style="border-color:' + p.color + "55;color:" + p.color + '">' + esc(PLAN[k].name.split(" ")[0]) + " <b>" + n + "종</b></button>" : '<span class="n">' + esc(PLAN[k].name.split(" ")[0]) + " —</span>"; }).join("") + '</div><button type="button" class="go" data-go="plan" data-hp="' + p.id + '" data-pl="B" style="background:' + p.color + '">' + esc(p.chip) + " 기준으로 예산안 · 추천안 보기 ›</button></div></div>";
+      (function () { var bp = bestPlan(p), BP_ = PLAN[bp.k];
+        return '<div class="pinc"><div class="l">이 타깃이 들어간 예산안 <span>· 누르면 그 안으로 이동 · ★ = 이 타깃 기준 추천</span></div><div class="pcs">' + ["A", "B", "C", "BP", "CP", "D"].map(function (k) { var n = pcov(PLAN[k])[p.id]; return n ? '<button type="button" class="y" data-go="plan" data-hp="' + p.id + '" data-pl="' + k + '" style="border-color:' + p.color + "55;color:" + p.color + (k === bp.k ? ";background:" + p.color + "14;box-shadow:inset 0 0 0 1.5px " + p.color : "") + '">' + (k === bp.k ? "★ " : "") + esc(PLAN[k].name.split(" ")[0]) + " <b>" + n + "종</b></button>" : '<span class="n">' + esc(PLAN[k].name.split(" ")[0]) + " —</span>"; }).join("") +
+          '</div><button type="button" class="go" data-go="plan" data-hp="' + p.id + '" data-pl="' + bp.k + '" style="background:' + p.color + '">' + esc(p.chip) + " 추천 — " + esc(BP_.name.replace(" (추천)", "")) + " 보기 ›</button>" +
+          '<div class="pwhy">이 타깃 매체 월 노출 <b>' + Math.round(bp.imps / 1e4).toLocaleString() + "만 회</b>" + (bp.imps < bp.max ? " (최대 " + Math.round(bp.max / 1e4).toLocaleString() + "만 회의 " + Math.round(bp.imps / bp.max * 100) + "%)" : "") + " · 이 타깃 노출이 가장 많은 수준인 안 중 예산이 가장 낮은 안 · 안 전체 " + man(BP_.cost) + " (VAT 별도)</div></div>"; })() + "</div>";
     paint(layersOf(p.media));
     h += '<div class="sec"><div class="h3">왜 이 매체인가 — 이 타깃이 실제로 머무는 곳</div><div class="note" style="margin:0 0 6px">매체별 이용자 자료로 고른 매체입니다. 타깃 선정 근거(공개 통계)는 아래와 <b>예산안 · 추천안</b> 탭에 있습니다.</div><div class="fitt">' +
       p.media.map(function (mid) { var m = MID[mid]; return '<div class="fitr" data-mid="' + mid + '" role="button" tabindex="0">' + dotHTML(mid, "dt") + '<span class="fn">' + esc(m.name.split(" (")[0]) + '</span><span class="fe">' + esc(m.fit) + '</span><span class="fd">' + esc(m.dwell) + "</span></div>"; }).join("") +
@@ -829,6 +862,15 @@
   function coverOf(ids) { var c = {}; D.personas.forEach(function (p) { c[p.id] = ids.filter(function (i) { return p.media.indexOf(i) >= 0; }).length; }); return c; }
   function sumOf(ids) { var cost = 0, ci = 0, imps = 0, na = 0; ids.forEach(function (i) { var k = D.pkgs[i]; cost += k.cost; if (k.imps) { imps += k.imps; ci += k.cost; } else na++; }); return { cost: cost, ci: ci, imps: imps, na: na }; }
   var SIM = PLAN.B.items.map(function (x) { return x.id; });
+  function bestPlan(p) {  // 타깃 매체 월 노출이 최대치의 90% 이상인 안 중 예산이 가장 낮은 안
+    var rows = ["A", "B", "C", "BP", "CP", "D"].filter(function (k) { return PLAN[k]; }).map(function (k) {
+      var P = PLAN[k]; return { k: k, cost: P.cost, imps: P.items.filter(function (i) { return p.media.indexOf(i.id) >= 0; }).reduce(function (a, i) { return a + (i.imps || 0); }, 0) };
+    }).filter(function (r) { return r.imps > 0; });
+    if (!rows.length) return { k: "B", imps: 0, max: 0 };
+    var mx = Math.max.apply(null, rows.map(function (r) { return r.imps; }));
+    var b = rows.filter(function (r) { return r.imps >= mx * 0.9; }).sort(function (a, c) { return a.cost - c.cost; })[0];
+    b.max = mx; return b;
+  }
   function pcov(x) { return coverOf(x.items.map(function (i) { return i.id; })); }
   function pico(p, on, sz) { return '<span class="pi" title="' + esc(p.chip) + (on ? "" : " (미포함)") + '" style="background:' + (on ? p.color : "#e2e8f0") + (sz ? ";width:" + sz + "px;height:" + sz + "px" : "") + '">' + ic(PICO[p.id], on ? "#fff" : "#94a3b8", sz ? Math.round(sz * 0.6) : 10) + "</span>"; }
   function tdots(x) { var c = pcov(x); return '<div class="pd">' + D.personas.map(function (p) { return pico(p, !!c[p.id]); }).join("") + '<em>타깃 ' + D.personas.filter(function (p) { return c[p.id]; }).length + "/" + D.personas.length + "</em></div>"; }
@@ -846,15 +888,15 @@
   function hpBadge(x) { var hp = cur.hp && PID[cur.hp]; if (!hp) return ""; var n = pcov(x)[hp.id]; return '<span class="hpc" style="background:' + (n ? hp.color + "1a" : "#f1f5f9") + ";color:" + (n ? hp.color : "#94a3b8") + '">' + esc(hp.chip) + " " + (n ? n + "종" : "미포함") + "</span>"; }
   function pwCls(x) { var hp = cur.hp && PID[cur.hp]; return hp && !pcov(x)[hp.id] ? "pw dim" : "pw"; }
   function renderPlan() {
-    var sim = cur.plan === "S", P = sim ? null : PLAN[cur.plan], HP = cur.hp && PID[cur.hp];
+    var sim = cur.plan === "S", P = sim ? null : PLAN[cur.plan], HP = cur.hp && PID[cur.hp], RK = HP ? bestPlan(HP).k : "B";
     var h = (HP ? '<div class="hpb" style="border-color:' + HP.color + "66;background:" + HP.color + '0d">' + pico(HP, true, 20) + "<span><b style=\"color:" + HP.color + '">' + esc(HP.chip) + "</b> 기준으로 보는 중 — 이 타깃 매체가 들어간 안과 매체를 표시했습니다</span>" + '<button type="button" id="hpx">전체 보기</button></div>' : "") + '<div class="sec"><div class="h3"><span class="stp">1</span>예산 3안 — 요청 예산대 · 1개월 · 매체 정가 · VAT 별도</div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["A", "B", "C"].map(function (k) {
-      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
+      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name.replace(" (추천)", "")) + (k === RK ? '<span class="rk">' + (HP ? "★ " + esc(HP.chip) + " 추천" : "추천") + "</span>" : "") + '</div><div class="pc' + (k === RK ? " rec" : "") + '">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + "</div></div>" +
       '<div class="sec"><div class="h3"><span class="stp">2</span>추천안 — 같은 예산대, 더 많은 노출 <span style="font-size:11px;color:#94a3b8;font-weight:700">· VAT 별도</span></div><div class="plans" style="grid-template-columns:repeat(2,1fr)">' + ["BP", "CP"].map(function (k) {
-      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
+      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name.replace(" (추천)", "")) + (k === RK ? '<span class="rk">' + (HP ? "★ " + esc(HP.chip) + " 추천" : "추천") + "</span>" : "") + '</div><div class="pc' + (k === RK ? " rec" : "") + '">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
       '<div class="sec"><div class="h3"><span class="stp">3</span>역제안 — 생활권 + 도심 핵심 매체 <span style="font-size:11px;color:#94a3b8;font-weight:700">· VAT 별도</span></div><div class="plans" style="grid-template-columns:1fr">' + ["D"].map(function (k) {
-      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name) + '</div><div class="pc">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
+      var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name.replace(" (추천)", "")) + (k === RK ? '<span class="rk">' + (HP ? "★ " + esc(HP.chip) + " 추천" : "추천") + "</span>" : "") + '</div><div class="pc' + (k === RK ? " rec" : "") + '">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
     }).join("") + '</div><div class="note" style="margin-top:6px">B안에 타깃 연령이 많은 도심 7개 거점(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대표 전광판을 더한 구성입니다. 거점별 지하철 매체는 지도에서 켜고 끄며 추가 검토할 수 있습니다. 전광판 · 지하철은 유동 인구 기반 매체라 월 노출 · CPM 합계에서는 제외했습니다.</div></div>' +
       '<div class="sec"><div class="h3"><span class="stp">4</span>직접 구성 — 매체를 골라 계산</div><div class="plans" style="grid-template-columns:1fr"><button type="button" data-plan="S" aria-pressed="' + sim + '"><div class="pn">직접 구성 · 시뮬레이션</div><div class="ps">매체를 체크하면 광고비 · 월 노출 · CPM · 타깃 커버가 바로 계산됩니다 (기본값 = B안)</div></button></div></div>' +
       '<div class="cksep"><span>' + esc(sim ? "직접 구성" : P.name.replace(" (추천)", "")) + "</span> 확인하기 — 구성 → 합계 · CPM → 하루 사이클 → 타깃 커버</div>" +
@@ -881,9 +923,9 @@
         '<tr class="sum"><td>합계 (' + P.items.length + '개 매체)</td><td></td><td class="r">' + won(P.cost / 1e4) + '만</td><td class="r">' + cnt(P.imps) + "회</td></tr></tbody></table></div>";
     }
     if (!sim) h += '<div class="sec" id="simtot">' + totBlock(S, ids, cov) + "</div>";
-    var CB = D.cycle.bands; h += '<div class="sec"><div class="h3">하루 사이클 — 이 구성이 보이는 시간대 <span style="font-size:11px;color:#94a3b8;font-weight:700">· ' + esc(sim ? "직접 구성" : P.name) + '</span></div><div class="cybs">' + CB.map(function (b) { var n = ids.filter(function (id) { return MID[id] && MID[id].tb && MID[id].tb.indexOf(b.id) >= 0; }).length; return '<div class="' + (n ? "" : "z") + '"><b>' + esc(b.name) + "</b>" + esc(b.t) + "<br><i>" + n + "종</i></div>"; }).join("") + '</div><div class="cyo"><div class="tx">시간대별 유동(서울 버스 승하차 실측)과 타깃 × 시간대 매체 표 — 같은 예산도 \'언제\' 보이느냐가 다릅니다.</div><button type="button" id="cyopen">하루 사이클 보기</button></div></div>';
+    var CB = D.cycle.bands; h += '<div class="sec"><div class="h3">하루 사이클 — 이 구성이 보이는 시간대 <span style="font-size:11px;color:#94a3b8;font-weight:700">· ' + esc(sim ? "직접 구성" : P.name) + '</span></div><div class="cybs">' + CB.map(function (b) { var n = ids.filter(function (id) { return MID[id] && MID[id].tb && MID[id].tb.indexOf(b.id) >= 0; }).length; var ms = bandNames(bandMids(ids, b.id)); return '<div class="' + (ms.length ? "" : "z") + '"><b>' + esc(b.name) + "</b>" + esc(b.t) + '<div class="bm">' + (ms.length ? ms.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") : "<span class=\"no\">없음</span>") + "</div></div>"; }).join("") + '</div><div class="cyo"><div class="tx">시간대별 유동(서울 버스 승하차 실측)과 타깃 × 시간대 매체 표 — 같은 예산도 \'언제\' 보이느냐가 다릅니다.</div><button type="button" id="cyopen">생애주기 · 하루 사이클 탭 보기</button></div></div>';
     h += tmatrix();
-    panel.innerHTML = h; hookCards(); hookGo(); document.getElementById("cyopen").addEventListener("click", openCycle);
+    panel.innerHTML = h; hookCards(); hookGo(); document.getElementById("cyopen").addEventListener("click", function () { setTab("cycle"); });
     var hx = document.getElementById("hpx"); if (hx) hx.addEventListener("click", function () { cur.hp = null; renderPlan(); });
     panel.querySelectorAll("[data-plan]").forEach(function (b) { b.addEventListener("click", function () { cur.plan = b.getAttribute("data-plan"); renderPlan(); }); });
     panel.querySelectorAll("[data-pd]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); openPlan(b.getAttribute("data-pd")); }); });
@@ -1179,8 +1221,8 @@
       return '<div class="tr"><div class="k">' + pico(p, ms.length > 0, 18) + '<span style="color:' + (ms.length ? p.color : "#94a3b8") + '">' + esc(p.chip) + '</span></div><div class="ms">' + (ms.length ? ms.map(function (i) { return "<span>" + esc(MID[i].short) + "</span>"; }).join("") : '<span style="background:none;color:#94a3b8;padding:2px 0">이 안에는 해당 타깃 매체 없음</span>') + "</div></div>";
     }).join("") + "</div>";
     h += '<div class="bx"><div class="h">하루 사이클 — 언제 만나는가</div><div class="bands">' + B.map(function (b) {
-      var n = ids.filter(function (i) { return (MID[i].tb || []).indexOf(b.id) >= 0; }).length;
-      return '<div class="' + (n ? "on" : "") + '"><b>' + esc(b.name) + "</b>" + esc(b.t) + '<div style="margin-top:3px;font-weight:800">' + (n ? "매체 " + n + "종" : "없음") + "</div></div>";
+      var ms = bandNames(bandMids(ids, b.id));
+      return '<div class="' + (ms.length ? "on" : "") + '"><b>' + esc(b.name) + "</b>" + esc(b.t) + '<div class="bm">' + (ms.length ? ms.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") : "<span class=\"no\">없음</span>") + "</div></div>";
     }).join("") + '</div><div class="sm" style="margin-top:6px;color:#94a3b8">시간대 = 매체 송출 시간(매체 자료) 기준</div></div>';
     if (P.alt) { var B0 = PLAN[P.base]; h += '<div class="bx"><div class="h">' + esc(B0.name.replace(" (추천)", "")) + ' 대비 바꾸는 매체</div><div class="ms" style="font-size:12px">' + P.out.map(function (i) { return '<div style="padding:2px 0"><b style="color:#dc2626">−</b> ' + esc(MID[i].name) + "</div>"; }).join("") + P.add.map(function (i) { return '<div style="padding:2px 0"><b style="color:#16a34a">+</b> ' + esc(MID[i].name) + "</div>"; }).join("") + '<div style="margin-top:4px;font-weight:800;color:#0b2a5b">월 노출 +' + P.dimps + "%</div></div></div>"; }
     h += '<div class="bx"><div class="h">매체 구성 (' + P.items.length + '개) <span style="font-size:11px;color:#94a3b8;font-weight:700">· 매체를 누르면 상세</span></div><table class="t ptm"><thead><tr><th style="width:84px"></th><th>매체 · 구성</th><th class="r">광고비</th><th class="r">월 노출</th></tr></thead><tbody>' +
@@ -1259,18 +1301,18 @@
   }
   function screenSlides(sid) {
     var x = SCR[sid], R = MID[x.region] || {}, ph = x.photos || [];
-    var N = ph.length > 1 ? 3 : 2, pg = 1, h = "";
+    var N = 2, pg = 1, h = "";
     var tr = function (a, b) { return b ? "<tr><th>" + esc(a) + "</th><td>" + b + "</td></tr>" : ""; };
     var tags = '<div class="tg"><span>도심 핵심</span><span>' + esc(x.kind) + "</span>" + (R.name ? "<span>" + esc(R.name.split(" — ")[0]) + "</span>" : "") + "</div>";
     var head = function (t, sub) { return '<div class="sh"><div class="t">' + esc(t) + "</div>" + tags + '</div><div class="ss">' + esc(sub) + "</div>"; };
     var foot = function (n) { return '<div class="sf"><span class="br">광고플레이(주)</span><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>유동 · 승하차는 공공 통계 · 금액은 1개월 정가 (VAT 별도)</span><span class="pg">' + n + " / " + N + "</span></div>"; };
     var kp = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : ""], ["지하철 월 승하차", x.subway ? cnt(x.subway.v) + "명" : ""], [x.bus ? "버스 정류장 일 승하차" : "차량 교통량 (일)", x.bus ? won(x.bus.v) + "명" : x.traffic ? won(x.traffic.v) + "대" : ""]].filter(function (k) { return k[1]; });
-    h += '<div class="sld op"><div class="opl">' + (ph[0] ? '<img src="' + ph[0] + '" alt="">' : "") + '</div><div class="opr"><div class="ot">' + esc(x.name) + '</div><div class="oh">' + (x.hash || []).map(esc).join(" ") + "</div><table>" +
+    h += '<div class="sld op">' + opPh(ph) + '<div class="opr"><div class="ot">' + esc(x.name) + '</div><div class="oh">' + (x.hash || []).map(esc).join(" ") + "</div><table>" +
       tr("위치", esc(x.addr || "")) + tr("매체 규격", esc([x.size, x.orient].filter(Boolean).join(" · "))) + tr("해상도 (px)", esc(x.res || "")) + tr("광고비 (VAT 별도)", (x.price || []).map(esc).join("<br>")) + tr("운영시간", esc(x.hours || "")) +
       tr("비고", [x.flow ? "유동 " + x.flow.basis + " " + won(x.flow.v) + "명" + (x.flow.yoy ? " (" + x.flow.yoy + ")" : "") : "", (x.mix || []).join(" · "), x.fin && x.fin.length ? "금융권 집행 — " + x.fin.join(" · ") : ""].filter(Boolean).map(esc).join("<br>")) + "</table>" +
       (kp.length ? '<div class="okpi">' + kp.map(function (k) { return '<div><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + "</div></div>"; }).join("") + "</div>" : "") +
       '<div class="ofo"><b>광고플레이(주)</b><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>' + (pg++) + " / " + N + "</span></div></div></div>";
-    if (ph.length > 1) h += '<div class="sld">' + head(x.name + " 현장 사진", x.addr || "") + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + Math.min(ph.length, 3) + ',1fr)">' + ph.slice(0, 3).map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++) + "</div>";
+    if (false) h += '<div class="sld">' + head(x.name + " 현장 사진", x.addr || "") + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + Math.min(ph.length, 3) + ',1fr)">' + ph.slice(0, 3).map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++) + "</div>";
     h += '<div class="sld" data-ssec="1">' + head("유입 데이터 · 타깃 관련성", x.name + " — 누가 지나가나, 주변 지하철 · 버스 승하차와 금융권 집행 사례") + '<div class="sb"><div class="fitw"><div class="mdoc gN" style="grid-template-columns:1fr 1fr 1fr"></div></div></div>' + foot(pg++) + "</div>";
     return h;
   }
@@ -1293,8 +1335,13 @@
     if (!m.pt) return m.price.map(esc).join("<br>");
     var rows = []; m.pt.g.forEach(function (g) { g.rows.forEach(function (r) { rows.push(r); }); });
     var hl = rows.filter(function (r) { return r[3]; }), rest = rows.filter(function (r) { return !r[3]; }), show = hl.concat(rest).slice(0, 3);
-    return '<div style="display:grid;grid-template-columns:1fr auto;gap:.15em .8em">' + show.map(function (r) { return '<span' + (r[3] ? ' style="font-weight:800"' : "") + ">" + esc(r[0]) + '</span><span style="font-weight:800;text-align:right">' + esc(r[1]) + "</span>"; }).join("") + "</div>" +
-      (rows.length > show.length ? '<div style="font-size:.85em;color:#b45309;font-weight:800;margin-top:.2em">외 ' + (rows.length - show.length) + "개 구성 · 할인 · 집행 조건 → 2p 가격표</div>" : ptBig(m) ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">할인 · 집행 조건 → 2p 가격표</div>' : (m.pt.g[0].n ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">' + esc(m.pt.g[0].n) + "</div>" : ""));
+    return '<div style="display:grid;grid-template-columns:1fr auto;gap:.15em .8em">' + show.map(function (r) { return '<span' + (r[3] ? ' style="font-weight:600"' : "") + ">" + esc(r[0]) + '</span><span style="font-weight:600;text-align:right">' + esc(r[1]) + "</span>"; }).join("") + "</div>" +
+      (rows.length > show.length ? '<div style="font-size:.85em;color:#b45309;font-weight:500;margin-top:.2em">외 ' + (rows.length - show.length) + "개 구성 · 할인 · 집행 조건 → 2p 가격표</div>" : ptBig(m) ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">할인 · 집행 조건 → 2p 가격표</div>' : (m.pt.g[0].n ? '<div style="font-size:.85em;color:#64748b;margin-top:.2em">' + esc(m.pt.g[0].n) + "</div>" : ""));
+  }
+  function opPh(a) {  // 1장 1매 · 2장 위아래 · 3장 위 1 + 아래 2 · 4장 2×2 (사진은 자르지 않음)
+    a = (a || []).filter(Boolean).slice(0, 4);
+    if (a.length < 2) return '<div class="opl">' + (a[0] ? '<img src="' + a[0] + '" alt="">' : "") + "</div>";
+    return '<div class="opl m n' + a.length + '">' + a.map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div>";
   }
   function slidesHTML(mid) {
     var m = MID[mid], k = D.pkgs[mid], o = m.ops || {}, B = BT[basisType(k.calc)];
@@ -1306,11 +1353,11 @@
     var tr = function (a, b) { return b ? "<tr><th>" + esc(a) + "</th><td>" + b + "</td></tr>" : ""; };
     var imgs = ["assets/samsung/" + mid + ".jpg"].concat(PH2[mid] ? ["assets/samsung/" + mid + "_2.jpg"] : []);
     var ps = D.personas.filter(function (p) { return p.media.indexOf(mid) >= 0; });
-    var N = (imgs.length > 1 ? 3 : 2) + (ptBig(m) ? 1 : 0), h = "", pg = 1;
+    var N = 2 + (ptBig(m) ? 1 : 0), h = "", pg = 1;
     var hash = ["#" + m.cat, "#" + (m.role === "도달" ? "도달형" : "체류형"), "#" + m.dwell.replace(/\s/g, "")].concat(ps.map(function (p) { return "#" + p.chip.replace(/\s/g, ""); })).concat(m.pkgonly ? ["#패키지집행only"] : []);
     // 1장 — 한장제안서 (왼쪽 현장 사진 · 오른쪽 매체명 · 해시태그 · 정보표)
-    h += '<div class="sld op"><div class="opl"><img src="' + imgs[0] + '" alt=""></div><div class="opr">' +
-      (m.pkgonly ? '<div style="margin-bottom:.5em"><span style="display:inline-block;background:#b45309;color:#fff;font-weight:800;font-size:.8em;border-radius:5px;padding:.2em .6em">패키지 집행 only · 설치처 개별 선택 불가</span></div>' : "") +
+    h += '<div class="sld op">' + opPh(imgs) + '<div class="opr">' +
+      (m.pkgonly ? '<div style="margin-bottom:.5em"><span style="display:inline-block;background:#b45309;color:#fff;font-weight:600;font-size:.76em;border-radius:5px;padding:.2em .6em">패키지 집행 only · 설치처 개별 선택 불가</span></div>' : "") +
       '<div class="ot">' + esc(m.name) + '</div><div class="oh">' + hash.map(esc).join(" ") + "</div>" + '<div class="olead">' + esc(m.why) + "</div>" +
       '<div class="okpi"><div><div class="l">' + (m.pkgonly ? "패키지 (월 · VAT 별도)" : "기본 구성 (월 · VAT 별도)") + '</div><div class="v">' + won(k.cost / 1e4) + '만원</div></div><div><div class="l">월 노출</div><div class="v">' + (k.imps ? cnt(k.imps) + "회" : '<span style="font-size:.6em;color:#64748b">유동 인구 기반</span>') + '</div></div><div><div class="l">CPM</div><div class="v">' + (cpm ? won(cpm) + "원" : '<span style="font-size:.6em;color:#64748b">산정 제외</span>') + "</div></div></div>" +
       "<table>" + tr("위치 · 규모", esc(m.scale)) + tr("광고비", pt1(m)) + tr("규격 · 송출", esc(m.spec)) + tr("집행 조건", esc(o.buy)) + tr("혜택", esc(m.benefit)) + "</table>" +
@@ -1329,7 +1376,7 @@
         "</div></div></div>" + foot(pg++, N) + "</div>";
     }
     // 현장 사진 (사진이 2장 이상일 때)
-    if (imgs.length > 1) h += '<div class="sld">' + head(m.name + " 현장 사진", m.scale) + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' + imgs.map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++, N) + "</div>";
+    if (false) h += '<div class="sld">' + head(m.name + " 현장 사진", m.scale) + '<div class="sb"><div class="phg" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' + imgs.map(function (u) { return '<div><img src="' + u + '" alt=""></div>'; }).join("") + "</div></div>" + foot(pg++, N) + "</div>";
     h += '<div class="sld" data-sec="5+3+6,2,4">' + head("타깃 관련성 · 노출 근거", m.name + " — 누가 보는가, 월 노출과 CPM은 어떻게 계산했나") + '<div class="sb"><div class="fitw"><div class="mdoc gN" style="grid-template-columns:1fr 1.1fr 1fr"></div></div></div>' + foot(pg++, N) + "</div>";
     return h;
   }
@@ -1359,8 +1406,8 @@
         var ms = ids.filter(function (i) { return p.media.indexOf(i) >= 0; });
         return '<div class="plt"><div class="k" style="color:' + (ms.length ? p.color : "#94a3b8") + '">' + esc(p.chip) + '</div><div class="ms">' + (ms.length ? ms.map(function (i) { return "<span>" + esc(MID[i].short) + "</span>"; }).join("") : '<span style="background:none;color:#94a3b8;padding:3px 0">이 안에는 해당 타깃 매체 없음</span>') + "</div></div>";
       }).join("") + '</div><div><div class="plh">하루 사이클 — 언제 만나는가</div><div class="plb">' + B.map(function (b) {
-        var n = ids.filter(function (i) { return (MID[i].tb || []).indexOf(b.id) >= 0; }).length;
-        return '<div class="' + (n ? "on" : "") + '"><b>' + esc(b.name) + "</b><span>" + esc(b.t) + '</span><span class="n">' + (n ? "매체 " + n + "종" : "없음") + "</span></div>";
+        var ms = bandNames(bandMids(ids, b.id));
+        return '<div class="' + (ms.length ? "on" : "") + '"><b>' + esc(b.name) + "</b><span>" + esc(b.t) + '</span><span class="n">' + (ms.length ? ms.join(" · ") : "없음") + "</span></div>";
       }).join("") + '</div><div style="font-size:12.5px;color:#94a3b8;margin-top:6px">시간대 = 매체 송출 시간(매체 자료) 기준</div></div></div>' +
       "</div></div></div>" + foot(pg++) + "</div>";
     // 2장~ — 매체 구성표 (대표 사진)
@@ -1421,10 +1468,10 @@
     nav.querySelectorAll("button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === id)); });
     var btn = nav.querySelector('[data-tab="' + id + '"]'); if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
     panel.scrollTop = 0;
-    var noMap = id === "kinds" || id === "calc" || id === "ops" || id === "cases", wasNo = document.getElementById("wrap").classList.contains("nomap");
+    var noMap = id === "cycle" || id === "kinds" || id === "calc" || id === "ops" || id === "cases", wasNo = document.getElementById("wrap").classList.contains("nomap");
     document.getElementById("wrap").classList.toggle("nomap", noMap);
     if (wasNo && !noMap && map) setTimeout(function () { try { if (map.autoResize) map.autoResize(); else naver.maps.Event.trigger(map, "resize"); } catch (e) {} if (ov) ov.draw(); }, 0);
-    if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps();
+    if (id === "home") renderHome(); else if (id === "kinds") renderKinds(); else if (PID[id]) renderPersona(PID[id]); else if (id === "plan") renderPlan(); else if (id === "calc") renderCalc(); else if (id === "cases") renderCases(); else if (id === "ops") renderOps(); else if (id === "cycle") renderCycle("all", panel);
     decorateHeads(PID[id] ? PID[id].color : "#0b2a5b");
     if (iw) iw.close();
     applyView();
