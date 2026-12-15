@@ -524,6 +524,8 @@
     .pl3 > div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 12px; line-height: 1.55; color: #475569; }
     .pl3 > div > b { color: #0b2a5b; font-weight: 700; }
     /* 하루 사이클 믹스 */
+    .dpt { display: grid; gap: 6px; margin: 8px 0 0; } .dpt > div { background: #f4f7fb; border: 1px solid #dbe3ee; border-radius: 8px; padding: 8px 11px; font-size: 12.5px; color: #334155; line-height: 1.5; } .dpt b { display: block; color: #0b2a5b; font-weight: 600; margin-bottom: 1px; } .dpt .n { display: inline-block; min-width: 16px; color: #94a3b8; font-weight: 500; }
+    .pv .dpt { grid-template-columns: repeat(3, 1fr); } .sld .dpt { grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; } .sld .dpt > div { font-size: 13px; padding: 10px 13px; }
     .brg { display: flex; align-items: center; gap: 14px; } .brg .tx { flex: 1; font-size: 13px; color: #475569; line-height: 1.55; } .brg .tx b { color: #0b2a5b; font-weight: 700; }
     .brg button { flex: none; border: 0; background: #0b2a5b; color: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
     .brg.top { background: #f4f7fb; border: 1px solid #dbe3ee; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; } .brg.top .tx { font-size: 12.5px; color: #334155; }
@@ -596,7 +598,7 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215p")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215q")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
@@ -914,7 +916,7 @@
     }).join("") + '</div><div class="note" style="margin-top:6px">CPM이 낮은 도달형(엘리베이터·키오스크)을 늘리고, 타깃 5개는 모두 유지한 구성입니다.</div></div>' +
       '<div class="sec"><div class="h3"><span class="stp">3</span>역제안 — 생활권 + 도심 핵심 매체 <span style="font-size:11px;color:#94a3b8;font-weight:500">· VAT 별도</span></div><div class="plans" style="grid-template-columns:1fr">' + ["D"].map(function (k) {
       var x = PLAN[k]; return '<div class="' + pwCls(x) + '"><button type="button" data-plan="' + k + '" aria-pressed="' + (k === cur.plan) + '"><div class="pn">' + esc(x.name.replace(" (추천)", "")) + (k === RK ? '<span class="rk">' + (HP ? "★ " + esc(HP.chip) + " 추천" : "추천") + "</span>" : "") + '</div><div class="pc' + (k === RK ? " rec" : "") + '">' + man(x.cost) + '</div><div class="ps">' + esc(x.tag) + "</div>" + tdots(x) + hpBadge(x) + '</button><button type="button" class="pdx" data-pd="' + k + '" aria-label="' + esc(x.name) + ' 상세보기">상세보기</button></div>';
-    }).join("") + '</div><div class="note" style="margin-top:6px">B안에 타깃 연령이 많은 도심 7개 거점(여의도 · 광화문 · 명동 · 강남역 · 삼성역 · 홍대입구 · 판교역)의 대표 전광판을 더한 구성입니다. 거점별 지하철 매체는 지도에서 켜고 끄며 추가 검토할 수 있습니다. 전광판 · 지하철은 유동 인구 기반 매체라 월 노출 · CPM 합계에서는 제외했습니다.</div></div>' +
+    }).join("") + '</div>' + dptHTML(PLAN.D) + '<div class="note" style="margin-top:6px">도심 7곳 = 여의도 · 광화문 · 명동 · 강남(4대 거점 패키지) + 테헤란로 · 홍대입구 · 판교역 대표 전광판. 거점별 지하철 매체는 지도에서 켜고 끄며 추가 검토할 수 있고, 전광판 · 지하철은 유동 인구 기반이라 월 노출 · CPM 합계에서 제외했습니다.</div></div>' +
       '<div class="sec"><div class="h3"><span class="stp">4</span>직접 구성 — 매체를 골라 계산</div><div class="plans" style="grid-template-columns:1fr"><button type="button" data-plan="S" aria-pressed="' + sim + '"><div class="pn">직접 구성 · 시뮬레이션</div><div class="ps">매체를 체크하면 광고비 · 월 노출 · CPM · 타깃 커버가 바로 계산됩니다 (기본값 = B안)</div></button></div></div>' +
       '<div class="cksep"><span>' + esc(sim ? "직접 구성" : P.name.replace(" (추천)", "")) + "</span> 확인하기 — 구성 → 합계 · CPM → 하루 사이클 → 타깃 커버</div>" +
       '<div class="sec"><div class="note" style="margin-top:0">' + (sim ? "매체를 켜고 끄면 광고비·월 노출·CPM·타깃 커버리지가 바로 계산됩니다. (기본값 = B안)" : "<b>" + esc(P.name) + "</b> — " + esc(P.desc) + covLine(P)) + "</div></div>";
@@ -1203,7 +1205,7 @@
     if (m.layer === "gym") dist = '<div class="lbl" style="margin-top:0">센터 수 상위 10개 시·군·구</div>' + hbars(D.gym.slice().sort(function (a, b) { return b[3] - a[3]; }).slice(0, 10).map(function (r) { return [r[2], r[3]]; }), (colOf(mid) || CATC[m.cat]), "곳");
     else if (m.layer === "htv") dist = '<div class="lbl" style="margin-top:0">시·도별 설치 대수</div>' + hbars(D.htv.slice().sort(function (a, b) { return b[3] - a[3]; }).map(function (r) { return [r[2], r[3]]; }), (colOf(mid) || CATC[m.cat]), "대");
     else { var rp = regionPairs(m.scale); if (rp.length >= 2) dist = '<div class="lbl" style="margin-top:0">지역별 (매체 자료)</div>' + hbars(rp.map(function (r) { return [r[0], r[1]]; }), (colOf(mid) || CATC[m.cat]), rp[0][2] || (/\d기/.test(m.scale) ? "기" : "")); }
-    var ptsN = m.layer === "bus" ? "7개 거점 · 추천 노선 21개" : m.layer === "gym" ? GYMN + "센터 · " + D.gym.length + "개 시·군·구" : m.layer === "htv" ? "17개 시·도 2,365대" : m.layer ? cnt(D.layers[m.layer].length) + "곳 (주소 기준)" : null;
+    var ptsN = m.layer === "bus" ? Object.keys(D.bus).length + "개 거점 · 추천 노선 " + Object.keys(D.bus).reduce(function (s, k) { return s + D.bus[k].length; }, 0) + "개" : m.layer === "gym" ? GYMN + "센터 · " + D.gym.length + "개 시·군·구" : m.layer === "htv" ? "17개 시·도 2,365대" : m.layer ? cnt(D.layers[m.layer].length) + "곳 (주소 기준)" : null;
     h += '<div class="msec">' + mt("map-pin", "설치 분포", ptsN ? "지도 표시 " + ptsN : "지도 미표시 (매체소개 내용 참고)") + '<div style="font-size:12.5px;color:#334155;line-height:1.6;margin-bottom:6px">' + esc(m.scale) + "</div>" + dist +
       (ptsN ? "" : '<div class="mnote">매체가 설치처 목록을 공개하지 않는 패키지 상품이라 지도에 표시하지 않았습니다 (전국 매장 송출 · 빌딩 지정 불가).</div>') + "</div>";
     // 운영·비용
@@ -1229,10 +1231,11 @@
   }
   function closeDetail() { mdl.classList.remove("open", "cyw"); document.getElementById("mdlmap").style.display = ""; mdl.setAttribute("aria-hidden", "true"); curPlan = null; document.getElementById("mdlpdf").style.display = ""; }
   var curPlan = null;
+  function dptHTML(P) { return P.pts && P.pts.length ? '<div class="dpt">' + P.pts.map(function (t, i) { return "<div><b>" + (i + 1) + ". " + esc(t[0]) + "</b>" + esc(t[1]) + "</div>"; }).join("") + "</div>" : ""; }
   function planHTML(k) {
     var P = PLAN[k], ids = P.items.map(function (x) { return x.id; }), S = sumOf(ids), c = coverOf(ids), vat = Math.round(S.cost / 10), B = D.cycle.bands;
     var h = '<div class="pv"><div class="kpi"><div><div class="l">월 광고비 (VAT 별도)</div><div class="v">' + man(S.cost) + '</div></div><div><div class="l">집행 총액 (VAT 포함)</div><div class="v">' + man(S.cost + vat) + '</div></div><div><div class="l">월 보장 · 예상 노출</div><div class="v">' + (S.imps ? cnt(S.imps) + "회" : "—") + '</div></div><div><div class="l">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.ci / S.imps * 1000)) + "원" : "—") + '</div></div><div><div class="l">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return c[p.id]; }).length + ' / 5</div></div></div>';
-    h += '<div class="bx"><div class="h">이런 구성입니다</div><div style="font-size:12.5px;line-height:1.6;color:#334155">' + esc(P.desc) + (S.na ? '<div class="sm" style="margin-top:4px;color:#94a3b8">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") + "</div></div>";
+    h += '<div class="bx"><div class="h">이런 구성입니다</div><div style="font-size:12.5px;line-height:1.6;color:#334155">' + esc(P.desc) + dptHTML(P) + (S.na ? '<div class="sm" style="margin-top:4px;color:#94a3b8">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") + "</div></div>";
     h += '<div class="bx"><div class="h">타깃별 — 누구를, 어떤 매체로</div>' + D.personas.map(function (p) {
       var ms = ids.filter(function (i) { return p.media.indexOf(i) >= 0; });
       return '<div class="tr"><div class="k">' + pico(p, ms.length > 0, 18) + '<span style="color:' + (ms.length ? p.color : "#94a3b8") + '">' + esc(p.chip) + '</span></div><div class="ms">' + (ms.length ? ms.map(function (i) { return "<span>" + esc(MID[i].short) + "</span>"; }).join("") : '<span style="background:none;color:#94a3b8;padding:2px 0">이 안에는 해당 타깃 매체 없음</span>') + "</div></div>";
@@ -1267,7 +1270,8 @@
   // ===== 도심 핵심 — 매체(화면) 단위 상세 =====
   var SCR = {}, curScr = null; (D.screens || []).forEach(function (x) { SCR[x.id] = x; });
   function scrOf(region) { return (D.screens || []).filter(function (x) { return x.region === region; }); }
-  function scrSum(x) { return [x.flow ? "일평균 유동 " + won(x.flow.v) + "명" : "", x.subway ? x.subway.label + " 월 " + cnt(x.subway.v) + "명" : "", x.base ? "월 " + won(x.base.cost / 1e4) + "만원~" : ""].filter(Boolean).join(" · "); }
+  function sbw(x) { return x.subway && /^일평균/.test(x.subway.basis || "") ? "일평균" : "월"; }
+  function scrSum(x) { return [x.flow ? "일평균 유동 " + won(x.flow.v) + "명" : "", x.subway ? x.subway.label + " " + sbw(x) + " " + cnt(x.subway.v) + "명" : "", x.base ? "월 " + won(x.base.cost / 1e4) + "만원~" : ""].filter(Boolean).join(" · "); }
   function scrCard(x) {
     var c = (MID[x.region] || {}).color || "#0f766e";
     return '<button type="button" class="scrc" data-sid="' + x.id + '"><div class="p">' + (x.photos && x.photos[0] ? '<img src="' + x.photos[0] + '" alt="' + esc(x.name) + ' 현장 사진" loading="lazy">' : "") + '</div><div class="b"><div class="k" style="color:' + c + '">' + esc(x.kind) + (x.fin && x.fin.length ? " · 금융권 집행 " + x.fin.length + "건" : "") + '</div><div class="n">' + escN(x.name) + '</div><div class="s">' + esc(scrSum(x)) + '</div><div class="go">상세보기 (제안서 다운로드) ›</div></div></button>';
@@ -1283,7 +1287,7 @@
     h += '<div class="pdfhead"><div style="font-size:11px;color:#64748b;font-weight:600">삼성자산운용 · 생활 동선 DOOH 제안 — 도심 핵심 매체 상세</div><div style="font-size:21px;font-weight:600;color:#0f172a;margin:3px 0 2px">' + esc(x.name) + "</div></div>";
     if (ph.length) h += '<div class="msec gal"><div class="main" style="--img:url(' + ph[0] + ')"><img src="' + ph[0] + '" alt="' + esc(x.name) + ' 현장 사진"></div>' + (ph.length > 1 ? '<div class="ths">' + ph.map(function (u, i) { return '<img src="' + u + '" alt="" data-src="' + u + '"' + (i ? "" : ' class="on"') + ">"; }).join("") + "</div>" : "") + "</div>";
     var kt = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : "", x.flow ? x.flow.basis + (x.flow.yoy ? " · " + x.flow.yoy : "") : ""],
-      ["지하철 월 승하차", x.subway ? cnt(x.subway.v) + "명" : "", x.subway ? x.subway.label + " · " + x.subway.basis : ""],
+      ["지하철 " + sbw(x) + " 승하차", x.subway ? cnt(x.subway.v) + "명" : "", x.subway ? x.subway.label + " · " + x.subway.basis : ""],
       ["버스 정류장 승하차", x.bus ? won(x.bus.v) + "명/일" : "", x.bus ? x.bus.label + " · " + x.bus.basis : ""],
       ["차량 교통량", x.traffic ? won(x.traffic.v) + "대/일" : "", x.traffic ? x.traffic.label + " · " + x.traffic.basis : ""],
       ["광고비 (월 · VAT 별도)", x.base ? won(x.base.cost / 1e4) + "만원" : "", x.base ? x.base.label : ""],
@@ -1323,7 +1327,7 @@
     var tags = '<div class="tg"><span>도심 핵심</span><span>' + esc(x.kind) + "</span>" + (R.name ? "<span>" + esc(R.name.split(" — ")[0]) + "</span>" : "") + "</div>";
     var head = function (t, sub) { return '<div class="sh"><div class="t">' + esc(t) + "</div>" + tags + '</div><div class="ss">' + esc(sub) + "</div>"; };
     var foot = function (n) { return '<div class="sf"><span class="br">광고플레이(주)</span><span>삼성자산운용 · 생활 동선 DOOH 제안</span><span>유동 · 승하차는 공공 통계 · 금액은 1개월 정가 (VAT 별도)</span><span class="pg">' + n + " / " + N + "</span></div>"; };
-    var kp = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : ""], ["지하철 월 승하차", x.subway ? cnt(x.subway.v) + "명" : ""], [x.bus ? "버스 정류장 일 승하차" : "차량 교통량 (일)", x.bus ? won(x.bus.v) + "명" : x.traffic ? won(x.traffic.v) + "대" : ""]].filter(function (k) { return k[1]; });
+    var kp = [["일평균 유동인구", x.flow ? won(x.flow.v) + "명" : ""], ["지하철 " + sbw(x) + " 승하차", x.subway ? cnt(x.subway.v) + "명" : ""], [x.bus ? "버스 정류장 일 승하차" : "차량 교통량 (일)", x.bus ? won(x.bus.v) + "명" : x.traffic ? won(x.traffic.v) + "대" : ""]].filter(function (k) { return k[1]; });
     h += '<div class="sld op">' + opPh(ph) + '<div class="opr"><div class="ot">' + escN(x.name) + '</div><div class="oh">' + (x.hash || []).map(esc).join(" ") + "</div><table>" +
       tr("위치", esc(x.addr || "")) + tr("매체 규격", esc([x.size, x.orient].filter(Boolean).join(" · "))) + tr("해상도 (px)", esc(x.res || "")) + tr("광고비 (VAT 별도)", (x.price || []).map(esc).join("<br>")) + tr("운영시간", esc(x.hours || "")) +
       tr("비고", [x.flow ? "유동 " + x.flow.basis + " " + won(x.flow.v) + "명" + (x.flow.yoy ? " (" + x.flow.yoy + ")" : "") : "", (x.mix || []).join(" · "), x.fin && x.fin.length ? "금융권 집행 — " + x.fin.join(" · ") : ""].filter(Boolean).map(esc).join("<br>")) + "</table>" +
@@ -1418,7 +1422,7 @@
     // 1장 — 요약
     h += '<div class="sld">' + head(nm + " · " + man(P.cost), P.tag) + '<div class="sb"><div class="fitw f1"><div>' +
       '<div class="plk"><div><div class="l">월 광고비 (VAT 별도)</div><div class="v">' + man(S.cost) + '</div></div><div><div class="l">집행 총액 (VAT 포함)</div><div class="v">' + man(S.cost + vat) + '</div></div><div><div class="l">월 보장 · 예상 노출</div><div class="v">' + (S.imps ? cnt(S.imps) + "회" : "—") + '</div></div><div><div class="l">CPM (1,000회당)</div><div class="v">' + (S.imps ? won(Math.round(S.ci / S.imps * 1000)) + "원" : "—") + '</div></div><div><div class="l">타깃 커버</div><div class="v">' + D.personas.filter(function (p) { return c[p.id]; }).length + " / 5</div></div></div>" +
-      '<div class="pld">' + esc(P.desc) + (S.na ? '<div style="font-size:13px;color:#94a3b8;margin-top:4px">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") + "</div>" +
+      (P.pts ? dptHTML(P) + (S.na ? '<div style="font-size:12px;color:#94a3b8;margin:-10px 0 14px">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") : '<div class="pld">' + esc(P.desc) + (S.na ? '<div style="font-size:13px;color:#94a3b8;margin-top:4px">전광판 · 지하철 등 유동 인구 기반 매체 ' + S.na + "종은 월 노출 · CPM 합계에서 제외</div>" : "") + "</div>") +
       '<div class="plc"><div><div class="plh">타깃별 — 누구를, 어떤 매체로</div>' + D.personas.map(function (p) {
         var ms = ids.filter(function (i) { return p.media.indexOf(i) >= 0; });
         return '<div class="plt"><div class="k" style="color:' + (ms.length ? p.color : "#94a3b8") + '">' + esc(p.chip) + '</div><div class="ms">' + (ms.length ? ms.map(function (i) { return "<span>" + esc(MID[i].short) + "</span>"; }).join("") : '<span style="background:none;color:#94a3b8;padding:3px 0">이 안에는 해당 타깃 매체 없음</span>') + "</div></div>";
