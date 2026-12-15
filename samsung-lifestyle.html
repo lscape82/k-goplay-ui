@@ -636,7 +636,7 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215x")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215y")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
@@ -1144,11 +1144,10 @@
       '<div class="h3" style="margin-top:16px">버스 · 정류장 — 광고플레이(주) 집행 · 결과 보고</div>' +
       RPT.map(function (x, i) { if (!x.fin) return ""; return '<button type="button" class="fhub" data-rpt="' + i + '"><span class="ph"><img src="assets/samsung/rpt/' + x.img + '_p1.jpg" alt="' + esc(x.k) + ' 현장 사진" loading="lazy"></span><span><span class="hn">' + esc(x.k) + '</span><span class="fn">금융(은행) · ' + esc(x.t) + '</span><div class="fb">' + esc(x.p) + "<br>" + esc(x.s) + '</div></span><span class="gd">상세보기 ›</span></button>'; }).join("") +
       '<div class="h3" style="margin-top:16px">생활권 매체</div>' +
-      '<table class="t cs2"><thead><tr><th>매체</th><th>집행 브랜드</th><th>의미</th></tr></thead><tbody>' +
-      FINC.map(function (r) { return '<tr data-mid="' + r[0] + '"><td><b>' + escN(MID[r[0]].name) + '</b></td><td class="br">' + esc(r[1]) + '</td><td class="sm" style="color:#475569">' + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      FINC.map(function (r) { var m = MID[r[0]]; return '<button type="button" class="fhub" data-fm="' + r[0] + '"><span class="ph"><img src="assets/samsung/' + r[0] + '.jpg" alt="' + esc(m.name) + ' 사진" loading="lazy"></span><span><span class="hn">' + escN(m.name) + '</span><div class="fb"><b style="font-weight:600">' + esc(r[1]) + '</b></div><div class="fb" style="color:#475569;margin-top:1px">' + esc(r[2]) + '</div></span><span class="gd">상세보기 ›</span></button>'; }).join("") + "</div>";
     panel.innerHTML = h; hookCards();
     panel.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function () { openDetail(b.getAttribute("data-open")); }); });
-    panel.querySelectorAll(".fhub").forEach(function (b) { b.addEventListener("click", function () { if (b.hasAttribute("data-hub")) openFinHub(b.getAttribute("data-hub")); else openFinRpt(+b.getAttribute("data-rpt")); }); });
+    panel.querySelectorAll(".fhub").forEach(function (b) { b.addEventListener("click", function () { if (b.hasAttribute("data-hub")) openFinHub(b.getAttribute("data-hub")); else if (b.hasAttribute("data-fm")) openDetail(b.getAttribute("data-fm")); else openFinRpt(+b.getAttribute("data-rpt")); }); });
     setLayers(layersOf(["apt_b"].concat(FINC.map(function (r) { return r[0]; }))));
   }
 
