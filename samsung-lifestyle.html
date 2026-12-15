@@ -636,7 +636,7 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215w")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215x")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
@@ -1133,7 +1133,7 @@
     var hubName = function (r) { return ((MID[r] && MID[r].name) || (D.xcore && D.xcore[r] && D.xcore[r].name) || "").split(" — ")[0]; };
     var brandsOf = function (xs) { var b = []; xs.forEach(function (x) { x.fin.forEach(function (f) { f = f.replace(/\s*\(.*\)\s*$/, ""); if (b.indexOf(f) < 0) b.push(f); }); }); return b; };
     var nScr = hubs.reduce(function (a, g) { return a + g.list.length; }, 0), nBr = brandsOf([].concat.apply([], hubs.map(function (g) { return g.list; }))).length;
-    h += '<div class="sec"><div class="eyebrow">타 금융 사례</div><div class="h2">타 금융 브랜드 집행사례</div><div class="note" style="margin-top:0">이번 제안 매체 중 <b>은행 · 증권 · 보험 · 카드 · 자산운용</b> 브랜드가 집행한 매체입니다. 도심 핵심 전광판 <b>' + nScr + "곳 · 금융 브랜드 " + nBr + '개</b>, 버스 · 정류장 ' + RPT.filter(function (x) { return x.fin; }).length + '건, 생활권 매체 ' + FINC.length + '종. 출처: 각 매체 집행 사례 자료 · 광고플레이(주) 결과 보고서 (2026.12 기준).</div>' +
+    h += '<div class="sec"><div class="eyebrow">금융권 집행 이력</div><div class="h2">금융권 광고 집행 이력 매체</div><div class="note" style="margin-top:0">이번 제안 매체 중 <b>은행 · 증권 · 보험 · 카드 · 자산운용</b> 브랜드가 광고를 집행한 매체입니다. 도심 핵심 전광판 <b>' + nScr + "곳 · 금융 브랜드 " + nBr + '개</b>, 버스 · 정류장 ' + RPT.filter(function (x) { return x.fin; }).length + '건, 생활권 매체 ' + FINC.length + '종. 출처: 각 매체 집행 사례 자료 · 광고플레이(주) 결과 보고서 (2026.12 기준).</div>' +
       '<div class="h3" style="margin-top:12px">도심 핵심 전광판 — 거점별</div><div class="note" style="margin:0 0 6px">상세보기를 누르면 거점의 전광판별 사진 · 집행 브랜드가 열리고, 전광판을 누르면 매체 상세로 이어집니다.</div>' +
       hubs.map(function (g) {
         var br = brandsOf(g.list);
@@ -1343,14 +1343,14 @@
   }
   function mdlShow() { mdl.classList.add("cyw", "open"); mdl.setAttribute("aria-hidden", "false"); document.getElementById("mdlbd").scrollTop = 0; document.getElementById("mdlx").focus(); }
   function openFinHub(id) {
-    var g = FHUB[id]; if (!g) return; mdlBare('<span class="chip" style="background:#0b2a5b">타 금융 사례</span><span class="chip rl">전광판 ' + g.list.length + "곳</span>", esc(g.name) + " · 금융 브랜드 집행 전광판", "전광판을 누르면 위치 · 규격 · 유동 · 광고비 상세로 이어집니다"); curHub = id;
+    var g = FHUB[id]; if (!g) return; mdlBare('<span class="chip" style="background:#0b2a5b">금융권 집행 이력</span><span class="chip rl">전광판 ' + g.list.length + "곳</span>", esc(g.name) + " · 금융 브랜드 집행 전광판", "전광판을 누르면 위치 · 규격 · 유동 · 광고비 상세로 이어집니다"); curHub = id;
     document.getElementById("mdlbd").innerHTML = '<div class="fhm">' + g.list.map(function (x) {
       return '<button type="button" class="scrc" data-sid="' + x.id + '"><div class="p">' + (x.photos && x.photos[0] ? '<img src="' + x.photos[0] + '" alt="' + esc(x.name) + ' 현장 사진" loading="lazy">' : "") + '</div><div class="b"><div class="k" style="color:#0b2a5b">' + esc(x.kind) + " · 금융권 집행 " + x.fin.length + '건</div><div class="n">' + escN(x.name) + '</div><div class="fl">' + x.fin.map(esc).join(" · ") + '</div><div class="go">전광판 상세보기 ›</div></div></button>';
     }).join("") + "</div>";
     mdlShow();
   }
   function openFinRpt(i) {
-    var x = RPT[i]; if (!x) return; mdlBare('<span class="chip" style="background:#0b2a5b">타 금융 사례</span><span class="chip rl">금융(은행) · ' + esc(x.t) + "</span>", esc(x.k), esc(x.p) + " · 이미지를 누르면 크게 볼 수 있습니다"); curHub = null;
+    var x = RPT[i]; if (!x) return; mdlBare('<span class="chip" style="background:#0b2a5b">금융권 집행 이력</span><span class="chip rl">금융(은행) · ' + esc(x.t) + "</span>", esc(x.k), esc(x.p) + " · 이미지를 누르면 크게 볼 수 있습니다"); curHub = null;
     document.getElementById("mdlbd").innerHTML = '<div class="fhr">' + rptCard(x) + "</div>";
     mdlShow();
   }
@@ -1395,7 +1395,7 @@
     var x = SCR[sid]; if (!x) return; var fromHub = mdl.classList.contains("open") && curHub; mdlOpened(); curHub = null; curScr = sid; curMid = x.region; mdl.classList.remove("cyw"); document.getElementById("mdlmap").style.display = ""; document.getElementById("mdlpdf").style.display = "";
     var R = MID[x.region] || {}, c = R.color || "#0f766e";
     document.getElementById("mdlhd").innerHTML = '<div style="display:flex;gap:5px"><span class="chip" style="background:' + c + '">' + ic("monitor", "#fff", 11) + "도심 핵심</span><span class=\"chip rl\">" + esc(x.kind) + (R.name ? " · " + esc(R.name.split(" — ")[0]) : "") + '</span></div><div class="nm" id="mdlnm">' + esc(x.name) + "</div>";
-    if (fromHub) { document.getElementById("mdlhd").insertAdjacentHTML("afterbegin", '<button type="button" class="mback">← ' + esc(FHUB[fromHub].name) + " 금융 사례로 돌아가기</button>"); document.querySelector("#mdlhd .mback").addEventListener("click", function () { openFinHub(fromHub); }); }
+    if (fromHub) { document.getElementById("mdlhd").insertAdjacentHTML("afterbegin", '<button type="button" class="mback">← ' + esc(FHUB[fromHub].name) + " 금융권 집행 이력으로 돌아가기</button>"); document.querySelector("#mdlhd .mback").addEventListener("click", function () { openFinHub(fromHub); }); }
     document.getElementById("mdlbd").innerHTML = screenHTML(sid);
     var mb = document.getElementById("mdlmap"); mb.innerHTML = ic("map-pin", "#0b2a5b", 13) + "지도에서 위치 보기"; mb.disabled = !(x.lat && x.lng);
     document.getElementById("mdlpdf").innerHTML = ic("download", "#fff", 13) + "PDF 다운로드";
