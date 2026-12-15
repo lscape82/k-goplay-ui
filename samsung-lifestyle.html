@@ -604,7 +604,7 @@
   var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
   var man = function (v) { v = Number(v || 0); var e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
   var cnt = function (v) { v = Number(v || 0); if (v >= 1e8) { var e = Math.floor(v / 1e8), r = Math.round((v % 1e8) / 1e4); return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); } if (v >= 1e4) return (v >= 1e5 ? Math.round(v / 1e4).toLocaleString("ko-KR") : (v / 1e4).toFixed(1).replace(/\.0$/, "")) + "만"; return v.toLocaleString("ko-KR"); };
-  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215r")).json();
+  var D = await (await fetch("data/samsung-lifestyle.json?v=20261215s")).json();
   var MID = {}; D.media.forEach(function (m) { MID[m.id] = m; });
   var PID = {}; D.personas.forEach(function (p) { PID[p.id] = p; });
   var PLAN = {}; D.plans.forEach(function (p) { PLAN[p.id] = p; });
@@ -1025,12 +1025,15 @@
     { k: "버스 차내 TV", t: "종료 보고", p: "2026.11~12 · 서울 버스 5,000대 · 1개월", img: "bus_tv", fin: 1,
       d: ["차내 AI 카메라 2,000기 1초 단위 집계 → 일자별 송출 · 노출 · 시청 · 주목", "성별 · 요일 · 시간대별 시청 인구", "303개 노선별 송출 · 편성표"],
       r: [["1,252만 명", "시청 (노출 3,042만 명의 41%)"], ["930만 명", "3초 이상 주목 · 여성 54% · 17시 정점"]], a: "같은 금융(은행) 광고 — 시청 · 주목까지 보고" },
+    { k: "디지털 버스쉘터 · 택시쉘터", t: "종료 보고", p: "2026.8~9 · 용산역 · 고속터미널역 · 광화문 3곳 · 1개월", img: "shelter", fin: 1,
+      d: ["정류장별 월 승하차 2025 vs 2026 · 1일 평균 (서울열린데이터광장)", "반경 500m 유동 · 시간대 구성비 (소상공인365) · 인근 역 승하차 · 도로 교통량", "편성표로 1일 송출 횟수 확인 · 차도면 · 인도면 · 주간 · 야간 현장 사진"],
+      r: [["10.4만 명", "3곳 정류장 하루 승하차 (2026.1~7 평균)"], ["1일 360회", "고속터미널 30초 송출 · 보장 138회 대비 261%"]], a: "같은 금융(은행) 광고 — 도심 정류장 · 터미널 동선" },
     { k: "지하철 미디어가든 · 빌딩 전광판", t: "종료 보고", p: "2026.11 · 여의도 · 강남역 · 판교역 · 1개월", img: "media_garden",
       d: ["편성표 구간별 합산으로 실제 송출 집계", "역 승하차 (철도통계) · 주변 버스 정류장 (서울열린데이터광장)", "반경 500m 유동 — 성별 · 연령 · 시간대 (소상공인365) · 원거리 · 근거리 사진"],
       r: [["273.7%", "1개월 25,451회 송출 · 보장 대비"], ["365,243명", "3개 거점 역 1일 승하차"]], a: "D안 도심 핵심과 같은 거점 (여의도 · 강남역 · 판교역)" }
   ];
   function rptHTML() {
-    return '<div class="sec"><div class="eyebrow">결과 보고 사례 — 매체 종류별</div><div class="h3">실제 보고서에서 이런 데이터를 드렸습니다</div><div class="note" style="margin:0 0 10px">2026년 11~12월 광고플레이(주)가 작성한 게첨 · 관리 · 종료 보고서에서 발췌했습니다 (데이터 페이지 + 현장 사진). 이미지를 누르면 크게 볼 수 있습니다.</div><div class="rpg">' +
+    return '<div class="sec"><div class="eyebrow">결과 보고 사례 — 매체 종류별</div><div class="h3">실제 보고서에서 이런 데이터를 드렸습니다</div><div class="note" style="margin:0 0 10px">2026년 하반기 광고플레이(주)가 작성한 게첨 · 관리 · 종료 보고서에서 발췌했습니다 (데이터 페이지 + 현장 사진). 이미지를 누르면 크게 볼 수 있습니다.</div><div class="rpg">' +
       RPT.map(function (x) {
         var u = "assets/samsung/rpt/" + x.img;
         return '<div class="rpc"><a class="ri" href="' + u + '.jpg" target="_blank" rel="noopener"><img src="' + u + '.jpg" alt="' + esc(x.k) + ' 보고서 데이터 페이지" loading="lazy"></a>' +
