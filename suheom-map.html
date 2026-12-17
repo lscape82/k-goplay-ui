@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수험생 타깃 학원가 매체 지도 · 광고플레이</title>
+  <meta name="description" content="서울·수도권 9개 학원가(대치, 목동·신정, 중계, 평촌, 분당, 일산, 수원 영통·광교, 용인 수지, 인천 송도) 버스정류장, 아파트 엘리베이터TV, 스터디카페, 전광판·역사 매체 위치와 비용">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <style>
+    body, button, td, th { word-break: keep-all; overflow-wrap: break-word; }
+    * { box-sizing: border-box; }
+    :root { --navy:#0b2a5b; --ink:#0f172a; --mut:#64748b; --line:#e5e9f0; }
+    html, body { margin: 0; height: 100%; font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, "맑은 고딕", "Malgun Gothic", sans-serif; color: #172033; -webkit-font-smoothing: antialiased; }
+    #wrap { display: flex; flex-direction: column; height: 100%; }
+    header { padding: 9px 18px; border-bottom: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; flex: none; }
+    header .home { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; }
+    header .logo { font-size: 19px; font-weight: 800; letter-spacing: -.5px; color: var(--navy); }
+    header .logo .h { color: #3a5fa8; }
+    header .ttl { display: flex; flex-direction: column; }
+    header .ttl .h1 { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.3px; }
+    header .ttl .sub { font-size: 11.5px; color: var(--mut); margin-top: 1px; }
+    header .tot { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    header .tot span { font-size: 12px; font-weight: 600; color: #334155; background: #f1f5f9; border-radius: 999px; padding: 5px 11px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    header .tot span b { color: var(--navy); font-weight: 800; }
+    header .tot .d { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    #stage { position: relative; flex: 1; min-height: 0; display: flex; }
+    #panel { width: 430px; max-width: 100%; flex: none; overflow-y: auto; background: #f6f8fb; border-right: 1px solid #e2e8f0; padding: 14px 14px 40px; }
+    #mapwrap { position: relative; flex: 1; min-width: 0; }
+    #map { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #map img { filter: saturate(0.6); }
+    #map .pin, #map .pin * { filter: none; }
+
+    .sec { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; }
+    .h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; margin: 0 0 4px; color: var(--ink); }
+    .h3 { font-size: 13.5px; font-weight: 800; margin: 0 0 8px; color: var(--ink); letter-spacing: -.2px; display: flex; align-items: center; gap: 7px; }
+    .h3 .d { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .h3 .n { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--mut); }
+    .lead { font-size: 12.5px; color: #475569; line-height: 1.6; margin: 0 0 4px; }
+    .note { font-size: 11.5px; color: #64748b; line-height: 1.6; margin-top: 8px; }
+    .note.warn { color: #9a3412; background: #fff7ed; border-radius: 7px; padding: 6px 9px; }
+    ul.bl { margin: 0; padding-left: 16px; font-size: 12.5px; color: #334155; line-height: 1.65; }
+
+    /* 학원가 목록 */
+    .atbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .atbl th { font-size: 11px; color: var(--mut); font-weight: 600; text-align: right; padding: 0 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .atbl th:first-child { text-align: left; }
+    .atbl th .d { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
+    .atbl td { padding: 7px 4px; border-bottom: 1px solid #f1f4f8; text-align: right; font-variant-numeric: tabular-nums; color: #1f2937; }
+    .atbl td:first-child { text-align: left; font-weight: 700; color: var(--navy); }
+    .atbl td:first-child small { display: block; font-size: 11px; color: var(--mut); font-weight: 500; }
+    .atbl tr.ar { cursor: pointer; }
+    .atbl tr.ar:hover td { background: #f1f5fb; }
+    .atbl td.z { color: #cbd5e1; }
+    .atbl tr.sum td { font-weight: 800; color: var(--ink); border-bottom: 0; }
+
+    /* 상세 표 */
+    .back { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .back:hover { background: #eef2f7; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chips span { font-size: 12px; font-weight: 600; color: #334155; background: #f1f5f9; border-radius: 999px; padding: 4px 10px; display: inline-flex; gap: 5px; align-items: center; }
+    .chips span .d { width: 8px; height: 8px; border-radius: 50%; }
+    .chips span b { color: var(--navy); }
+    table.lt { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.lt th { font-size: 11px; color: var(--mut); font-weight: 600; text-align: left; padding: 0 4px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.lt th.r, table.lt td.r { text-align: right; }
+    table.lt td { padding: 6px 4px; border-bottom: 1px solid #f1f4f8; vertical-align: top; line-height: 1.45; color: #1f2937; }
+    table.lt td.r { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.lt tr.go { cursor: pointer; }
+    table.lt tr.go:hover td { background: #f1f5fb; }
+    table.lt td .s { display: block; font-size: 11px; color: var(--mut); }
+    table.lt tr.tot td { font-weight: 800; border-bottom: 0; color: var(--ink); }
+    .more { margin-top: 6px; border: 0; background: #eef3fb; color: var(--navy); border-radius: 8px; padding: 7px; width: 100%; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* 범례 */
+    #legend { position: absolute; right: 12px; top: 12px; z-index: 20; background: rgba(255,255,255,.97); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 3px 12px rgba(15,23,42,.14); padding: 10px 12px; width: 262px; font-size: 12px; }
+    #legend .lt { font-weight: 800; font-size: 12.5px; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; }
+    #legend .lt button { margin-left: auto; border: 0; background: none; color: var(--mut); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+    #legend label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; font-size: 12px; color: #334155; }
+    #legend label input { margin: 0; accent-color: var(--navy); }
+    #legend label .c { margin-left: auto; color: var(--mut); font-variant-numeric: tabular-nums; font-weight: 600; }
+    #legend .sw { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+    #legend .sw.sq { border-radius: 3px; }
+    #legend .sw.rng { background: transparent !important; border: 2px dashed; box-shadow: none; }
+    #legend .sw.ln { width: 16px; height: 0; border-radius: 0; border: 0; border-top: 3.5px solid; box-shadow: none; background: none !important; }
+    #legend .ft { font-size: 10.5px; color: var(--mut); margin-top: 6px; padding-top: 6px; border-top: 1px solid #eef1f5; line-height: 1.5; }
+    #legend.min label, #legend.min .ft { display: none; }
+
+    /* 지도 핀 */
+    .pin { border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: pointer; }
+    .alab { transform: translate(-50%, -100%); white-space: nowrap; font-size: 12px; font-weight: 800; color: var(--navy); background: rgba(255,255,255,.92); border: 1.5px solid var(--navy); border-radius: 999px; padding: 3px 9px; cursor: pointer; box-shadow: 0 1px 4px rgba(15,23,42,.18); }
+    .iw { width: 290px; max-width: 80vw; background: #fff; border-radius: 11px; box-shadow: 0 6px 22px rgba(15,23,42,.22); padding: 11px 13px 12px; font-size: 12px; color: #1f2937; position: relative; }
+    .iw .x { position: absolute; right: 7px; top: 5px; border: 0; background: none; font-size: 17px; color: #94a3b8; cursor: pointer; line-height: 1; padding: 2px 4px; }
+    .iw .k { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+    .iw .nm { font-size: 14px; font-weight: 800; color: var(--ink); margin: 6px 22px 6px 0; letter-spacing: -.3px; line-height: 1.35; }
+    .iw .r { display: grid; grid-template-columns: 70px 1fr; gap: 6px; padding: 3px 0; line-height: 1.5; }
+    .iw .r .l { color: var(--mut); }
+    .iw .r .v { font-weight: 600; }
+    .iw .r .v.p { color: var(--navy); font-weight: 800; }
+    .iw table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11.5px; }
+    .iw table th { font-weight: 600; color: var(--mut); text-align: left; border-bottom: 1px solid var(--line); padding: 2px 3px 4px; }
+    .iw table td { padding: 4px 3px; border-bottom: 1px solid #f1f4f8; vertical-align: top; }
+    .iw table .r2 { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .iw .fn { font-size: 11px; color: #64748b; margin-top: 7px; line-height: 1.5; }
+    .iw .fn.warn { color: #9a3412; background: #fff7ed; border-radius: 6px; padding: 5px 7px; }
+
+    @media (max-width: 860px) {
+      #stage { flex-direction: column-reverse; }
+      #panel { width: 100%; height: 46%; border-right: 0; border-top: 1px solid #e2e8f0; }
+      #legend { width: 200px; }
+      header .tot { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <button class="home" id="home" type="button" aria-label="처음 화면으로">
+      <span class="logo">광고<span class="h">플레이</span></span>
+      <span class="ttl"><span class="h1">수험생 타깃 학원가 매체 지도</span><span class="sub">서울·수도권 9개 학원가 · 금액 정가, 부가세 별도</span></span>
+    </button>
+    <div class="tot" id="tot"></div>
+  </header>
+  <div id="stage">
+    <aside id="panel" aria-live="polite"></aside>
+    <div id="mapwrap">
+      <div id="map"></div>
+      <div id="legend"></div>
+    </div>
+  </div>
+</div>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=ykj0q1vruu"></script>
+<script>
+(async function () {
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var won = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
+  var D = await (await fetch("data/suheom-map.json?v=20261217c")).json();
+  var BUS_NOTE = "버스정류장 광고는 2027년부터 판매 정책 및 비용 정책이 변경될 수 있습니다. 집행 시점 기준으로 최종 확인 후 안내드립니다.";
+  var STUDY_NOTE = "스터디카페 DID는 지점 개별 판매가 아닌 전국 패키지 상품입니다. B Type 10,000,000원, A Type 18,000,000원 (15초, 1개월)은 전국 패키지 가격입니다.";
+  var APT_PLAY = "15초, 1일 90회 이상, 4주";
+
+  // ---------- 레이어 정의 (레이어마다 다른 색) ----------
+  var LY = {
+    area:  { name: "학원가 범위 (반경 1km)", color: "#0b2a5b", sw: "rng" },
+    bus:   { name: "버스정류장 (가로변 쉘터)", color: "#2563eb" },
+    apt:   { name: "아파트 엘리베이터TV", color: "#059669" },
+    study: { name: "스터디카페 지점 (수도권)", color: "#c026d3" },
+    bb:    { name: "학원가 전광판·역사 디지털", color: "#ea580c", sw: "sq" },
+    cgv:   { name: "CGV 로비 디지털 포스터", color: "#be123c", sw: "sq" },
+    teen:  { name: "10대 여가 거점 (시즌 옵션)", color: "#7c3aed", sw: "sq" },
+    route: { name: "학원가 경유 버스 노선 (서울)", color: "#0891b2", sw: "ln", off: true }
+  };
+  var AREA = {}; D.areas.forEach(function (a) { AREA[a.k] = a; });
+
+  // ---------- 지도 ----------
+  var map = new naver.maps.Map("map", { center: new naver.maps.LatLng(37.47, 127.0), zoom: 10, scaleControl: true, mapDataControl: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.LEFT_BOTTOM } });
+  var iw = new naver.maps.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new naver.maps.Point(0, -8) });
+  function openIW(pos, html) {
+    iw.setContent('<div class="iw"><button class="x" type="button" aria-label="닫기">×</button>' + html + "</div>");
+    iw.open(map, pos);
+    var x = iw.getContentElement && iw.getContentElement().querySelector(".x"); if (x) x.onclick = function () { iw.close(); };
+  }
+  function kTag(k) { return '<span class="k" style="background:' + LY[k].color + '">' + esc(LY[k].name.replace(/ \(.*\)$/, "")) + "</span>"; }
+  function pinIcon(c, s, sq) { return { content: '<div class="pin" style="width:' + s + "px;height:" + s + "px;border-radius:" + (sq ? "4px" : "50%") + ";background:" + c + '"></div>', anchor: new naver.maps.Point(s / 2, s / 2) }; }
+  var OBJ = {}; Object.keys(LY).forEach(function (k) { OBJ[k] = []; });
+  function addPin(k, lat, lng, size, html, z) {
+    if (lat == null) return null;
+    var pos = new naver.maps.LatLng(lat, lng);
+    var m = new naver.maps.Marker({ position: pos, map: LY[k].off ? null : map, icon: pinIcon(LY[k].color, size, LY[k].sw === "sq"), zIndex: z || 100 });
+    naver.maps.Event.addListener(m, "click", function () { openIW(pos, html()); });
+    m._html = html; OBJ[k].push(m); return m;
+  }
+  function row(l, v, p) { return '<div class="r"><span class="l">' + esc(l) + '</span><span class="v' + (p ? " p" : "") + '">' + v + "</span></div>"; }
+
+  // 학원가 범위: 점선 원 + 라벨
+  D.areas.forEach(function (a) {
+    a.centers.forEach(function (c, i) {
+      var circ = new naver.maps.Circle({ map: map, center: new naver.maps.LatLng(c[0], c[1]), radius: 1000, strokeColor: LY.area.color, strokeOpacity: .9, strokeWeight: 2, strokeStyle: "shortdash", fillOpacity: 0, clickable: false });
+      OBJ.area.push(circ);
+      var lab = new naver.maps.Marker({ map: map, position: new naver.maps.LatLng(c[0] + 0.0093, c[1]), icon: { content: '<div class="alab">' + esc(c[2] || a.name) + "</div>", anchor: new naver.maps.Point(0, 0) }, zIndex: 300 });
+      naver.maps.Event.addListener(lab, "click", function () { showArea(a.k); });
+      OBJ.area.push(lab);
+    });
+  });
+
+  // 버스정류장
+  D.bus.forEach(function (s) {
+    s._m = addPin("bus", s.lat, s.lng, 13, function () {
+      var t = '<table><tr><th>광고면</th><th>등급</th><th class="r2">월 광고료</th></tr>' + s.rows.map(function (r) { return "<tr><td>" + esc(r.unit) + "</td><td>" + esc(r.grade) + '</td><td class="r2">' + won(r.price) + "</td></tr>"; }).join("") + "</table>";
+      return kTag("bus") + '<div class="nm">' + esc(s.name) + "</div>" + row("학원가", esc(AREA[s.a].name)) + row("유형", esc(s.type)) + row("등급", esc(s.grades.join(", "))) + row("광고면", s.faces + "면") + row("월 광고료", won(s.price) + "원", 1) + (s.rows.length > 1 ? t : "") +
+        '<div class="fn">포스터, 1개월 기준. 정가, 부가세 별도</div><div class="fn warn">' + esc(BUS_NOTE) + "</div>";
+    }, 140);
+  });
+
+  // 아파트
+  D.apt.forEach(function (p) {
+    p._m = addPin("apt", p.lat, p.lng, 10, function () {
+      return kTag("apt") + '<div class="nm">' + esc(p.name) + "</div>" + row("학원가", esc(AREA[p.a].name)) + row("구분", esc(p.kind || "-")) + row("세대수", won(p.hh) + "세대") +
+        p.nets.map(function (n) {
+          return '<div style="border-top:1px solid #eef1f5;margin-top:5px;padding-top:4px">' + row("매체", esc(n.t)) + row("대수", won(n.units) + "대") +
+            (n.up ? row("대당 단가", won(n.up) + "원" + (n.per ? " (" + esc(n.per) + ")" : "")) + row("단지 합계", won(n.month) + "원", 1) : row("단지 월 광고료", won(n.month) + "원", 1)) + "</div>";
+        }).join("") + row("송출", APT_PLAY) + '<div class="fn">단지 선택 집행. 정가, 부가세 별도</div>';
+    }, 110);
+  });
+
+  // 스터디카페
+  D.study.forEach(function (s) {
+    addPin("study", s[0], s[1], 9, function () { return kTag("study") + '<div class="nm">' + esc(s[2]) + '</div><div class="fn">' + esc(STUDY_NOTE) + "</div>"; }, 105);
+  });
+
+  // 전광판·역사, CGV, 10대 여가
+  function itemsTbl(items) {
+    return '<table><tr><th>매체</th><th>초수·횟수</th><th>기간</th><th class="r2">금액</th></tr>' + items.map(function (it) {
+      return "<tr><td>" + esc(it.p) + "</td><td>" + esc(it.s || "-") + "</td><td>" + esc(it.d) + '</td><td class="r2">' + esc(it.w) + "</td></tr>";
+    }).join("") + "</table>";
+  }
+  D.bb.forEach(function (b) {
+    b._m = addPin("bb", b.lat, b.lng, 14, function () { return kTag("bb") + '<div class="nm">' + esc(b.name) + "</div>" + row("학원가", esc(AREA[b.a].name)) + row("위치", esc(b.place)) + itemsTbl(b.items) + (b.note ? '<div class="fn">' + esc(b.note) + "</div>" : "") + '<div class="fn">정가, 부가세 별도</div>'; }, 150);
+  });
+  D.cgv.forEach(function (c) {
+    c._m = addPin("cgv", c.lat, c.lng, 14, function () { return kTag("cgv") + '<div class="nm">' + esc(c.name) + "</div>" + (c.a ? row("학원가", esc(AREA[c.a].name)) : "") + itemsTbl(D.cgvItems) + '<div class="fn">' + esc(D.cgvNote) + "</div>"; }, 150);
+  });
+  D.teen.forEach(function (t) {
+    t._m = addPin("teen", t.lat, t.lng, 15, function () { return kTag("teen") + '<div class="nm">' + esc(t.name) + "</div>" + row("위치", esc(t.place)) + itemsTbl(t.items) + (t.note ? '<div class="fn">' + esc(t.note) + "</div>" : "") + '<div class="fn">수능 직후·겨울방학 시즌 옵션. 정가, 부가세 별도</div>'; }, 150);
+  });
+
+  // 경유 노선 (서울)
+  D.routes.forEach(function (r) {
+    var path = r.c.map(function (p) { return new naver.maps.LatLng(p[0], p[1]); });
+    var pl = new naver.maps.Polyline({ map: null, path: path, strokeColor: LY.route.color, strokeOpacity: .55, strokeWeight: 3, clickable: true, zIndex: 50 });
+    naver.maps.Event.addListener(pl, "click", function (e) {
+      openIW(e.coord, kTag("route") + '<div class="nm">' + esc(r.no) + "번</div>" + row("경유 학원가", esc(r.areas.map(function (k) { return AREA[k].name; }).join(", "))) + row("구분", esc(r.typ)) + (r.units ? row("운행 대수", r.units + "대") : "") + row("대당 월", won(r.price) + "원", 1) + '<div class="fn">버스 외부광고, 1개월 기준. 정가, 부가세 별도</div>');
+    });
+    OBJ.route.push(pl);
+  });
+
+  // ---------- 범례 + 토글 ----------
+  var CNT = { area: D.areas.reduce(function (a, x) { return a + x.centers.length; }, 0), bus: D.bus.length, apt: OBJ.apt.length, study: D.study.length, bb: D.bb.length, cgv: D.cgv.length, teen: D.teen.length, route: D.routes.length };
+  var CNTL = { area: "곳", bus: "곳", apt: "단지", study: "지점", bb: "곳", cgv: "곳", teen: "곳", route: "개" };
+  var lg = document.getElementById("legend");
+  lg.innerHTML = '<div class="lt">레이어<button type="button" id="lgmin">접기</button></div>' + Object.keys(LY).map(function (k) {
+    var L = LY[k];
+    return '<label><input type="checkbox" data-k="' + k + '"' + (L.off ? "" : " checked") + '><span class="sw' + (L.sw ? " " + L.sw : "") + '" style="background:' + L.color + ";border-color:" + L.color + (L.sw === "ln" ? ";border-top-color:" + L.color : "") + '"></span>' + esc(L.name) + '<span class="c">' + won(CNT[k]) + "</span></label>";
+  }).join("") + '<div class="ft">핀을 누르면 매체 정보와 비용. 금액 정가, 부가세 별도</div>';
+  lg.querySelectorAll("input").forEach(function (cb) {
+    cb.onchange = function () { var k = cb.dataset.k; OBJ[k].forEach(function (o) { o.setMap(cb.checked ? map : null); }); LY[k].off = !cb.checked; };
+  });
+  document.getElementById("lgmin").onclick = function () { lg.classList.toggle("min"); this.textContent = lg.classList.contains("min") ? "펼치기" : "접기"; };
+
+  // ---------- 헤더 합계 ----------
+  var T = D.totals;
+  document.getElementById("tot").innerHTML = [
+    ["bus", "버스정류장", T.bus + "곳 " + T.busFaces + "면"], ["apt", "아파트", won(T.apt) + "단지 " + won(T.aptUnits) + "대"], ["study", "스터디카페", "수도권 " + T.study + "지점"], ["bb", "전광판·역사", T.bb + "곳"]
+  ].map(function (x) { return '<span><i class="d" style="background:' + LY[x[0]].color + '"></i>' + x[1] + " <b>" + x[2] + "</b></span>"; }).join("");
+
+  // ---------- 패널 ----------
+  var panel = document.getElementById("panel");
+  function dot(k) { return '<span class="d" style="background:' + LY[k].color + '"></span>'; }
+  function cell(v) { return v ? "<td>" + won(v) + "</td>" : '<td class="z">-</td>'; }
+  function showHome() {
+    iw.close();
+    var S = { bus: 0, apt: 0, units: 0, study: 0, bb: 0 };
+    var rows = D.areas.map(function (a) {
+      var c = a.cnt; S.bus += c.bus; S.apt += c.apt; S.units += c.units; S.study += c.study; S.bb += c.bb;
+      return '<tr class="ar" data-k="' + a.k + '"><td>' + esc(a.name) + "<small>" + esc(a.sgg) + "</small></td>" + cell(c.bus) + cell(c.apt) + cell(c.units) + cell(c.study) + cell(c.bb) + "</tr>";
+    }).join("");
+    panel.innerHTML =
+      '<div class="sec"><div class="h2">학원가별 매체 현황</div><p class="lead">학원가를 누르면 지도 이동, 매체별 비용 목록 표시</p>' +
+      '<table class="atbl"><tr><th>학원가</th><th>' + dot("bus") + '정류장</th><th>' + dot("apt") + '단지</th><th>대수</th><th>' + dot("study") + '스터디<br>카페</th><th>' + dot("bb") + '전광판<br>·역사</th></tr>' + rows +
+      '<tr class="sum"><td>합계</td><td>' + won(S.bus) + "</td><td>" + won(S.apt) + "</td><td>" + won(S.units) + "</td><td>" + won(S.study) + "</td><td>" + won(S.bb) + "</td></tr></table>" +
+      '<div class="note">정류장: 학원가 중심 반경 1km 가로변 쉘터 (서울 3개 학원가). 아파트: 학원가 동 기준 단지. 스터디카페: 학원가 중심 반경 ' + D.studyKm + "km 지점. 전광판·역사: 핀 기준 개소</div></div>" +
+      '<div class="sec"><div class="h3">' + dot("bus") + "버스정류장 기준</div><ul class=\"bl\"><li>포스터, 1개월, 정류소·광고면별 정가</li><li>대치동 " + D.areas[0].cnt.bus + "곳, 목동·신정동 " + AREA.mokdong.cnt.bus + "곳, 중계동 " + AREA.junggye.cnt.bus + "곳</li></ul><div class=\"note warn\">" + esc(BUS_NOTE) + "</div></div>" +
+      '<div class="sec"><div class="h3">' + dot("apt") + "아파트 엘리베이터TV 기준</div><ul class=\"bl\"><li>송출: " + APT_PLAY + "</li><li>대당 단가: " + D.aptUps.map(won).join(", ") + "원 (지역별), 단지 선택 집행</li></ul></div>" +
+      '<div class="sec"><div class="h3">' + dot("study") + "스터디카페 DID 기준</div><ul class=\"bl\"><li>지도: 수도권 " + D.study.length + "개 지점 위치</li><li>B Type 10,000,000원, A Type 18,000,000원 (15초, 1개월)</li></ul><div class=\"note\">A/B Type은 전국 패키지 가격, 지점 개별 판매 아님</div></div>" +
+      '<div class="sec"><div class="h3">' + dot("cgv") + "수능 직후 시즌 옵션</div><ul class=\"bl\"><li>CGV 로비 디지털 포스터: 학원가 인근 " + D.cgv.length + "개 사이트 표시, 전국 78개 사이트 동시 송출</li><li>30초, 1일 70회, 7일 3,000,000원부터</li><li>10대 여가 거점: " + D.teen.map(function (t) { return esc(t.name); }).join(", ") + "</li></ul>" +
+      '<table class="lt" style="margin-top:8px">' + D.teen.map(function (t, i) { return '<tr class="go" data-t="' + i + '"><td>' + esc(t.name) + '<span class="s">' + esc(t.items[0].p) + '</span></td><td class="r">' + esc(t.items[0].w) + "원~</td></tr>"; }).join("") + "</table></div>" +
+      '<div class="note">금액 모두 정가, 부가세 별도. 학원가 경유 버스 노선은 범례에서 켜기 (서울, 경로 확인 노선)</div>';
+    panel.querySelectorAll("tr.ar").forEach(function (tr) { tr.onclick = function () { showArea(tr.dataset.k); }; });
+    panel.querySelectorAll("tr[data-t]").forEach(function (tr) { tr.onclick = function () { focusM(D.teen[+tr.dataset.t]._m, 15); }; });
+    panel.scrollTop = 0;
+  }
+  function focusM(m, z) {
+    if (!m) return;
+    if (!m.getMap()) m.setMap(map);
+    map.morph(m.getPosition(), z || 16);
+    setTimeout(function () { naver.maps.Event.trigger(m, "click"); }, 450);
+  }
+  function fitArea(a) {
+    var lat = a.centers.map(function (c) { return c[0]; }), lng = a.centers.map(function (c) { return c[1]; });
+    var dl = 0.0105, dn = 0.0135;
+    map.fitBounds(new naver.maps.LatLngBounds(new naver.maps.LatLng(Math.min.apply(0, lat) - dl, Math.min.apply(0, lng) - dn), new naver.maps.LatLng(Math.max.apply(0, lat) + dl, Math.max.apply(0, lng) + dn)), { top: 30, right: 290, bottom: 30, left: 30 });
+  }
+  function showArea(k) {
+    iw.close();
+    var a = AREA[k]; fitArea(a);
+    var bus = D.bus.filter(function (s) { return s.a === k; });
+    var apt = D.apt.filter(function (p) { return p.a === k; }).sort(function (x, y) { return y.hh - x.hh; });
+    var bb = D.bb.filter(function (b) { return b.a === k; });
+    var cg = D.cgv.filter(function (c) { return c.a === k; });
+    var bx = D.busx[k] || [];
+    var st = D.study.filter(function (s) { return s[3] === k; });
+    var h = '<button class="back" id="back" type="button">‹ 전체 학원가</button>' +
+      '<div class="sec"><div class="h2">' + esc(a.name) + '</div><p class="lead">' + esc(a.sgg) + " · 아파트 기준 동: " + esc(a.dongs) + "</p>" +
+      '<div class="chips">' + [["bus", "정류장", a.cnt.bus + "곳"], ["apt", "아파트", a.cnt.apt + "단지 " + won(a.cnt.units) + "대"], ["study", "스터디카페", a.cnt.study + "지점"], ["bb", "전광판·역사", a.cnt.bb + "곳"]].filter(function (x) { return parseInt(x[2], 10); }).map(function (x) { return "<span>" + dot(x[0]) + x[1] + " <b>" + x[2] + "</b></span>"; }).join("") + "</div></div>";
+    if (bus.length) {
+      var sum = bus.reduce(function (s, x) { return s + x.price; }, 0), fc = bus.reduce(function (s, x) { return s + x.faces; }, 0);
+      h += '<div class="sec"><div class="h3">' + dot("bus") + "버스정류장 (가로변 쉘터)<span class=\"n\">" + bus.length + "곳 " + fc + "면</span></div>" + tblBus(bus, sum, fc) + '<div class="note warn">' + esc(BUS_NOTE) + "</div></div>";
+    }
+    if (bb.length) {
+      h += '<div class="sec"><div class="h3">' + dot("bb") + "학원가 전광판·역사 디지털<span class=\"n\">" + bb.length + "곳</span></div>" + '<table class="lt"><tr><th>매체·위치</th><th>초수·횟수</th><th class="r">금액 (1개월)</th></tr>' +
+        bb.map(function (b, i) { return b.items.map(function (it, j) { return '<tr class="go" data-b="' + D.bb.indexOf(b) + '"><td>' + (j ? "" : "<b>" + esc(b.name) + "</b>") + '<span class="s">' + esc(it.p) + "</span></td><td>" + esc(it.s || "-") + '</td><td class="r">' + esc(it.w) + "</td></tr>"; }).join(""); }).join("") + "</table>" +
+        (D.bbNote[k] ? '<div class="note">' + esc(D.bbNote[k]) + "</div>" : "") + "</div>";
+    }
+    if (bx.length) {
+      h += '<div class="sec"><div class="h3"><span class="d" style="background:' + LY.route.color + '"></span>학원가 경유 버스 외부광고<span class="n">' + bx.length + "개 노선</span></div>" +
+        '<table class="lt"><tr><th>노선</th><th>구분</th><th class="r">대수</th><th class="r">대당 월</th></tr>' + bx.map(function (r) { return "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.typ) + '</td><td class="r">' + (r.units ? r.units : "-") + '</td><td class="r">' + won(r.price) + "</td></tr>"; }).join("") + "</table>" +
+        (k === "daechi" || k === "mokdong" || k === "junggye" ? '<div class="note">지도 노선 경로는 범례 "학원가 경유 버스 노선"에서 켜기</div>' : "") + (bx.some(function (r) { return r.note; }) ? '<div class="note">' + esc(bx.filter(function (r) { return r.note; })[0].note) + "</div>" : "") + "</div>";
+    }
+    if (apt.length) {
+      var u = apt.reduce(function (s, x) { return s + x.units; }, 0), hh = apt.reduce(function (s, x) { return s + x.hh; }, 0);
+      h += '<div class="sec"><div class="h3">' + dot("apt") + "아파트 엘리베이터TV<span class=\"n\">" + a.cnt.apt + "단지 " + won(u) + "대</span></div>" +
+        '<p class="lead">송출 ' + APT_PLAY + ". 같은 단지의 여러 매체는 한 줄로 표시</p>" +
+        '<table class="lt" id="apttbl"><tr><th>단지</th><th class="r">대수</th><th class="r">세대</th><th class="r">대당 단가</th></tr>' +
+        apt.map(function (p, i) { var n0 = p.nets[0]; return '<tr class="go"' + (i >= 15 ? ' hidden' : "") + (p.lat == null ? ' title="지도 위치 미확인"' : "") + ' data-p="' + D.apt.indexOf(p) + '"><td>' + esc(p.name) + '<span class="s">' + esc(p.nets.map(function (n) { return n.t; }).join(", ")) + '</span></td><td class="r">' + won(p.units) + '</td><td class="r">' + won(p.hh) + '</td><td class="r">' + (n0.up ? won(n0.up) : "단지 월<br>" + won(n0.month)) + "</td></tr>"; }).join("") + "</table>" +
+        (apt.length > 15 ? '<button class="more" id="aptmore" type="button">전체 ' + apt.length + "단지 보기</button>" : "") +
+        (a.aptMiss ? '<div class="note">지도 위치 미확인 ' + a.aptMiss + "단지는 목록에만 표시</div>" : "") + "</div>";
+    }
+    if (st.length) {
+      h += '<div class="sec"><div class="h3">' + dot("study") + "스터디카페 지점 (반경 " + D.studyKm + "km)<span class=\"n\">" + st.length + "지점</span></div><div class=\"lead\">" + st.map(function (s) { return esc(s[2]); }).join(", ") + '</div><div class="note">' + esc(STUDY_NOTE) + "</div></div>";
+    }
+    if (cg.length) {
+      h += '<div class="sec"><div class="h3">' + dot("cgv") + "CGV 로비 디지털 포스터 (시즌 옵션)<span class=\"n\">" + cg.length + "곳</span></div><div class=\"lead\">" + cg.map(function (c) { return esc(c.name); }).join(", ") + "</div>" +
+        '<table class="lt"><tr><th>기간</th><th>초수·횟수</th><th class="r">금액</th></tr>' + D.cgvItems.map(function (it) { return "<tr><td>" + esc(it.d) + "</td><td>" + esc(it.s) + '</td><td class="r">' + esc(it.w) + "</td></tr>"; }).join("") + '</table><div class="note">' + esc(D.cgvNote) + "</div></div>";
+    }
+    h += '<div class="note">금액 모두 정가, 부가세 별도</div>';
+    panel.innerHTML = h; panel.scrollTop = 0;
+    document.getElementById("back").onclick = function () { showHome(); map.morph(new naver.maps.LatLng(37.47, 127.0), 10); };
+    var am = document.getElementById("aptmore"); if (am) am.onclick = function () { panel.querySelectorAll("#apttbl tr[hidden]").forEach(function (t) { t.hidden = false; }); am.remove(); };
+    panel.querySelectorAll("tr[data-s]").forEach(function (tr) { tr.onclick = function () { focusM(D.bus[+tr.dataset.s]._m); }; });
+    panel.querySelectorAll("tr[data-b]").forEach(function (tr) { tr.onclick = function () { focusM(D.bb[+tr.dataset.b]._m); }; });
+    panel.querySelectorAll("tr[data-p]").forEach(function (tr) { tr.onclick = function () { focusM(D.apt[+tr.dataset.p]._m); }; });
+  }
+  function tblBus(bus, sum, fc) {
+    return '<table class="lt"><tr><th>정류소</th><th>등급</th><th class="r">면</th><th class="r">월 광고료</th></tr>' +
+      bus.map(function (s) { return '<tr class="go" data-s="' + D.bus.indexOf(s) + '"><td>' + esc(s.name) + '</td><td>' + esc(s.grades.join(", ")) + '</td><td class="r">' + s.faces + '</td><td class="r">' + won(s.price) + "</td></tr>"; }).join("") +
+      '<tr class="tot"><td>합계</td><td></td><td class="r">' + fc + '</td><td class="r">' + won(sum) + "</td></tr></table>";
+  }
+  document.getElementById("home").onclick = function () { showHome(); map.morph(new naver.maps.LatLng(37.47, 127.0), 10); };
+  showHome();
+})();
+</script>
+</body>
+</html>
